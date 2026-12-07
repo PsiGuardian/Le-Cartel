@@ -12,7 +12,11 @@ Ce registre distingue les résultats démontrés sous hypothèses des propositio
 
 ## Livre III — Trente développements (XV–XLIV)
 
-**Avancement : 29/30 démontrés sous hypothèses (XV–XLIII), avec l'extension XV.1 ; 1 proposition à formaliser (XLIV).** Les énoncés-cibles non encore démontrés restent des propositions de travail. Chaque dossier doit contenir hypothèses, énoncé, preuve, limites, dépendances et, si pertinent, exemple calculé.
+**Avancement : 30/30 démontrés sous hypothèses (XV–XLIV), avec l'extension XV.1 ; Livre III clôturé.**
+
+[Clôture et qualification consolidée](LIVRE-III-CLOTURE.md) · [Manifeste des 93 fichiers](LIVRE-III-MANIFESTE.json) · [Lanceur des 31 scripts](../tests/run-codex-livre-iii.cjs).
+
+Chaque dossier doit contenir hypothèses, énoncé, preuve, limites, dépendances et, si pertinent, exemple calculé.
 
 La publication sur `main` intervient directement après rédaction et vérification de la démonstration ; le registre est actualisé à chaque publication. Une preuve mathématique n'est pas une qualification logicielle.
 
@@ -20,8 +24,8 @@ La publication sur `main` intervient directement après rédaction et vérificat
 
 | Réf. | Nom | Énoncé-cible | Catégories | Dépendances |
 |---|---|---|---|---|
-| XV | [ORBITA](XV-ORBITA.md) — démontré | Réseau quotient exact pour les états scalaires invariants ; multiplicités des interactions conservées. | Angle, Symétrie | VIII, IX |
-| XV.1 | [ORBITA VECTORIALIS](XV.1-ORBITA-VECTORIALIS.md) — démontré | Reconstruction des champs orientés par représentation orthogonale ; dimension déterminée par les stabilisateurs. | Angle, Symétrie, Énergie | VIII, XV |
+| XV | [ORBITA](XV-ORBITA.md) — démontré | Réseau quotient exact pour les états scalaires invariants ; multiplicités des interactions conservées ; exemples vérifiés exactement. | Angle, Symétrie | VIII, IX |
+| XV.1 | [ORBITA VECTORIALIS](XV.1-ORBITA-VECTORIALIS.md) — démontré | Reconstruction des champs orientés par représentation orthogonale ; dimension déterminée par les stabilisateurs ; exemples vérifiés exactement. | Angle, Symétrie, Énergie | VIII, XV |
 | XVI | [STABILITAS](XVI-STABILITAS.md) — démontré | Intersection des symétries des données et des règles ; conservation des symétries résiduelles et raffinement des orbites. Exemple vérifié en arithmétique exacte. | Symétrie, Temps | VIII, IX, XV, XV.1 |
 | XVII | [COMPOSITIO](XVII-COMPOSITIO.md) — démontré | Produit des actions indépendantes ; réduction des systèmes couplés selon les groupes projetés et conservation des interactions. Exemple vérifié en arithmétique exacte. | Angle, Symétrie, Énergie, Perte, Temps | VIII, XV, XV.1, XVI |
 | XVIII | [PROJECTIO](XVIII-PROJECTIO.md) — démontré | Projection orthogonale par moyenne de groupe, séparation des différences, commutation linéaire et contrôle des limites non linéaires. Exemples scalaires et vectoriels vérifiés exactement. | Angle, Symétrie, Énergie, Temps | VIII, IX, XV, XV.1, XVI |
@@ -70,7 +74,7 @@ La publication sur `main` intervient directement après rédaction et vérificat
 | XLI | [COVARIANTIA](XLI-COVARIANTIA.md) — démontré | Invariance orthogonale, covariance tensorielle, transport des résolutions et certificats géométriques, limites de l'équivalence physique ; exemples vérifiés exactement. | Angle, Symétrie, Énergie | VIII, IX, XV.1, XX, XXXIV, XXXIX, XL |
 | XLII | [REFINATIO](XLII-REFINATIO.md) — démontré | Projections emboîtées, gains orthogonaux, partitions conservatives, enrichissement et admission certifiée du raffinement ; exemples vérifiés exactement. | Angle, Symétrie, Énergie | XVIII, XXI, XXVI, XXX, XXXIX, XL, XLI |
 | XLIII | [DISPERSIO](XLIII-DISPERSIO.md) — démontré | Décomposition intra/intergroupes, coût de fusion, moments directionnels, certificats et contribution cinétique non résolue ; exemples vérifiés exactement. | Angle, Énergie, Symétrie, Perte | XXI, XXVI, XXXI, XXXIX, XL, XLI, XLII |
-| XLIV | ECONOMIA | Une stratégie de mutualisation amortit son coût initial lorsque les économies cumulées dépassent le coût de détection, de contrôle, de reconstruction et de maintenance, à précision admissible identique. | Symétrie, Temps | VIII, XXIX, XXX |
+| XLIV | [ECONOMIA](XLIV-ECONOMIA.md) — démontré | Bilan net, amortissement, invalidations, cache, coûts globaux, dominance et choix admissible ; exemples vérifiés exactement. | Symétrie, Temps | VIII, XXVII, XXIX, XXX, XXXI, XXXVIII, XLII, XLIII |
 
 ## Priorité ARKHÉ Origins
 
