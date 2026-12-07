@@ -12,7 +12,7 @@ Ce registre distingue les résultats démontrés sous hypothèses des propositio
 
 ## Livre III — Trente développements (XV–XLIV)
 
-**Avancement : 2/30 démontrés sous hypothèses (XV–XVI), avec l'extension XV.1 ; 28 propositions à formaliser (XVII–XLIV).** Les énoncés-cibles non encore démontrés restent des propositions de travail. Chaque dossier doit contenir hypothèses, énoncé, preuve, limites, dépendances et, si pertinent, exemple calculé.
+**Avancement : 3/30 démontrés sous hypothèses (XV–XVII), avec l'extension XV.1 ; 27 propositions à formaliser (XVIII–XLIV).** Les énoncés-cibles non encore démontrés restent des propositions de travail. Chaque dossier doit contenir hypothèses, énoncé, preuve, limites, dépendances et, si pertinent, exemple calculé.
 
 La publication sur `main` intervient directement après rédaction et vérification de la démonstration ; le registre est actualisé à chaque publication. Une preuve mathématique n'est pas une qualification logicielle.
 
@@ -23,7 +23,7 @@ La publication sur `main` intervient directement après rédaction et vérificat
 | XV | [ORBITA](XV-ORBITA.md) — démontré | Réseau quotient exact pour les états scalaires invariants ; multiplicités des interactions conservées. | Angle, Symétrie | VIII, IX |
 | XV.1 | [ORBITA VECTORIALIS](XV.1-ORBITA-VECTORIALIS.md) — démontré | Reconstruction des champs orientés par représentation orthogonale ; dimension déterminée par les stabilisateurs. | Angle, Symétrie, Énergie | VIII, XV |
 | XVI | [STABILITAS](XVI-STABILITAS.md) — démontré | Intersection des symétries des données et des règles ; conservation des symétries résiduelles et raffinement des orbites. Exemple vérifié en arithmétique exacte. | Symétrie, Temps | VIII, IX, XV, XV.1 |
-| XVII | COMPOSITIO | Pour des systèmes découplés, le produit des groupes de symétrie agit sur le produit de leurs états et permet des réductions indépendantes. | Angle, Symétrie | VIII, XV |
+| XVII | [COMPOSITIO](XVII-COMPOSITIO.md) — démontré | Produit des actions indépendantes ; réduction des systèmes couplés selon les groupes projetés et conservation des interactions. Exemple vérifié en arithmétique exacte. | Angle, Symétrie, Énergie, Perte, Temps | VIII, XV, XV.1, XVI |
 | XVIII | PROJECTIO | Pour un groupe fini d'isométries linéaires, la moyenne de ses actions est la projection orthogonale sur le sous-espace invariant ; elle commute avec tout opérateur linéaire équivariant. | Angle, Symétrie | IX |
 | XIX | DISSYMMETRIA | Borner le défaut de symétrie après plusieurs étapes en combinant défaut d'équivariance et stabilité de l'évolution. | Symétrie, Temps | VIII, XIV |
 | XX | RECONSTRUCTIO | Pour des actions isométriques, la norme quadratique de l'état reconstruit est la somme des normes des représentants pondérées par leurs tailles d'orbite. | Angle, Énergie, Symétrie | VIII, XV |
