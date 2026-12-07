@@ -1,0 +1,82 @@
+# CODEX GEOMETRIA — Registre des théorèmes
+
+**Angle · Énergie · Symétrie · Perte · Temps**
+
+Ce registre distingue les résultats démontrés sous hypothèses des propositions de recherche à formaliser. Une référence attribuée n'est pas une preuve de validité ni de nouveauté scientifique.
+
+## Fondements
+
+- I–VII : références historiques du CODEX ; formalisation individuelle et publication à consolider.
+- [VIII — PARSIMONIA GEOMETRICA](../CODEX-VIII-PARSIMONIA-GEOMETRICA.md) : réduction symétrique et intensification différentielle ; démonstrations publiées.
+- [IX–XIV — Livre II](IX-XIV.md) : INVARIANTIA, QUIES, PROPAGATIO, TRANSMISSIO, PRESSURA, TEMPUS ; démonstrations publiées sous hypothèses explicites.
+
+## Livre III — Trente propositions à formaliser
+
+Toutes les références XV–XLIV ont le statut **À formaliser**. Les énoncés ci-dessous définissent le périmètre des travaux, sans préjuger de leur portée finale. Chaque dossier futur devra contenir hypothèses, énoncé, preuve, limites, dépendances et, si pertinent, exemple calculé.
+
+### Symétrie et équivalence
+
+| Réf. | Nom | Énoncé-cible | Catégories | Dépendances |
+|---|---|---|---|---|
+| XV | ORBITA | Construire le réseau quotient d'un système équivariant à interactions pondérées ; préserver la contribution totale des voisins par orbite. | Angle, Symétrie | VIII, IX |
+| XVI | STABILITAS | Les symétries communes à l'opérateur et à toutes les données après perturbation forment une intersection de stabilisateurs ; elles restent préservées pour une solution unique. | Symétrie, Temps | VIII, IX |
+| XVII | COMPOSITIO | Pour des systèmes découplés, le produit des groupes de symétrie agit sur le produit de leurs états et permet des réductions indépendantes. | Angle, Symétrie | VIII, XV |
+| XVIII | PROJECTIO | Pour un groupe fini d'isométries linéaires, la moyenne de ses actions est la projection orthogonale sur le sous-espace invariant ; elle commute avec tout opérateur linéaire équivariant. | Angle, Symétrie | IX |
+| XIX | DISSYMMETRIA | Borner le défaut de symétrie après plusieurs étapes en combinant défaut d'équivariance et stabilité de l'évolution. | Symétrie, Temps | VIII, XIV |
+| XX | RECONSTRUCTIO | Pour des actions isométriques, la norme quadratique de l'état reconstruit est la somme des normes des représentants pondérées par leurs tailles d'orbite. | Angle, Énergie, Symétrie | VIII, XV |
+
+### Énergie et transmission
+
+| Réf. | Nom | Énoncé-cible | Catégories | Dépendances |
+|---|---|---|---|---|
+| XXI | AGGREGATIO | Les bilans conservatifs sur des partitions emboîtées sont associatifs ; les flux internes s'annulent à chaque regroupement. | Énergie, Perte | XII |
+| XXII | MULTIPLICATIO | Des échanges identiques peuvent être comptabilisés une seule fois puis multipliés par leur nombre, si les contributions et orientations pertinentes sont équivalentes. | Énergie, Symétrie, Perte | XII, XV |
+| XXIII | POSITIVITAS | Pour des stocks non négatifs et des flux sortants non négatifs dont la somme ne dépasse pas le stock disponible, une mise à jour conservative simultanée conserve la positivité. | Énergie, Perte, Temps | XII |
+| XXIV | AEQUILIBRIUM | Sur un graphe fixe, des échanges proportionnels aux écarts de stocks, avec coefficients symétriques et pas admissible, conservent le total et font décroître la dispersion quadratique. | Énergie, Symétrie, Perte, Temps | XII, XXIII |
+| XXV | LIMITATIO | Une mise à jour par combinaison convexe des états voisins préserve leur enveloppe convexe et donc leurs bornes scalaires. | Énergie, Symétrie, Temps | XXIII |
+| XXVI | REDISTRIBUTIO | Une subdivision avec poids non négatifs de somme unité préserve exactement les quantités extensives et leur positivité ; traiter séparément les contraintes couplées. | Angle, Énergie, Perte | XXI, XXIII |
+
+### Temps et causalité
+
+| Réf. | Nom | Énoncé-cible | Catégories | Dépendances |
+|---|---|---|---|---|
+| XXVII | CAUSALITAS | Dans un graphe de dépendances variant dans le temps, un état ne peut être affecté que par une chaîne de dépendances respectant l'ordre temporel. | Angle, Perte, Temps | XI |
+| XXVIII | CONCURRENTIA | Deux mises à jour déterministes dont les écritures sont disjointes et n'affectent pas les lectures mutuelles commutent, sous réserve d'absence d'autres effets observables. | Symétrie, Temps | XI, XXVII |
+| XXIX | MEMORIA | La réutilisation d'un résultat déterministe est exacte lorsque la clé d'équivalence couvre toutes les entrées pertinentes, y compris les versions des règles. | Symétrie, Temps | VIII, X |
+| XXX | CUSTODIA | Une enveloppe d'erreur non négative $b$ vérifiant $A_n b+\rho_n\le b$ à chaque étape demeure invariante pour la récurrence majorante du théorème VIII. | Symétrie, Temps | VIII, XIV |
+| XXXI | INFLUENTIA | Propager à rebours les poids non négatifs d'une grandeur d'intérêt pour majorer la contribution de chaque défaut local à l'erreur finale. | Angle, Symétrie, Temps | VIII, XIV |
+| XXXII | PRAEVISIO | Pour une trajectoire deux fois dérivable dont l'accélération est bornée, contrôler l'erreur d'une extrapolation linéaire par une borne quadratique en durée. | Angle, Temps | XIV |
+
+### Pression et résolution numérique
+
+| Réf. | Nom | Énoncé-cible | Catégories | Dépendances |
+|---|---|---|---|---|
+| XXXIII | ORTHOGONALITAS | La projection orthogonale sur le noyau de la divergence décompose exactement le carré de la norme de la vitesse en partie incompressible et correction. | Angle, Énergie, Symétrie | XIII |
+| XXXIV | CORRECTIO | Une variation du second membre d'un système linéaire à opérateur inchangé peut être traitée par une correction résiduelle ; l'ancienne solution est réutilisable sans reconstruire tout le problème. | Symétrie, Temps | IX, XIII |
+| XXXV | SPECTRUM | Déterminer la plus petite valeur propre positive du Laplacien discret périodique cartésien par ses modes de Fourier, pour certifier les bornes de pression et de vitesse. | Angle, Symétrie | XIII |
+| XXXVI | SEPARATIO | Si un opérateur linéaire commute avec les translations cycliques d'un axe, ses modes de Fourier selon cet axe évoluent indépendamment ; exploiter les modes nuls ou absents. | Angle, Symétrie | IX, XVIII |
+| XXXVII | CONVERGENTIA | Établir la borne de convergence du gradient conjugué pour un opérateur symétrique défini positif et quantifier le rôle du conditionnement. | Symétrie, Temps | IX, XIII, XXXV |
+| XXXVIII | CERTIFICATIO | Pour la projection de PRESSURA, exprimer exactement l'erreur quadratique de vitesse par la forme $r^{\mathsf T}A^+r$, puis obtenir des certificats calculables par majoration spectrale. | Énergie, Symétrie | XIII, XXXIII, XXXV |
+
+### Géométrie, échelles et coût
+
+| Réf. | Nom | Énoncé-cible | Catégories | Dépendances |
+|---|---|---|---|---|
+| XXXIX | VARIATIO | Pour un champ spatial lipschitzien, borner sa variation sur une région par sa constante de Lipschitz et le diamètre de la région. | Angle, Symétrie | VIII |
+| XL | INTERPOLATIO | La reconstruction affine d'un champ deux fois différentiable sur une cellule convexe admet une borne d'erreur quadratique en taille, sous borne de Hessienne et interpolation barycentrique affine exacte. | Angle, Symétrie | XXXIX |
+| XLI | COVARIANTIA | Les normes euclidiennes et de Frobenius des vecteurs et tenseurs transformés par rotations orthogonales sont invariantes ; employer ces invariants comme critères géométriques indépendants du repère. | Angle, Symétrie | VIII, XX |
+| XLII | REFINATIO | Pour des espaces d'approximation emboîtés, l'erreur de projection orthogonale ne peut augmenter lors du raffinement, dans une même norme hilbertienne. | Angle, Symétrie | XVIII, XXXIX |
+| XLIII | DISPERSIO | La dispersion quadratique d'un groupe fusionné se décompose exactement en dispersions internes et écart pondéré des moyennes ; déterminer le coût d'erreur d'une fusion de blocs. | Angle, Énergie, Symétrie | XXI, XLII |
+| XLIV | ECONOMIA | Une stratégie de mutualisation amortit son coût initial lorsque les économies cumulées dépassent le coût de détection, de contrôle, de reconstruction et de maintenance, à précision admissible identique. | Symétrie, Temps | VIII, XXIX, XXX |
+
+## Priorité ARKHÉ Origins
+
+1. XXXIII–XXXVIII : pression, stabilité et contrôle des résidus (HYDROS).
+2. XV, XVIII, XX, XXXIX, XLII, XLIII : réduction géométrique et regroupements contrôlés (HYDROS, MORPHOS).
+3. XXVII–XXXII : ordonnancement, réutilisation et échéances (COUPLING ; application dans ZETA).
+4. XXI–XXVI : échanges, bilans et subdivision conservative (HYDROS).
+5. XVI, XVII, XIX, XL, XLI, XLIV : consolidation des mécanismes communs et mesure du bénéfice.
+
+Ce classement est un ordre de travail, non une hiérarchie des principes fondamentaux. Il n'autorise aucune nouvelle loi physique non démontrée ni aucune duplication des mécanismes existants. Avant intégration, comparer avec les modules natifs et qualifier les gains et les invariants.
+
+[Retour au dépôt](../README.md) · [Codex des régimes de forme](../CODEX-REGIMES.md)
