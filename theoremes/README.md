@@ -12,7 +12,7 @@ Ce registre distingue les résultats démontrés sous hypothèses des propositio
 
 ## Livre III — Trente développements (XV–XLIV)
 
-**Avancement : 18/30 démontrés sous hypothèses (XV–XXXII), avec l'extension XV.1 ; 12 propositions à formaliser (XXXIII–XLIV).** Les énoncés-cibles non encore démontrés restent des propositions de travail. Chaque dossier doit contenir hypothèses, énoncé, preuve, limites, dépendances et, si pertinent, exemple calculé.
+**Avancement : 19/30 démontrés sous hypothèses (XV–XXXIII), avec l'extension XV.1 ; 11 propositions à formaliser (XXXIV–XLIV).** Les énoncés-cibles non encore démontrés restent des propositions de travail. Chaque dossier doit contenir hypothèses, énoncé, preuve, limites, dépendances et, si pertinent, exemple calculé.
 
 La publication sur `main` intervient directement après rédaction et vérification de la démonstration ; le registre est actualisé à chaque publication. Une preuve mathématique n'est pas une qualification logicielle.
 
@@ -54,7 +54,7 @@ La publication sur `main` intervient directement après rédaction et vérificat
 
 | Réf. | Nom | Énoncé-cible | Catégories | Dépendances |
 |---|---|---|---|---|
-| XXXIII | ORTHOGONALITAS | La projection orthogonale sur le noyau de la divergence décompose exactement le carré de la norme de la vitesse en partie incompressible et correction. | Angle, Énergie, Symétrie | XIII |
+| XXXIII | [ORTHOGONALITAS](XXXIII-ORTHOGONALITAS.md) — démontré | Projection de divergence pondérée, jauge, modification minimale, identité énergétique, résidu et contraintes affines ; exemples vérifiés exactement. | Angle, Énergie, Symétrie | IX, XIII, XVIII, XX |
 | XXXIV | CORRECTIO | Une variation du second membre d'un système linéaire à opérateur inchangé peut être traitée par une correction résiduelle ; l'ancienne solution est réutilisable sans reconstruire tout le problème. | Symétrie, Temps | IX, XIII |
 | XXXV | SPECTRUM | Déterminer la plus petite valeur propre positive du Laplacien discret périodique cartésien par ses modes de Fourier, pour certifier les bornes de pression et de vitesse. | Angle, Symétrie | XIII |
 | XXXVI | SEPARATIO | Si un opérateur linéaire commute avec les translations cycliques d'un axe, ses modes de Fourier selon cet axe évoluent indépendamment ; exploiter les modes nuls ou absents. | Angle, Symétrie | IX, XVIII |
