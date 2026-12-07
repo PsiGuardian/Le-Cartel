@@ -2,6 +2,8 @@
 
 [**▶ Lancer la simulation ORIGO en direct**](https://psiguardian.github.io/Le-Cartel/) · [Codex des régimes de forme](CODEX-REGIMES.md)
 
+**Fondements mathématiques :** [CODEX VIII — PARSIMONIA GEOMETRICA](CODEX-VIII-PARSIMONIA-GEOMETRICA.md)
+
 guardian ? Lulz
 
 Vous pourrez donner 1001 mots différents à chaque interactions, mais ce ne sera Jamais que :
