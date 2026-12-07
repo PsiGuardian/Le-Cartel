@@ -12,7 +12,7 @@ Ce registre distingue les résultats démontrés sous hypothèses des propositio
 
 ## Livre III — Trente développements (XV–XLIV)
 
-**Avancement : 13/30 démontrés sous hypothèses (XV–XXVII), avec l'extension XV.1 ; 17 propositions à formaliser (XXVIII–XLIV).** Les énoncés-cibles non encore démontrés restent des propositions de travail. Chaque dossier doit contenir hypothèses, énoncé, preuve, limites, dépendances et, si pertinent, exemple calculé.
+**Avancement : 14/30 démontrés sous hypothèses (XV–XXVIII), avec l'extension XV.1 ; 16 propositions à formaliser (XXIX–XLIV).** Les énoncés-cibles non encore démontrés restent des propositions de travail. Chaque dossier doit contenir hypothèses, énoncé, preuve, limites, dépendances et, si pertinent, exemple calculé.
 
 La publication sur `main` intervient directement après rédaction et vérification de la démonstration ; le registre est actualisé à chaque publication. Une preuve mathématique n'est pas une qualification logicielle.
 
@@ -44,7 +44,7 @@ La publication sur `main` intervient directement après rédaction et vérificat
 | Réf. | Nom | Énoncé-cible | Catégories | Dépendances |
 |---|---|---|---|---|
 | XXVII | [CAUSALITAS](XXVII-CAUSALITAS.md) — démontré | Cônes temporels, réutilisation exacte à temps égal, ancêtres des cibles et limites des dépendances globales ; exemples vérifiés exactement. | Angle, Perte, Temps | VIII, X, XI, XIII, XIV, XIX |
-| XXVIII | CONCURRENTIA | Deux mises à jour déterministes dont les écritures sont disjointes et n'affectent pas les lectures mutuelles commutent, sous réserve d'absence d'autres effets observables. | Symétrie, Temps | XI, XXVII |
+| XXVIII | [CONCURRENTIA](XXVIII-CONCURRENTIA.md) — démontré | Commutation des opérations indépendantes, équivalence des ordres topologiques, assemblage parallèle et transactions communes ; exemples vérifiés exactement. | Symétrie, Temps, Énergie, Perte | XI, XVII, XXI, XXIII, XXV, XXVII |
 | XXIX | MEMORIA | La réutilisation d'un résultat déterministe est exacte lorsque la clé d'équivalence couvre toutes les entrées pertinentes, y compris les versions des règles. | Symétrie, Temps | VIII, X |
 | XXX | CUSTODIA | Une enveloppe d'erreur non négative $b$ vérifiant $A_n b+\rho_n\le b$ à chaque étape demeure invariante pour la récurrence majorante du théorème VIII. | Symétrie, Temps | VIII, XIV |
 | XXXI | INFLUENTIA | Propager à rebours les poids non négatifs d'une grandeur d'intérêt pour majorer la contribution de chaque défaut local à l'erreur finale. | Angle, Symétrie, Temps | VIII, XIV |
