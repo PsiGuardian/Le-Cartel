@@ -12,7 +12,7 @@ Ce registre distingue les résultats démontrés sous hypothèses des propositio
 
 ## Livre III — Trente développements (XV–XLIV)
 
-**Avancement : 10/30 démontrés sous hypothèses (XV–XXIV), avec l'extension XV.1 ; 20 propositions à formaliser (XXV–XLIV).** Les énoncés-cibles non encore démontrés restent des propositions de travail. Chaque dossier doit contenir hypothèses, énoncé, preuve, limites, dépendances et, si pertinent, exemple calculé.
+**Avancement : 11/30 démontrés sous hypothèses (XV–XXV), avec l'extension XV.1 ; 19 propositions à formaliser (XXVI–XLIV).** Les énoncés-cibles non encore démontrés restent des propositions de travail. Chaque dossier doit contenir hypothèses, énoncé, preuve, limites, dépendances et, si pertinent, exemple calculé.
 
 La publication sur `main` intervient directement après rédaction et vérification de la démonstration ; le registre est actualisé à chaque publication. Une preuve mathématique n'est pas une qualification logicielle.
 
@@ -36,7 +36,7 @@ La publication sur `main` intervient directement après rédaction et vérificat
 | XXII | [MULTIPLICATIO](XXII-MULTIPLICATIO.md) — démontré | Orbites d'interactions, multiplicité exacte, orientations, bilans et contraintes communes de disponibilité ; exemples vérifiés exactement. | Énergie, Symétrie, Perte, Angle, Temps | XII, XV, XV.1, XX, XXI |
 | XXIII | [POSITIVITAS](XXIII-POSITIVITAS.md) — démontré | Non-négativité des stocks, budgets simultanés, allocation proportionnelle, causalité et quantification conservative ; exemples vérifiés exactement. | Énergie, Perte, Symétrie, Temps | XII, XVI, XXI, XXII |
 | XXIV | [AEQUILIBRIUM](XXIV-AEQUILIBRIUM.md) — démontré | Diffusion conservative à capacités pondérées, décroissance de dispersion, conditions spectrales de convergence et pas admissibles ; exemples vérifiés exactement. | Énergie, Symétrie, Perte, Temps | XII, XVIII, XIX, XXI, XXIII |
-| XXV | LIMITATIO | Une mise à jour par combinaison convexe des états voisins préserve leur enveloppe convexe et donc leurs bornes scalaires. | Énergie, Symétrie, Temps | XXIII |
+| XXV | [LIMITATIO](XXV-LIMITATIO.md) — démontré | Domaines convexes invariants, principe du maximum, budgets bilatéraux et correction conservative ; exemples vérifiés exactement. | Angle, Énergie, Symétrie, Perte, Temps | XXI, XXII, XXIII, XXIV |
 | XXVI | REDISTRIBUTIO | Une subdivision avec poids non négatifs de somme unité préserve exactement les quantités extensives et leur positivité ; traiter séparément les contraintes couplées. | Angle, Énergie, Perte | XXI, XXIII |
 
 ### Temps et causalité
