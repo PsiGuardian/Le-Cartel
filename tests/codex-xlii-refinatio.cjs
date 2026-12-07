@@ -39,14 +39,17 @@ function qualify(assert){
   for(const b of basis){const num=dot(x,b),den=dot(b,b);assert(num%den===0n,"coefficient");const inc=b.map(v=>v*num/den),q=add(p,inc);assert(norm(sub(x,p))===norm(sub(x,q))+norm(inc)&&dot(sub(x,q),inc)===0n,"polynomial enrichment");p=q;polynomial++;}
   assert(eq(p,x),"complete basis");
  }
- // Interpolation (not projection): old constant 0 is exact at target nodes? use fixed reference (0,0,1), coarse interpolant at endpoints linear (0,1/2,1), enriched at all nodes exact.
- // Counterexample using nested spaces and different selection: coarse exact, refined inaccurate.
- assert(norm([0n,0n])<norm([1n,0n]),"enrichment alone not sufficient");
+ // Constant interpolation at center vs affine interpolation at endpoints on five samples.
+ const f=[1n,0n,0n,0n,1n],oldInterp=Array(5).fill(f[2]),newInterp=Array(5).fill(f[0]);
+ assert(f[0]===f[4]&&norm(sub(f,oldInterp))===2n&&norm(sub(f,newInterp))===3n,"nested interpolation is not optimal projection");
  // A zero gain at one split does not prove that descendants are uniform.
  const x=[0n,4n,0n,4n],p=[2n,2n,2n,2n],q=[2n,2n,2n,2n];
  assert(eq(p,q)&&norm(sub(x,p))===16n,"zero immediate gain but nonzero unresolved variance");
- // Reference or metric change can reverse reported error; nonnested larger space can lose exactness.
- assert(norm([0n,0n,0n])<norm([1n,0n,0n]),"nonnested counterexample");
+ // Non-nested spaces span(e1) and span(e2,e3), target e1.
+ const target=[1n,0n,0n],coarse=[target[0],0n,0n],fine=[0n,target[1],target[2]];
+ assert(norm(sub(target,coarse))===0n&&norm(sub(target,fine))===1n,"larger nonnested space");
+ // Prolonging a coarse mean adds no information about the reference.
+ assert(eq([2n,2n,2n,2n],p)&&norm(sub(x,p))===16n,"prolongation alone");
  return {partitions,steps,conservation,local,telescope,polynomial,approximate,zeroGain};
 }
 console.log('REFINATIO:',qualify((c,m)=>assert.ok(c,m)));
