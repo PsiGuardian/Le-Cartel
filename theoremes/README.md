@@ -12,7 +12,7 @@ Ce registre distingue les résultats démontrés sous hypothèses des propositio
 
 ## Livre III — Trente développements (XV–XLIV)
 
-**Avancement : 16/30 démontrés sous hypothèses (XV–XXX), avec l'extension XV.1 ; 14 propositions à formaliser (XXXI–XLIV).** Les énoncés-cibles non encore démontrés restent des propositions de travail. Chaque dossier doit contenir hypothèses, énoncé, preuve, limites, dépendances et, si pertinent, exemple calculé.
+**Avancement : 17/30 démontrés sous hypothèses (XV–XXXI), avec l'extension XV.1 ; 13 propositions à formaliser (XXXII–XLIV).** Les énoncés-cibles non encore démontrés restent des propositions de travail. Chaque dossier doit contenir hypothèses, énoncé, preuve, limites, dépendances et, si pertinent, exemple calculé.
 
 La publication sur `main` intervient directement après rédaction et vérification de la démonstration ; le registre est actualisé à chaque publication. Une preuve mathématique n'est pas une qualification logicielle.
 
@@ -47,7 +47,7 @@ La publication sur `main` intervient directement après rédaction et vérificat
 | XXVIII | [CONCURRENTIA](XXVIII-CONCURRENTIA.md) — démontré | Commutation des opérations indépendantes, équivalence des ordres topologiques, assemblage parallèle et transactions communes ; exemples vérifiés exactement. | Symétrie, Temps, Énergie, Perte | XI, XVII, XXI, XXIII, XXV, XXVII |
 | XXIX | [MEMORIA](XXIX-MEMORIA.md) — démontré | Factorisation par clés suffisantes, traces conditionnelles, réutilisation équivariante et certificat approché ; exemples vérifiés exactement. | Symétrie, Temps, Angle | VIII, X, XV, XV.1, XXVII, XXVIII |
 | XXX | [CUSTODIA](XXX-CUSTODIA.md) — démontré | Enveloppes d'erreur invariantes, certificats communs, construction minimale et marges différentielles ; exemples vérifiés exactement. | Symétrie, Temps | VIII, XIV, XIX, XXVII, XXIX |
-| XXXI | INFLUENTIA | Propager à rebours les poids non négatifs d'une grandeur d'intérêt pour majorer la contribution de chaque défaut local à l'erreur finale. | Angle, Symétrie, Temps | VIII, XIV |
+| XXXI | [INFLUENTIA](XXXI-INFLUENTIA.md) — démontré | Propagation inverse des poids, contributions spatio-temporelles, budgets ciblés et observations cumulées ; exemples vérifiés exactement. | Angle, Symétrie, Temps | VIII, XIV, XXVII, XXIX, XXX |
 | XXXII | PRAEVISIO | Pour une trajectoire deux fois dérivable dont l'accélération est bornée, contrôler l'erreur d'une extrapolation linéaire par une borne quadratique en durée. | Angle, Temps | XIV |
 
 ### Pression et résolution numérique
