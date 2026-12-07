@@ -12,7 +12,7 @@ Ce registre distingue les résultats démontrés sous hypothèses des propositio
 
 ## Livre III — Trente développements (XV–XLIV)
 
-**Avancement : 24/30 démontrés sous hypothèses (XV–XXXVIII), avec l'extension XV.1 ; 6 propositions à formaliser (XXXIX–XLIV).** Les énoncés-cibles non encore démontrés restent des propositions de travail. Chaque dossier doit contenir hypothèses, énoncé, preuve, limites, dépendances et, si pertinent, exemple calculé.
+**Avancement : 25/30 démontrés sous hypothèses (XV–XXXIX), avec l'extension XV.1 ; 5 propositions à formaliser (XL–XLIV).** Les énoncés-cibles non encore démontrés restent des propositions de travail. Chaque dossier doit contenir hypothèses, énoncé, preuve, limites, dépendances et, si pertinent, exemple calculé.
 
 La publication sur `main` intervient directement après rédaction et vérification de la démonstration ; le registre est actualisé à chaque publication. Une preuve mathématique n'est pas une qualification logicielle.
 
@@ -65,7 +65,7 @@ La publication sur `main` intervient directement après rédaction et vérificat
 
 | Réf. | Nom | Énoncé-cible | Catégories | Dépendances |
 |---|---|---|---|---|
-| XXXIX | VARIATIO | Pour un champ spatial lipschitzien, borner sa variation sur une région par sa constante de Lipschitz et le diamètre de la région. | Angle, Symétrie | VIII |
+| XXXIX | [VARIATIO](XXXIX-VARIATIO.md) — démontré | Variation lipschitzienne, diamètre admissible, représentants minimax et conservatifs, variance et couverture certifiée ; exemples vérifiés exactement. | Angle, Symétrie, Énergie | VIII, XVIII, XXI, XXVI, XXX |
 | XL | INTERPOLATIO | La reconstruction affine d'un champ deux fois différentiable sur une cellule convexe admet une borne d'erreur quadratique en taille, sous borne de Hessienne et interpolation barycentrique affine exacte. | Angle, Symétrie | XXXIX |
 | XLI | COVARIANTIA | Les normes euclidiennes et de Frobenius des vecteurs et tenseurs transformés par rotations orthogonales sont invariantes ; employer ces invariants comme critères géométriques indépendants du repère. | Angle, Symétrie | VIII, XX |
 | XLII | REFINATIO | Pour des espaces d'approximation emboîtés, l'erreur de projection orthogonale ne peut augmenter lors du raffinement, dans une même norme hilbertienne. | Angle, Symétrie | XVIII, XXXIX |
