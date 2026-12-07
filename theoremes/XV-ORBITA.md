@@ -92,3 +92,7 @@ L'équivalence doit inclure les sources, conditions aux limites et interactions 
 **Statut :** démontré sous hypothèses en arithmétique exacte. Cadre fondé sur les notions établies de graphes quotients et de partitions équitables ; gains HYDROS non mesurés.
 
 [Registre](README.md)
+
+## Qualification reproductible — clôture du Livre III
+
+[Script Node.js](../tests/codex-xv-orbita.cjs) : 12 symétries du groupe diédral, 425 états de trajectoires du quotient du graphe à sept éléments, avec contrôle de réciprocité, conservation et positivité. Exécuté en JavaScript avec BigInt, sans échec d'assertion. Il s'agit d'une qualification d'exemples, non d'un moteur natif.
