@@ -12,7 +12,7 @@ Ce registre distingue les résultats démontrés sous hypothèses des propositio
 
 ## Livre III — Trente développements (XV–XLIV)
 
-**Avancement : 7/30 démontrés sous hypothèses (XV–XXI), avec l'extension XV.1 ; 23 propositions à formaliser (XXII–XLIV).** Les énoncés-cibles non encore démontrés restent des propositions de travail. Chaque dossier doit contenir hypothèses, énoncé, preuve, limites, dépendances et, si pertinent, exemple calculé.
+**Avancement : 8/30 démontrés sous hypothèses (XV–XXII), avec l'extension XV.1 ; 22 propositions à formaliser (XXIII–XLIV).** Les énoncés-cibles non encore démontrés restent des propositions de travail. Chaque dossier doit contenir hypothèses, énoncé, preuve, limites, dépendances et, si pertinent, exemple calculé.
 
 La publication sur `main` intervient directement après rédaction et vérification de la démonstration ; le registre est actualisé à chaque publication. Une preuve mathématique n'est pas une qualification logicielle.
 
@@ -33,7 +33,7 @@ La publication sur `main` intervient directement après rédaction et vérificat
 | Réf. | Nom | Énoncé-cible | Catégories | Dépendances |
 |---|---|---|---|---|
 | XXI | [AGGREGATIO](XXI-AGGREGATIO.md) — démontré | Associativité conservative, flux d'interface, fermeture dynamique et réaffectation des stocks ; exemples vérifiés exactement. | Énergie, Perte, Angle, Temps | XII, XV, XVII, XX |
-| XXII | MULTIPLICATIO | Des échanges identiques peuvent être comptabilisés une seule fois puis multipliés par leur nombre, si les contributions et orientations pertinentes sont équivalentes. | Énergie, Symétrie, Perte | XII, XV |
+| XXII | [MULTIPLICATIO](XXII-MULTIPLICATIO.md) — démontré | Orbites d'interactions, multiplicité exacte, orientations, bilans et contraintes communes de disponibilité ; exemples vérifiés exactement. | Énergie, Symétrie, Perte, Angle, Temps | XII, XV, XV.1, XX, XXI |
 | XXIII | POSITIVITAS | Pour des stocks non négatifs et des flux sortants non négatifs dont la somme ne dépasse pas le stock disponible, une mise à jour conservative simultanée conserve la positivité. | Énergie, Perte, Temps | XII |
 | XXIV | AEQUILIBRIUM | Sur un graphe fixe, des échanges proportionnels aux écarts de stocks, avec coefficients symétriques et pas admissible, conservent le total et font décroître la dispersion quadratique. | Énergie, Symétrie, Perte, Temps | XII, XXIII |
 | XXV | LIMITATIO | Une mise à jour par combinaison convexe des états voisins préserve leur enveloppe convexe et donc leurs bornes scalaires. | Énergie, Symétrie, Temps | XXIII |
