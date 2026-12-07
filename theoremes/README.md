@@ -12,7 +12,7 @@ Ce registre distingue les résultats démontrés sous hypothèses des propositio
 
 ## Livre III — Trente développements (XV–XLIV)
 
-**Avancement : 3/30 démontrés sous hypothèses (XV–XVII), avec l'extension XV.1 ; 27 propositions à formaliser (XVIII–XLIV).** Les énoncés-cibles non encore démontrés restent des propositions de travail. Chaque dossier doit contenir hypothèses, énoncé, preuve, limites, dépendances et, si pertinent, exemple calculé.
+**Avancement : 4/30 démontrés sous hypothèses (XV–XVIII), avec l'extension XV.1 ; 26 propositions à formaliser (XIX–XLIV).** Les énoncés-cibles non encore démontrés restent des propositions de travail. Chaque dossier doit contenir hypothèses, énoncé, preuve, limites, dépendances et, si pertinent, exemple calculé.
 
 La publication sur `main` intervient directement après rédaction et vérification de la démonstration ; le registre est actualisé à chaque publication. Une preuve mathématique n'est pas une qualification logicielle.
 
@@ -24,7 +24,7 @@ La publication sur `main` intervient directement après rédaction et vérificat
 | XV.1 | [ORBITA VECTORIALIS](XV.1-ORBITA-VECTORIALIS.md) — démontré | Reconstruction des champs orientés par représentation orthogonale ; dimension déterminée par les stabilisateurs. | Angle, Symétrie, Énergie | VIII, XV |
 | XVI | [STABILITAS](XVI-STABILITAS.md) — démontré | Intersection des symétries des données et des règles ; conservation des symétries résiduelles et raffinement des orbites. Exemple vérifié en arithmétique exacte. | Symétrie, Temps | VIII, IX, XV, XV.1 |
 | XVII | [COMPOSITIO](XVII-COMPOSITIO.md) — démontré | Produit des actions indépendantes ; réduction des systèmes couplés selon les groupes projetés et conservation des interactions. Exemple vérifié en arithmétique exacte. | Angle, Symétrie, Énergie, Perte, Temps | VIII, XV, XV.1, XVI |
-| XVIII | PROJECTIO | Pour un groupe fini d'isométries linéaires, la moyenne de ses actions est la projection orthogonale sur le sous-espace invariant ; elle commute avec tout opérateur linéaire équivariant. | Angle, Symétrie | IX |
+| XVIII | [PROJECTIO](XVIII-PROJECTIO.md) — démontré | Projection orthogonale par moyenne de groupe, séparation des différences, commutation linéaire et contrôle des limites non linéaires. Exemples scalaires et vectoriels vérifiés exactement. | Angle, Symétrie, Énergie, Temps | VIII, IX, XV, XV.1, XVI |
 | XIX | DISSYMMETRIA | Borner le défaut de symétrie après plusieurs étapes en combinant défaut d'équivariance et stabilité de l'évolution. | Symétrie, Temps | VIII, XIV |
 | XX | RECONSTRUCTIO | Pour des actions isométriques, la norme quadratique de l'état reconstruit est la somme des normes des représentants pondérées par leurs tailles d'orbite. | Angle, Énergie, Symétrie | VIII, XV |
 
