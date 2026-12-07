@@ -12,7 +12,7 @@ Ce registre distingue les résultats démontrés sous hypothèses des propositio
 
 ## Livre III — Trente développements (XV–XLIV)
 
-**Avancement : 26/30 démontrés sous hypothèses (XV–XL), avec l'extension XV.1 ; 4 propositions à formaliser (XLI–XLIV).** Les énoncés-cibles non encore démontrés restent des propositions de travail. Chaque dossier doit contenir hypothèses, énoncé, preuve, limites, dépendances et, si pertinent, exemple calculé.
+**Avancement : 27/30 démontrés sous hypothèses (XV–XLI), avec l'extension XV.1 ; 3 propositions à formaliser (XLII–XLIV).** Les énoncés-cibles non encore démontrés restent des propositions de travail. Chaque dossier doit contenir hypothèses, énoncé, preuve, limites, dépendances et, si pertinent, exemple calculé.
 
 La publication sur `main` intervient directement après rédaction et vérification de la démonstration ; le registre est actualisé à chaque publication. Une preuve mathématique n'est pas une qualification logicielle.
 
@@ -67,7 +67,7 @@ La publication sur `main` intervient directement après rédaction et vérificat
 |---|---|---|---|---|
 | XXXIX | [VARIATIO](XXXIX-VARIATIO.md) — démontré | Variation lipschitzienne, diamètre admissible, représentants minimax et conservatifs, variance et couverture certifiée ; exemples vérifiés exactement. | Angle, Symétrie, Énergie | VIII, XVIII, XXI, XXVI, XXX |
 | XL | [INTERPOLATIO](XL-INTERPOLATIO.md) — démontré | Interpolation affine exacte, borne quadratique de courbure, données incertaines, reconstruction conservative et limiteurs convexes ; exemples vérifiés exactement. | Angle, Symétrie, Énergie | VIII, XXV, XXVI, XXX, XXXIX |
-| XLI | COVARIANTIA | Les normes euclidiennes et de Frobenius des vecteurs et tenseurs transformés par rotations orthogonales sont invariantes ; employer ces invariants comme critères géométriques indépendants du repère. | Angle, Symétrie | VIII, XX |
+| XLI | [COVARIANTIA](XLI-COVARIANTIA.md) — démontré | Invariance orthogonale, covariance tensorielle, transport des résolutions et certificats géométriques, limites de l'équivalence physique ; exemples vérifiés exactement. | Angle, Symétrie, Énergie | VIII, IX, XV.1, XX, XXXIV, XXXIX, XL |
 | XLII | REFINATIO | Pour des espaces d'approximation emboîtés, l'erreur de projection orthogonale ne peut augmenter lors du raffinement, dans une même norme hilbertienne. | Angle, Symétrie | XVIII, XXXIX |
 | XLIII | DISPERSIO | La dispersion quadratique d'un groupe fusionné se décompose exactement en dispersions internes et écart pondéré des moyennes ; déterminer le coût d'erreur d'une fusion de blocs. | Angle, Énergie, Symétrie | XXI, XLII |
 | XLIV | ECONOMIA | Une stratégie de mutualisation amortit son coût initial lorsque les économies cumulées dépassent le coût de détection, de contrôle, de reconstruction et de maintenance, à précision admissible identique. | Symétrie, Temps | VIII, XXIX, XXX |
