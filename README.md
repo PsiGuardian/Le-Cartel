@@ -2,7 +2,7 @@
 
 [**▶ Lancer la simulation ORIGO en direct**](https://psiguardian.github.io/Le-Cartel/) · [Codex des régimes de forme](CODEX-REGIMES.md)
 
-**Fondements mathématiques :** [CODEX VIII — PARSIMONIA GEOMETRICA](CODEX-VIII-PARSIMONIA-GEOMETRICA.md)
+**Fondements mathématiques :** [CODEX VIII — PARSIMONIA GEOMETRICA](CODEX-VIII-PARSIMONIA-GEOMETRICA.md) · [Registre des théorèmes I–XLIV](theoremes/README.md)
 
 guardian ? Lulz
 
