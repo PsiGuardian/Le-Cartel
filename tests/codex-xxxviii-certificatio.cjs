@@ -49,7 +49,8 @@ function qualify(assert){
  }
  // Diagonal operator diag(1,16): scale E by 16, exact Fourier-like split.
  for(let x=-8n;x<=8n;x++)for(let y=-8n;y<=8n;y++){
-  const R=x*x+y*y,E=16n*x*x+y*y;
+  const R=x*x+y*y,q4=[4n*x,y],E=dot(q4,q4);
+  assert(eq(mv([[1n,0n],[0n,4n]],q4),[4n*x,4n*y]),"scaled correction realizes residual");
   assert(R<=E&&E<=16n*R,"equal norm different spectral amplification");
   assert(E===16n*x*x+y*y,"modal sum");modal++;
   if(x===0n||y===0n){assert(x===0n?E===R:E===16n*R,"sharp spectral limit");sharp++;}
