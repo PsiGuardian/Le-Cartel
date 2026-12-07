@@ -1,0 +1,543 @@
+{
+  "schemaVersion": 1,
+  "scope": "Livre III (XV–XLIV), extension XV.1",
+  "date": "2026-12-07",
+  "theorems": 30,
+  "extensions": 1,
+  "checks": {
+    "scriptsPassed": 31,
+    "assertions": 3564292,
+    "execution": "JavaScript V8, adaptateur local node:assert/strict pour les opérations utilisées ; SPECTRUM comprend aussi des essais flottants",
+    "proofAudit": "présence, marqueurs de démonstration et d'hypothèses/limites ; pas de revue formelle indépendante",
+    "illustrationAudit": "présence et balises SVG ; pas de qualification visuelle exhaustive"
+  },
+  "entries": [
+    {
+      "id": "XV",
+      "name": "ORBITA",
+      "proof": {
+        "path": "theoremes/XV-ORBITA.md",
+        "gitBlobSha1": "52dd102febb7cd453e3d9510232f7602203a74dc"
+      },
+      "test": {
+        "path": "tests/codex-xv-orbita.cjs",
+        "gitBlobSha1": "9bc11a54ee6806328800cc9bd74096948897988b"
+      },
+      "illustration": {
+        "path": "illustrations/codex-xv-orbita.svg",
+        "gitBlobSha1": "cdcd5e7fb93bb5fbaafbe47920fc421702861831"
+      },
+      "assertions": 865
+    },
+    {
+      "id": "XV.1",
+      "name": "ORBITA VECTORIALIS",
+      "proof": {
+        "path": "theoremes/XV.1-ORBITA-VECTORIALIS.md",
+        "gitBlobSha1": "df33791c4c839dbad524817d9673308446aa2602"
+      },
+      "test": {
+        "path": "tests/codex-xv.1-vectorialis.cjs",
+        "gitBlobSha1": "7440b80f78e4cb48c63f940cb79a1d2125cf6cea"
+      },
+      "illustration": {
+        "path": "illustrations/codex-xv.1-vectorialis.svg",
+        "gitBlobSha1": "2649ca137bdd1e7f805323b79fd81907888b4f9d"
+      },
+      "assertions": 600
+    },
+    {
+      "id": "XVI",
+      "name": "STABILITAS",
+      "proof": {
+        "path": "theoremes/XVI-STABILITAS.md",
+        "gitBlobSha1": "26694c1df6f6f4719e5296e386d2856a9c81e995"
+      },
+      "test": {
+        "path": "tests/codex-xvi-stabilitas.cjs",
+        "gitBlobSha1": "243f926c5a3d91b69b6f17bff0932ec9b22115e1"
+      },
+      "illustration": {
+        "path": "illustrations/codex-xvi-stabilitas.svg",
+        "gitBlobSha1": "6cc43fba0ad435ca153ce8a89fd2e8569d8faed0"
+      },
+      "assertions": 167
+    },
+    {
+      "id": "XVII",
+      "name": "COMPOSITIO",
+      "proof": {
+        "path": "theoremes/XVII-COMPOSITIO.md",
+        "gitBlobSha1": "ce9492b53c47c77dfeddbd2a261a63d92e6b97e1"
+      },
+      "test": {
+        "path": "tests/codex-xvii-compositio.cjs",
+        "gitBlobSha1": "74494cca355e10a44a240c78a2f78b0d1e48008c"
+      },
+      "illustration": {
+        "path": "illustrations/codex-xvii-compositio.svg",
+        "gitBlobSha1": "7b334a1fa57890453fcffcab65e654d298d0cdff"
+      },
+      "assertions": 401
+    },
+    {
+      "id": "XVIII",
+      "name": "PROJECTIO",
+      "proof": {
+        "path": "theoremes/XVIII-PROJECTIO.md",
+        "gitBlobSha1": "9b6766d9df721b4419bc8de7b0faac82d7ab0efc"
+      },
+      "test": {
+        "path": "tests/codex-xviii-projectio.cjs",
+        "gitBlobSha1": "5a4455160440ac5932cf2bc3eca0ce5782c082b6"
+      },
+      "illustration": {
+        "path": "illustrations/codex-xviii-projectio.svg",
+        "gitBlobSha1": "bb7050f0585b7790580de7b102886fcb1e96c035"
+      },
+      "assertions": 417
+    },
+    {
+      "id": "XIX",
+      "name": "DISSYMMETRIA",
+      "proof": {
+        "path": "theoremes/XIX-DISSYMMETRIA.md",
+        "gitBlobSha1": "35cafc2a588582463a239545e7cfdf1766f192c6"
+      },
+      "test": {
+        "path": "tests/codex-xix-dissymmetria.cjs",
+        "gitBlobSha1": "d8b7499befba10194bfb934192da03e7bdb14ff0"
+      },
+      "illustration": {
+        "path": "illustrations/codex-xix-dissymmetria.svg",
+        "gitBlobSha1": "f4f7fea3e8aa5e646d2fb3c9a82e52c28be987a1"
+      },
+      "assertions": 1568
+    },
+    {
+      "id": "XX",
+      "name": "RECONSTRUCTIO",
+      "proof": {
+        "path": "theoremes/XX-RECONSTRUCTIO.md",
+        "gitBlobSha1": "ef583fd4542fe11f4e26e1e71e3ea4a04bcd1646"
+      },
+      "test": {
+        "path": "tests/codex-xx-reconstructio.cjs",
+        "gitBlobSha1": "1512bbc3740b023e372a57cb7c9208cfba085f46"
+      },
+      "illustration": {
+        "path": "illustrations/codex-xx-reconstructio.svg",
+        "gitBlobSha1": "eb22afc45b7c3d83750d9c557c3774f9f4307ee2"
+      },
+      "assertions": 3157
+    },
+    {
+      "id": "XXI",
+      "name": "AGGREGATIO",
+      "proof": {
+        "path": "theoremes/XXI-AGGREGATIO.md",
+        "gitBlobSha1": "42cd8bcceab9fcde29942a15b86df238d1398ca0"
+      },
+      "test": {
+        "path": "tests/codex-xxi-aggregatio.cjs",
+        "gitBlobSha1": "f538b164e305cd8da68f97fdde662dfbb8150640"
+      },
+      "illustration": {
+        "path": "illustrations/codex-xxi-aggregatio.svg",
+        "gitBlobSha1": "b1b36686f3c1900c2564aef45f2ff2724cda58e2"
+      },
+      "assertions": 2626
+    },
+    {
+      "id": "XXII",
+      "name": "MULTIPLICATIO",
+      "proof": {
+        "path": "theoremes/XXII-MULTIPLICATIO.md",
+        "gitBlobSha1": "de21381d9e29be803cf0827c7993d49fe216e8db"
+      },
+      "test": {
+        "path": "tests/codex-xxii-multiplicatio.cjs",
+        "gitBlobSha1": "aeeb1a2952e0667629ca4a0cb47b25c0ec7b88b2"
+      },
+      "illustration": {
+        "path": "illustrations/codex-xxii-multiplicatio.svg",
+        "gitBlobSha1": "73c44e1ff5173fa03e85bd7a516ac603c9c9ce76"
+      },
+      "assertions": 4179
+    },
+    {
+      "id": "XXIII",
+      "name": "POSITIVITAS",
+      "proof": {
+        "path": "theoremes/XXIII-POSITIVITAS.md",
+        "gitBlobSha1": "38034fd07aca001b8482b8e4dce744e5a38b3f0e"
+      },
+      "test": {
+        "path": "tests/codex-xxiii-positivitas.cjs",
+        "gitBlobSha1": "ea134448a201095a84a09e3b23bc997af0093dbe"
+      },
+      "illustration": {
+        "path": "illustrations/codex-xxiii-positivitas.svg",
+        "gitBlobSha1": "f18b28d1b700fc7096e8af7ca3cfb0ad44c53a47"
+      },
+      "assertions": 46914
+    },
+    {
+      "id": "XXIV",
+      "name": "AEQUILIBRIUM",
+      "proof": {
+        "path": "theoremes/XXIV-AEQUILIBRIUM.md",
+        "gitBlobSha1": "7dcbc2557800d0661f9d62c68e184eb99ef54bb4"
+      },
+      "test": {
+        "path": "tests/codex-xxiv-aequilibrium.cjs",
+        "gitBlobSha1": "0a3a64cc6b4ecfbb5897d0c7d6cec3f2ec2b5938"
+      },
+      "illustration": {
+        "path": "illustrations/codex-xxiv-aequilibrium.svg",
+        "gitBlobSha1": "bac39bb906df2c33130a7d914ae92ca610a45afc"
+      },
+      "assertions": 114804
+    },
+    {
+      "id": "XXV",
+      "name": "LIMITATIO",
+      "proof": {
+        "path": "theoremes/XXV-LIMITATIO.md",
+        "gitBlobSha1": "cdbc1974f231f3e58e572b1cef4338f5c2dbdc87"
+      },
+      "test": {
+        "path": "tests/codex-xxv-limitatio.cjs",
+        "gitBlobSha1": "57c8a2a3314db5d4274f09d64fbaa6ac8b160cc0"
+      },
+      "illustration": {
+        "path": "illustrations/codex-xxv-limitatio.svg",
+        "gitBlobSha1": "70be60fa8c31cf31b6e2b0778762ff98ed40010f"
+      },
+      "assertions": 958799
+    },
+    {
+      "id": "XXVI",
+      "name": "REDISTRIBUTIO",
+      "proof": {
+        "path": "theoremes/XXVI-REDISTRIBUTIO.md",
+        "gitBlobSha1": "7a68eb1ffd64bc34d62dd53cb819857b682ac030"
+      },
+      "test": {
+        "path": "tests/codex-xxvi-redistributio.cjs",
+        "gitBlobSha1": "52da742454a13e48e469d89440a9e0caba237e07"
+      },
+      "illustration": {
+        "path": "illustrations/codex-xxvi-redistributio.svg",
+        "gitBlobSha1": "4e18da9df9cbf0b852f1982dfea572f59436e0df"
+      },
+      "assertions": 107694
+    },
+    {
+      "id": "XXVII",
+      "name": "CAUSALITAS",
+      "proof": {
+        "path": "theoremes/XXVII-CAUSALITAS.md",
+        "gitBlobSha1": "8da1b290e833f294d198b85f0549806e6353f442"
+      },
+      "test": {
+        "path": "tests/codex-xxvii-causalitas.cjs",
+        "gitBlobSha1": "faa1eb0b2012fc6682761db004f653c50b348c03"
+      },
+      "illustration": {
+        "path": "illustrations/codex-xxvii-causalitas.svg",
+        "gitBlobSha1": "ee9fb290c74c6e841d60df21196be6e1babccd87"
+      },
+      "assertions": 163844
+    },
+    {
+      "id": "XXVIII",
+      "name": "CONCURRENTIA",
+      "proof": {
+        "path": "theoremes/XXVIII-CONCURRENTIA.md",
+        "gitBlobSha1": "96413c2cce1aabe0df8d24f6bce0cd858089b0fb"
+      },
+      "test": {
+        "path": "tests/codex-xxviii-concurrentia.cjs",
+        "gitBlobSha1": "4a70c7186da1adbbf9efdd533f75d8730d8065df"
+      },
+      "illustration": {
+        "path": "illustrations/codex-xxviii-concurrentia.svg",
+        "gitBlobSha1": "90a59a3f4c9ce9b1ad4dd123d199e039418aaab7"
+      },
+      "assertions": 10411
+    },
+    {
+      "id": "XXIX",
+      "name": "MEMORIA",
+      "proof": {
+        "path": "theoremes/XXIX-MEMORIA.md",
+        "gitBlobSha1": "900fe1a914e3b65842b514ee935af706ddb5cad4"
+      },
+      "test": {
+        "path": "tests/codex-xxix-memoria.cjs",
+        "gitBlobSha1": "421c42da4d465362cec33c67d28ea8ab2e3e9537"
+      },
+      "illustration": {
+        "path": "illustrations/codex-xxix-memoria.svg",
+        "gitBlobSha1": "af429e706d68d6651e23652d46e68a3e98a559eb"
+      },
+      "assertions": 271265
+    },
+    {
+      "id": "XXX",
+      "name": "CUSTODIA",
+      "proof": {
+        "path": "theoremes/XXX-CUSTODIA.md",
+        "gitBlobSha1": "8ee1e297966ff61fc0009c1165e1e61d81afcb66"
+      },
+      "test": {
+        "path": "tests/codex-xxx-custodia.cjs",
+        "gitBlobSha1": "1bc0589cc4ac732b379a96e71adf9efde1fa766a"
+      },
+      "illustration": {
+        "path": "illustrations/codex-xxx-custodia.svg",
+        "gitBlobSha1": "7cb7c3a919c52651c335d9b5169bfdd8f7482095"
+      },
+      "assertions": 18213
+    },
+    {
+      "id": "XXXI",
+      "name": "INFLUENTIA",
+      "proof": {
+        "path": "theoremes/XXXI-INFLUENTIA.md",
+        "gitBlobSha1": "5ff82e41159036d790f8da99aa02b224b137df6e"
+      },
+      "test": {
+        "path": "tests/codex-xxxi-influentia.cjs",
+        "gitBlobSha1": "e5f024a3383f62e2e9c08b4708005ac11e555acb"
+      },
+      "illustration": {
+        "path": "illustrations/codex-xxxi-influentia.svg",
+        "gitBlobSha1": "9b9e7512e8d729caaade796ab97e82449facb86b"
+      },
+      "assertions": 11481
+    },
+    {
+      "id": "XXXII",
+      "name": "PRAEVISIO",
+      "proof": {
+        "path": "theoremes/XXXII-PRAEVISIO.md",
+        "gitBlobSha1": "ce9e9234f71d733d21a33c43640ea00bbfdb006f"
+      },
+      "test": {
+        "path": "tests/codex-xxxii-praevisio.cjs",
+        "gitBlobSha1": "f06f5dda8114314d632eb0626ce4628c82ea9dcc"
+      },
+      "illustration": {
+        "path": "illustrations/codex-xxxii-praevisio.svg",
+        "gitBlobSha1": "3e933571fe929567cbd97a41f44e340d68618a8b"
+      },
+      "assertions": 41351
+    },
+    {
+      "id": "XXXIII",
+      "name": "ORTHOGONALITAS",
+      "proof": {
+        "path": "theoremes/XXXIII-ORTHOGONALITAS.md",
+        "gitBlobSha1": "cae41b3a1d43d1c6b97419e39fb46a203db8a569"
+      },
+      "test": {
+        "path": "tests/codex-xxxiii-orthogonalitas.cjs",
+        "gitBlobSha1": "3ad571febb5491fcc412abbc2e1371154e8c25bc"
+      },
+      "illustration": {
+        "path": "illustrations/codex-xxxiii-orthogonalitas.svg",
+        "gitBlobSha1": "ef38a462421763df774843da4c17f455002d9da1"
+      },
+      "assertions": 64128
+    },
+    {
+      "id": "XXXIV",
+      "name": "CORRECTIO",
+      "proof": {
+        "path": "theoremes/XXXIV-CORRECTIO.md",
+        "gitBlobSha1": "0e150db3e0c879818451f0445eacf88718525f2a"
+      },
+      "test": {
+        "path": "tests/codex-xxxiv-correctio.cjs",
+        "gitBlobSha1": "9e1094d5d2bc333748cda5d4e78777adca0bf02e"
+      },
+      "illustration": {
+        "path": "illustrations/codex-xxxiv-correctio.svg",
+        "gitBlobSha1": "dfba8b4b61915999241520c865c762b8d463743b"
+      },
+      "assertions": 25518
+    },
+    {
+      "id": "XXXV",
+      "name": "SPECTRUM",
+      "proof": {
+        "path": "theoremes/XXXV-SPECTRUM.md",
+        "gitBlobSha1": "9b10e6265976f30a6a8c26c3301a7de2136e11a6"
+      },
+      "test": {
+        "path": "tests/codex-xxxv-spectrum.cjs",
+        "gitBlobSha1": "955f9223c19127ec2129f0c37c3c06cda95427bc"
+      },
+      "illustration": {
+        "path": "illustrations/codex-xxxv-spectrum.svg",
+        "gitBlobSha1": "ba04e1ce5f4e789ccd27256232d0c1505cc26b46"
+      },
+      "assertions": 97251
+    },
+    {
+      "id": "XXXVI",
+      "name": "SEPARATIO",
+      "proof": {
+        "path": "theoremes/XXXVI-SEPARATIO.md",
+        "gitBlobSha1": "714fe97253ce8b94e91450cf0aaa8d3d60e65606"
+      },
+      "test": {
+        "path": "tests/codex-xxxvi-separatio.cjs",
+        "gitBlobSha1": "ffd8d7b77359ab74960902be628b4d7f8e94d8a0"
+      },
+      "illustration": {
+        "path": "illustrations/codex-xxxvi-separatio.svg",
+        "gitBlobSha1": "83921a4fd2d656a3f8dc50ccbaf59e25ad9aa3cb"
+      },
+      "assertions": 6055
+    },
+    {
+      "id": "XXXVII",
+      "name": "CONVERGENTIA",
+      "proof": {
+        "path": "theoremes/XXXVII-CONVERGENTIA.md",
+        "gitBlobSha1": "d5aa09854bce9db509b26f913574726ee29eed17"
+      },
+      "test": {
+        "path": "tests/codex-xxxvii-convergentia.cjs",
+        "gitBlobSha1": "8b56455cd8a1ecaafdce3ff28a44b61322710c39"
+      },
+      "illustration": {
+        "path": "illustrations/codex-xxxvii-convergentia.svg",
+        "gitBlobSha1": "0b3317797fb3cd2b08f122ac8b41d792e75e447f"
+      },
+      "assertions": 14977
+    },
+    {
+      "id": "XXXVIII",
+      "name": "CERTIFICATIO",
+      "proof": {
+        "path": "theoremes/XXXVIII-CERTIFICATIO.md",
+        "gitBlobSha1": "703d83ab9b773797a8e7432297e9fa369b6ea41f"
+      },
+      "test": {
+        "path": "tests/codex-xxxviii-certificatio.cjs",
+        "gitBlobSha1": "ca894b81007b9565e48cfb4f63730951f14af0e5"
+      },
+      "illustration": {
+        "path": "illustrations/codex-xxxviii-certificatio.svg",
+        "gitBlobSha1": "8fc16976963ceb5e31ac97426b6aef0cf9b37b7a"
+      },
+      "assertions": 11459
+    },
+    {
+      "id": "XXXIX",
+      "name": "VARIATIO",
+      "proof": {
+        "path": "theoremes/XXXIX-VARIATIO.md",
+        "gitBlobSha1": "33d563cf51fd6f7227955a82454aa6a50df166f4"
+      },
+      "test": {
+        "path": "tests/codex-xxxix-variatio.cjs",
+        "gitBlobSha1": "79e3ac2d87d906bc09077adb16c45413b97eeed0"
+      },
+      "illustration": {
+        "path": "illustrations/codex-xxxix-variatio.svg",
+        "gitBlobSha1": "9d53769429b974bc34abdcd63d349eef5195c5f0"
+      },
+      "assertions": 87691
+    },
+    {
+      "id": "XL",
+      "name": "INTERPOLATIO",
+      "proof": {
+        "path": "theoremes/XL-INTERPOLATIO.md",
+        "gitBlobSha1": "cf9576c43fe7cfe4c4771c652058a213a08e36a3"
+      },
+      "test": {
+        "path": "tests/codex-xl-interpolatio.cjs",
+        "gitBlobSha1": "77d09722d8c0e649942534bd1b4ccf31249156d0"
+      },
+      "illustration": {
+        "path": "illustrations/codex-xl-interpolatio.svg",
+        "gitBlobSha1": "b96d3c820b49583885d18e514f0a663796dc4062"
+      },
+      "assertions": 47794
+    },
+    {
+      "id": "XLI",
+      "name": "COVARIANTIA",
+      "proof": {
+        "path": "theoremes/XLI-COVARIANTIA.md",
+        "gitBlobSha1": "0412d5995c898b3d27e073ddebe9f4a162c67e4c"
+      },
+      "test": {
+        "path": "tests/codex-xli-covariantia.cjs",
+        "gitBlobSha1": "8ecc4340b55cc3c3d35d65b2f5723a2a7fda7390"
+      },
+      "illustration": {
+        "path": "illustrations/codex-xli-covariantia.svg",
+        "gitBlobSha1": "9846c6a111d9b5974bc408988c16c9dea69d8da7"
+      },
+      "assertions": 189123
+    },
+    {
+      "id": "XLII",
+      "name": "REFINATIO",
+      "proof": {
+        "path": "theoremes/XLII-REFINATIO.md",
+        "gitBlobSha1": "459abc55dd435879fe541b4aebafc0535769a2a7"
+      },
+      "test": {
+        "path": "tests/codex-xlii-refinatio.cjs",
+        "gitBlobSha1": "8667cfd92641b0009e0f144c2bded6064c544d0c"
+      },
+      "illustration": {
+        "path": "illustrations/codex-xlii-refinatio.svg",
+        "gitBlobSha1": "779cdd78895afbdbf9949bdb28b2e86f274d9874"
+      },
+      "assertions": 384715
+    },
+    {
+      "id": "XLIII",
+      "name": "DISPERSIO",
+      "proof": {
+        "path": "theoremes/XLIII-DISPERSIO.md",
+        "gitBlobSha1": "46c2f7205a95e52cbfacbb13395cfe2bbcbbfc9f"
+      },
+      "test": {
+        "path": "tests/codex-xliii-dispersio.cjs",
+        "gitBlobSha1": "59f0842c2091022877cdccb9d27117bc1bf5bf51"
+      },
+      "illustration": {
+        "path": "illustrations/codex-xliii-dispersio.svg",
+        "gitBlobSha1": "240491f804490f9c1c74d6aa15eab79b07a3918c"
+      },
+      "assertions": 352838
+    },
+    {
+      "id": "XLIV",
+      "name": "ECONOMIA",
+      "proof": {
+        "path": "theoremes/XLIV-ECONOMIA.md",
+        "gitBlobSha1": "1820f5753e1ba3b92c4b4a379d1d49ed3a59b389"
+      },
+      "test": {
+        "path": "tests/codex-xliv-economia.cjs",
+        "gitBlobSha1": "7237f04f8e6f8ec483e8c72651f6337d65132fb6"
+      },
+      "illustration": {
+        "path": "illustrations/codex-xliv-economia.svg",
+        "gitBlobSha1": "6c70bbeb5ecd0f4f6292bd9e3890b1f1c75cbc81"
+      },
+      "assertions": 523987
+    }
+  ]
+}
