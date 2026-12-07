@@ -12,7 +12,7 @@ Ce registre distingue les résultats démontrés sous hypothèses des propositio
 
 ## Livre III — Trente développements (XV–XLIV)
 
-**Avancement : 5/30 démontrés sous hypothèses (XV–XIX), avec l'extension XV.1 ; 25 propositions à formaliser (XX–XLIV).** Les énoncés-cibles non encore démontrés restent des propositions de travail. Chaque dossier doit contenir hypothèses, énoncé, preuve, limites, dépendances et, si pertinent, exemple calculé.
+**Avancement : 6/30 démontrés sous hypothèses (XV–XX), avec l'extension XV.1 ; 24 propositions à formaliser (XXI–XLIV).** Les énoncés-cibles non encore démontrés restent des propositions de travail. Chaque dossier doit contenir hypothèses, énoncé, preuve, limites, dépendances et, si pertinent, exemple calculé.
 
 La publication sur `main` intervient directement après rédaction et vérification de la démonstration ; le registre est actualisé à chaque publication. Une preuve mathématique n'est pas une qualification logicielle.
 
@@ -26,7 +26,7 @@ La publication sur `main` intervient directement après rédaction et vérificat
 | XVII | [COMPOSITIO](XVII-COMPOSITIO.md) — démontré | Produit des actions indépendantes ; réduction des systèmes couplés selon les groupes projetés et conservation des interactions. Exemple vérifié en arithmétique exacte. | Angle, Symétrie, Énergie, Perte, Temps | VIII, XV, XV.1, XVI |
 | XVIII | [PROJECTIO](XVIII-PROJECTIO.md) — démontré | Projection orthogonale par moyenne de groupe, séparation des différences, commutation linéaire et contrôle des limites non linéaires. Exemples scalaires et vectoriels vérifiés exactement. | Angle, Symétrie, Énergie, Temps | VIII, IX, XV, XV.1, XVI |
 | XIX | [DISSYMMETRIA](XIX-DISSYMMETRIA.md) — démontré | Bornes de production et amplification des différences, échéance de raffinement et influence quadratique sur la partie symétrique sous hypothèses. Exemples vérifiés exactement. | Symétrie, Angle, Temps | VIII, XIV, XVI, XVIII |
-| XX | RECONSTRUCTIO | Pour des actions isométriques, la norme quadratique de l'état reconstruit est la somme des normes des représentants pondérées par leurs tailles d'orbite. | Angle, Énergie, Symétrie | VIII, XV |
+| XX | [RECONSTRUCTIO](XX-RECONSTRUCTIO.md) — démontré | Isométrie pondérée, compression orthogonale et évaluation directe des observables scalaires, vectorielles et quadratiques ; exemples vérifiés exactement. | Angle, Énergie, Symétrie | VIII, XV, XV.1, XVIII, XIX |
 
 ### Énergie et transmission
 
