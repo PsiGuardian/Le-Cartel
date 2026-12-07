@@ -45,7 +45,12 @@ function qualify(assert){
    assert(abs(x-p)===abs(j)*t*t*t,"jerk sharp bound");jerks++;
  }
  // Velocity discontinuity invalidates the zero-acceleration extrapolation across an impulse.
- assert(0n!==2n,"impulse changes predicted position after event");
+ const tImpulse=1n,dv=2n,tEnd=2n;
+ const xBefore=0n,vBefore=0n;
+ const predicted=xBefore+vBefore*tEnd;
+ const actual=xBefore+vBefore*tEnd+dv*(tEnd-tImpulse);
+ assert(actual===2n&&abs(actual-predicted)===2n,"impulse invalidates smooth zero-acceleration certificate");
+ assert(abs(actual-predicted)===abs(dv)*(tEnd-tImpulse),"impulse contribution");
  return {trajectories,checks,equalities,segments,horizons,clearances,jerks};
 }
 const r=qualify((c,m)=>assert.ok(c,m));
