@@ -10,15 +10,18 @@ Ce registre distingue les résultats démontrés sous hypothèses des propositio
 - [VIII — PARSIMONIA GEOMETRICA](../CODEX-VIII-PARSIMONIA-GEOMETRICA.md) : réduction symétrique et intensification différentielle ; démonstrations publiées.
 - [IX–XIV — Livre II](IX-XIV.md) : INVARIANTIA, QUIES, PROPAGATIO, TRANSMISSIO, PRESSURA, TEMPUS ; démonstrations publiées sous hypothèses explicites.
 
-## Livre III — Trente propositions à formaliser
+## Livre III — Trente développements (XV–XLIV)
 
-Toutes les références XV–XLIV ont le statut **À formaliser**. Les énoncés ci-dessous définissent le périmètre des travaux, sans préjuger de leur portée finale. Chaque dossier futur devra contenir hypothèses, énoncé, preuve, limites, dépendances et, si pertinent, exemple calculé.
+**Avancement : 1/30 démontré sous hypothèses (XV), avec son extension XV.1 ; 29 propositions à formaliser (XVI–XLIV).** Les énoncés-cibles non encore démontrés restent des propositions de travail. Chaque dossier doit contenir hypothèses, énoncé, preuve, limites, dépendances et, si pertinent, exemple calculé.
+
+La publication sur `main` intervient directement après rédaction et vérification de la démonstration ; le registre est actualisé à chaque publication. Une preuve mathématique n'est pas une qualification logicielle.
 
 ### Symétrie et équivalence
 
 | Réf. | Nom | Énoncé-cible | Catégories | Dépendances |
 |---|---|---|---|---|
-| XV | ORBITA | Construire le réseau quotient d'un système équivariant à interactions pondérées ; préserver la contribution totale des voisins par orbite. | Angle, Symétrie | VIII, IX |
+| XV | [ORBITA](XV-ORBITA.md) — démontré | Réseau quotient exact pour les états scalaires invariants ; multiplicités des interactions conservées. | Angle, Symétrie | VIII, IX |
+| XV.1 | [ORBITA VECTORIALIS](XV.1-ORBITA-VECTORIALIS.md) — démontré | Reconstruction des champs orientés par représentation orthogonale ; dimension déterminée par les stabilisateurs. | Angle, Symétrie, Énergie | VIII, XV |
 | XVI | STABILITAS | Les symétries communes à l'opérateur et à toutes les données après perturbation forment une intersection de stabilisateurs ; elles restent préservées pour une solution unique. | Symétrie, Temps | VIII, IX |
 | XVII | COMPOSITIO | Pour des systèmes découplés, le produit des groupes de symétrie agit sur le produit de leurs états et permet des réductions indépendantes. | Angle, Symétrie | VIII, XV |
 | XVIII | PROJECTIO | Pour un groupe fini d'isométries linéaires, la moyenne de ses actions est la projection orthogonale sur le sous-espace invariant ; elle commute avec tout opérateur linéaire équivariant. | Angle, Symétrie | IX |
