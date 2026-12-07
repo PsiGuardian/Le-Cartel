@@ -12,7 +12,7 @@ Ce registre distingue les résultats démontrés sous hypothèses des propositio
 
 ## Livre III — Trente développements (XV–XLIV)
 
-**Avancement : 23/30 démontrés sous hypothèses (XV–XXXVII), avec l'extension XV.1 ; 7 propositions à formaliser (XXXVIII–XLIV).** Les énoncés-cibles non encore démontrés restent des propositions de travail. Chaque dossier doit contenir hypothèses, énoncé, preuve, limites, dépendances et, si pertinent, exemple calculé.
+**Avancement : 24/30 démontrés sous hypothèses (XV–XXXVIII), avec l'extension XV.1 ; 6 propositions à formaliser (XXXIX–XLIV).** Les énoncés-cibles non encore démontrés restent des propositions de travail. Chaque dossier doit contenir hypothèses, énoncé, preuve, limites, dépendances et, si pertinent, exemple calculé.
 
 La publication sur `main` intervient directement après rédaction et vérification de la démonstration ; le registre est actualisé à chaque publication. Une preuve mathématique n'est pas une qualification logicielle.
 
@@ -59,7 +59,7 @@ La publication sur `main` intervient directement après rédaction et vérificat
 | XXXV | [SPECTRUM](XXXV-SPECTRUM.md) — démontré | Spectre périodique cartésien, extrêmes spectraux, conditionnement, bornes de résidu et résolution de Fourier ; exemples vérifiés exactement et numériquement. | Angle, Symétrie, Énergie, Temps | IX, XIII, XV, XXXIII, XXXIV |
 | XXXVI | [SEPARATIO](XXXVI-SEPARATIO.md) — démontré | Fourier partiel, blocs circulants, modes absents, certificats d'omission et limites non linéaires ; exemples vérifiés exactement. | Angle, Symétrie, Énergie, Temps | IX, XIII, XV, XVIII, XXXIII, XXXIV, XXXV |
 | XXXVII | [CONVERGENTIA](XXXVII-CONVERGENTIA.md) — démontré | Optimalité de Krylov, bornes de Tchebychev, préconditionnement, spectre actif et critères d'arrêt physiques ; exemples vérifiés exactement. | Symétrie, Temps, Énergie | IX, XIII, XXX, XXXIII, XXXIV, XXXV, XXXVI |
-| XXXVIII | CERTIFICATIO | Pour la projection de PRESSURA, exprimer exactement l'erreur quadratique de vitesse par la forme $r^{\mathsf T}A^+r$, puis obtenir des certificats calculables par majoration spectrale. | Énergie, Symétrie | XIII, XXXIII, XXXV |
+| XXXVIII | [CERTIFICATIO](XXXVIII-CERTIFICATIO.md) — démontré | Identité résiduelle exacte, bornes spectrales et variationnelles, écart primal-dual et contrôle progressif ; exemples vérifiés exactement. | Énergie, Symétrie | XIII, XXX, XXXIII, XXXIV, XXXV, XXXVI, XXXVII |
 
 ### Géométrie, échelles et coût
 
