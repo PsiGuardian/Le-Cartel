@@ -12,7 +12,6 @@
 | Cube | 120° | 50/50 | 4,5 % | Motif évoquant des cubes ; volume réel non établi. |
 | Maintien | — | Énergies égales | — | `<>` conserve l'énergie commune. |
 | Carence / dérivation | — | Énergies inégales | — | Écart énergétique et changement d'orientation. |
-| Rupture | — | — | — | Continuité interrompue ; cause à identifier. |
 
 **Réglages de l'observation solaire :** énergie 5, temps 2 s, angle inverse et témoin `<>` activés. Durée et historique des réglages non relevés ; reproduction à confirmer depuis l'origine.
 
