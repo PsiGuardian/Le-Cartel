@@ -12,7 +12,7 @@ Ce registre distingue les résultats démontrés sous hypothèses des propositio
 
 ## Livre III — Trente développements (XV–XLIV)
 
-**Avancement : 21/30 démontrés sous hypothèses (XV–XXXV), avec l'extension XV.1 ; 9 propositions à formaliser (XXXVI–XLIV).** Les énoncés-cibles non encore démontrés restent des propositions de travail. Chaque dossier doit contenir hypothèses, énoncé, preuve, limites, dépendances et, si pertinent, exemple calculé.
+**Avancement : 22/30 démontrés sous hypothèses (XV–XXXVI), avec l'extension XV.1 ; 8 propositions à formaliser (XXXVII–XLIV).** Les énoncés-cibles non encore démontrés restent des propositions de travail. Chaque dossier doit contenir hypothèses, énoncé, preuve, limites, dépendances et, si pertinent, exemple calculé.
 
 La publication sur `main` intervient directement après rédaction et vérification de la démonstration ; le registre est actualisé à chaque publication. Une preuve mathématique n'est pas une qualification logicielle.
 
@@ -57,7 +57,7 @@ La publication sur `main` intervient directement après rédaction et vérificat
 | XXXIII | [ORTHOGONALITAS](XXXIII-ORTHOGONALITAS.md) — démontré | Projection de divergence pondérée, jauge, modification minimale, identité énergétique, résidu et contraintes affines ; exemples vérifiés exactement. | Angle, Énergie, Symétrie | IX, XIII, XVIII, XX |
 | XXXIV | [CORRECTIO](XXXIV-CORRECTIO.md) — démontré | Correction résiduelle, erreurs héritées, projection différentielle, sous-espaces invariants et modifications de rang un ; exemples vérifiés exactement. | Symétrie, Temps, Énergie, Angle | IX, XIII, XXVII, XXIX, XXX, XXXIII |
 | XXXV | [SPECTRUM](XXXV-SPECTRUM.md) — démontré | Spectre périodique cartésien, extrêmes spectraux, conditionnement, bornes de résidu et résolution de Fourier ; exemples vérifiés exactement et numériquement. | Angle, Symétrie, Énergie, Temps | IX, XIII, XV, XXXIII, XXXIV |
-| XXXVI | SEPARATIO | Si un opérateur linéaire commute avec les translations cycliques d'un axe, ses modes de Fourier selon cet axe évoluent indépendamment ; exploiter les modes nuls ou absents. | Angle, Symétrie | IX, XVIII |
+| XXXVI | [SEPARATIO](XXXVI-SEPARATIO.md) — démontré | Fourier partiel, blocs circulants, modes absents, certificats d'omission et limites non linéaires ; exemples vérifiés exactement. | Angle, Symétrie, Énergie, Temps | IX, XIII, XV, XVIII, XXXIII, XXXIV, XXXV |
 | XXXVII | CONVERGENTIA | Établir la borne de convergence du gradient conjugué pour un opérateur symétrique défini positif et quantifier le rôle du conditionnement. | Symétrie, Temps | IX, XIII, XXXV |
 | XXXVIII | CERTIFICATIO | Pour la projection de PRESSURA, exprimer exactement l'erreur quadratique de vitesse par la forme $r^{\mathsf T}A^+r$, puis obtenir des certificats calculables par majoration spectrale. | Énergie, Symétrie | XIII, XXXIII, XXXV |
 
