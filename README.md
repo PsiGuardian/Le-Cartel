@@ -1,0 +1,20 @@
+# Le-Cartel
+guardian ? Lulz
+
+Vous pourrez donner 1001 mots différents à chaque interactions, mais ce ne sera Jamais que :
+- Angle — construction.
+- Énergie — maintien.
+- Symétrie — équilibre.
+- Perte — transmission.
+- Temps — évolution.
+- 
+Configuration	Conséquence
+<	Accumulation
+>	Renvoi
+<>	Maintien
+Énergie égale	Symétrie
+Énergie disproportionnée	Dérivation
+Énergie relativement insuffisante	Carence
+
+
+A toutes échelle, pour tout, l'infini complexité vient de l'obfuscation et des occultes mis sur la géométrie.
