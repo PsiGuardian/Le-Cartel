@@ -12,7 +12,7 @@ Ce registre distingue les résultats démontrés sous hypothèses des propositio
 
 ## Livre III — Trente développements (XV–XLIV)
 
-**Avancement : 17/30 démontrés sous hypothèses (XV–XXXI), avec l'extension XV.1 ; 13 propositions à formaliser (XXXII–XLIV).** Les énoncés-cibles non encore démontrés restent des propositions de travail. Chaque dossier doit contenir hypothèses, énoncé, preuve, limites, dépendances et, si pertinent, exemple calculé.
+**Avancement : 18/30 démontrés sous hypothèses (XV–XXXII), avec l'extension XV.1 ; 12 propositions à formaliser (XXXIII–XLIV).** Les énoncés-cibles non encore démontrés restent des propositions de travail. Chaque dossier doit contenir hypothèses, énoncé, preuve, limites, dépendances et, si pertinent, exemple calculé.
 
 La publication sur `main` intervient directement après rédaction et vérification de la démonstration ; le registre est actualisé à chaque publication. Une preuve mathématique n'est pas une qualification logicielle.
 
@@ -48,7 +48,7 @@ La publication sur `main` intervient directement après rédaction et vérificat
 | XXIX | [MEMORIA](XXIX-MEMORIA.md) — démontré | Factorisation par clés suffisantes, traces conditionnelles, réutilisation équivariante et certificat approché ; exemples vérifiés exactement. | Symétrie, Temps, Angle | VIII, X, XV, XV.1, XXVII, XXVIII |
 | XXX | [CUSTODIA](XXX-CUSTODIA.md) — démontré | Enveloppes d'erreur invariantes, certificats communs, construction minimale et marges différentielles ; exemples vérifiés exactement. | Symétrie, Temps | VIII, XIV, XIX, XXVII, XXIX |
 | XXXI | [INFLUENTIA](XXXI-INFLUENTIA.md) — démontré | Propagation inverse des poids, contributions spatio-temporelles, budgets ciblés et observations cumulées ; exemples vérifiés exactement. | Angle, Symétrie, Temps | VIII, XIV, XXVII, XXIX, XXX |
-| XXXII | PRAEVISIO | Pour une trajectoire deux fois dérivable dont l'accélération est bornée, contrôler l'erreur d'une extrapolation linéaire par une borne quadratique en durée. | Angle, Temps | XIV |
+| XXXII | [PRAEVISIO](XXXII-PRAEVISIO.md) — démontré | Extrapolation bornée, échéances de position et vitesse, prédiction quadratique, séparation géométrique et interruptions causales ; exemples vérifiés exactement. | Angle, Temps | VIII, X, XIV, XXVII, XXX, XXXI |
 
 ### Pression et résolution numérique
 
