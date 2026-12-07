@@ -127,3 +127,7 @@ Le cadre s'étend aux tenseurs par $\rho(g)T=R_gTR_g^{\mathsf T}$ et aux pseudov
 **Statut :** démontré sous les hypothèses énoncées, à partir de la théorie établie des représentations et des espaces invariants. Qualification logicielle HYDROS/MORPHOS non réalisée.
 
 [ORBITA scalaire](XV-ORBITA.md) · [Registre](README.md)
+
+## Qualification reproductible — clôture du Livre III
+
+[Script Node.js](../tests/codex-xv.1-vectorialis.cjs) : 25 champs dans une base hexagonale à 60° (norme physique carrée a²+ab+b²), 150 contrôles de rotation, 150 contrôles de réflexion et 225 états de trajectoires du quotient vectoriel. Norme, quantité de mouvement et stabilisateurs vérifiés exactement. Exécuté en JavaScript avec BigInt, sans échec d'assertion. Il s'agit d'une qualification d'exemples, non d'un moteur natif.
