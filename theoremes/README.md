@@ -12,7 +12,7 @@ Ce registre distingue les résultats démontrés sous hypothèses des propositio
 
 ## Livre III — Trente développements (XV–XLIV)
 
-**Avancement : 15/30 démontrés sous hypothèses (XV–XXIX), avec l'extension XV.1 ; 15 propositions à formaliser (XXX–XLIV).** Les énoncés-cibles non encore démontrés restent des propositions de travail. Chaque dossier doit contenir hypothèses, énoncé, preuve, limites, dépendances et, si pertinent, exemple calculé.
+**Avancement : 16/30 démontrés sous hypothèses (XV–XXX), avec l'extension XV.1 ; 14 propositions à formaliser (XXXI–XLIV).** Les énoncés-cibles non encore démontrés restent des propositions de travail. Chaque dossier doit contenir hypothèses, énoncé, preuve, limites, dépendances et, si pertinent, exemple calculé.
 
 La publication sur `main` intervient directement après rédaction et vérification de la démonstration ; le registre est actualisé à chaque publication. Une preuve mathématique n'est pas une qualification logicielle.
 
@@ -46,7 +46,7 @@ La publication sur `main` intervient directement après rédaction et vérificat
 | XXVII | [CAUSALITAS](XXVII-CAUSALITAS.md) — démontré | Cônes temporels, réutilisation exacte à temps égal, ancêtres des cibles et limites des dépendances globales ; exemples vérifiés exactement. | Angle, Perte, Temps | VIII, X, XI, XIII, XIV, XIX |
 | XXVIII | [CONCURRENTIA](XXVIII-CONCURRENTIA.md) — démontré | Commutation des opérations indépendantes, équivalence des ordres topologiques, assemblage parallèle et transactions communes ; exemples vérifiés exactement. | Symétrie, Temps, Énergie, Perte | XI, XVII, XXI, XXIII, XXV, XXVII |
 | XXIX | [MEMORIA](XXIX-MEMORIA.md) — démontré | Factorisation par clés suffisantes, traces conditionnelles, réutilisation équivariante et certificat approché ; exemples vérifiés exactement. | Symétrie, Temps, Angle | VIII, X, XV, XV.1, XXVII, XXVIII |
-| XXX | CUSTODIA | Une enveloppe d'erreur non négative $b$ vérifiant $A_n b+\rho_n\le b$ à chaque étape demeure invariante pour la récurrence majorante du théorème VIII. | Symétrie, Temps | VIII, XIV |
+| XXX | [CUSTODIA](XXX-CUSTODIA.md) — démontré | Enveloppes d'erreur invariantes, certificats communs, construction minimale et marges différentielles ; exemples vérifiés exactement. | Symétrie, Temps | VIII, XIV, XIX, XXVII, XXIX |
 | XXXI | INFLUENTIA | Propager à rebours les poids non négatifs d'une grandeur d'intérêt pour majorer la contribution de chaque défaut local à l'erreur finale. | Angle, Symétrie, Temps | VIII, XIV |
 | XXXII | PRAEVISIO | Pour une trajectoire deux fois dérivable dont l'accélération est bornée, contrôler l'erreur d'une extrapolation linéaire par une borne quadratique en durée. | Angle, Temps | XIV |
 
