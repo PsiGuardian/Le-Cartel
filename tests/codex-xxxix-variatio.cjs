@@ -28,7 +28,7 @@ function qualify(assert){
    assert(actual<=R+2n&&actual>=R-1n,"sample coverage and lower bound");coverage++;
   }
  }
- // Linear maps on integer grid points with Lipschitz squared L²=2.
+ // Linear maps on integer grid points with squared Frobenius Lipschitz bound.
  const points=[[0n,0n],[2n,0n],[0n,2n],[2n,2n]];
  for(let mask=1;mask<16;mask++){
   const X=points.filter((_,i)=>mask>>i&1);
