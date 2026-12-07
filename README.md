@@ -11,7 +11,7 @@ Vous pourrez donner 1001 mots différents à chaque interactions, mais ce ne ser
 
 Configuration	Conséquence :
 - <	Accumulation
-- >	Renvoi
+- Renvoi >
 - <>	Maintien
 - Énergie égale	Symétrie
 - Énergie disproportionnée	Dérivation
