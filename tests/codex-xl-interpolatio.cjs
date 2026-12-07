@@ -67,7 +67,13 @@ function qualify(assert){
   }
  }
  // Skinny triangle (0,0),(1,0),(2,1/n): f=x²; gradient (1,2n).
- for(let n=1n;n<=20n;n++)assert(1n===1n&&2n+2n===4n&&2n*n>=2n,"skinny affine gradient");
+ for(let n=1n;n<=20n;n++){
+  const X=[[0n,0n],[n,0n],[2n*n,1n]],grad=[1n,2n*n];
+  // Coordinates scaled by n. Check actual interpolation and transverse gradient error.
+  assert(X.every(x=>n*dot(grad,x)===x[0]*x[0]),"skinny triangle vertex reproduction");
+  const trueGrad=[2n,0n]; // at (1,0)
+  assert(sq(sub(grad,trueGrad))===1n+4n*n*n,"skinny gradient error");
+ }
  return {simplices,affine,quadratic,sharp,boxes,conservative,limited,remaps,noise};
 }
 console.log('INTERPOLATIO:',qualify((c,m)=>assert.ok(c,m)));
