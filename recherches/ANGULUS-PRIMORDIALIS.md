@@ -125,6 +125,8 @@ Reproduction : node tests/codex-angulus-primordialis.cjs
 
 ## 5. Questions ouvertes
 
+Voir la [suite DIMENSIO](ANGULUS-PRIMORDIALIS-II-DIMENSIO.md) pour l'état actualisé des tâches PRI-08 à PRI-15 et le [laboratoire](dimensio.html).
+
 | ID | Recherche | Fondements |
 |---|---|---|
 | PRI-08 | Déduire ou justifier le postulat de décalage plutôt que l'imposer | Angle, Symétrie |

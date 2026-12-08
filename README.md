@@ -6,7 +6,7 @@
 
 **Fondements mathématiques :** [CODEX VIII — PARSIMONIA GEOMETRICA](CODEX-VIII-PARSIMONIA-GEOMETRICA.md) · [Registre des théorèmes I–XLIV](theoremes/README.md) · [Livre III — clôture complète et qualification](theoremes/LIVRE-III-CLOTURE.md)
 
-**Recherche ORIGO :** [ANGULUS PRIMORDIALIS — géométrie relationnelle et ères](recherches/ANGULUS-PRIMORDIALIS.md).
+**Recherche ORIGO :** [ANGULUS PRIMORDIALIS — géométrie relationnelle et ères](recherches/ANGULUS-PRIMORDIALIS.md) · [II — DIMENSIO](recherches/ANGULUS-PRIMORDIALIS-II-DIMENSIO.md) · [Laboratoire interactif DIMENSIO](https://psiguardian.github.io/Le-Cartel/recherches/dimensio.html).
 
 guardian ? Lulz
 
