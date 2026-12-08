@@ -4,7 +4,7 @@
 
 Statut : proposition de recherche géométrique autonome, avec résultats
 conditionnels démontrés ci-dessous. Le nom Le-Cartel est conservé.
-Le synopsis narratif associé au projet relève de la fiction ; ce document
+Le [synopsis narratif](../SYNOPSIS.md) associé au projet relève de la fiction ; ce document
 ne formule aucune accusation réelle et ne prétend établir aucune loi physique
 ou technologie dissimulée.
 

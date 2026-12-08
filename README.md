@@ -1,5 +1,7 @@
 # Le-Cartel
 
+**Univers narratif :** [Synopsis — Le dernier bouc émissaire](SYNOPSIS.md) (fiction d'anticipation et uchronie).
+
 [**▶ Lancer la simulation ORIGO en direct**](https://psiguardian.github.io/Le-Cartel/) · [Codex des régimes de forme](CODEX-REGIMES.md)
 
 **Fondements mathématiques :** [CODEX VIII — PARSIMONIA GEOMETRICA](CODEX-VIII-PARSIMONIA-GEOMETRICA.md) · [Registre des théorèmes I–XLIV](theoremes/README.md) · [Livre III — clôture complète et qualification](theoremes/LIVRE-III-CLOTURE.md)
