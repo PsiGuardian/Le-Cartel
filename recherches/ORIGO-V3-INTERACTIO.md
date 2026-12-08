@@ -1,3 +1,104 @@
+# ORIGO V.3 — PERSPECTIVA
+
+**ANGLE — ÉNERGIE — SYMÉTRIE — PERTE — TEMPS**
+
+[Expérience principale](origo-v3.html) · [CAMPUS indépendant](origo-campus.html).
+
+Règle en T confirmée par l'auteur. Remplace la construction
+en spirale de DIVISIO. Base : 0d7aa7a362224d24e97e432a1519e5b67d6876a0.
+Le segment initial est seul. La première ouverture produit
+deux segments perpendiculaires de demi-longueur et demi-stock.
+La deuxième division produit deux branches horizontales
+opposées au sommet du segment vertical, chacune recevant
+la moitié du stock de celui-ci. Le segment vertical reste
+une trace géométrique. Les branches suivantes sont traitées
+simultanément par génération, sans réutiliser les stocks
+nouvellement transmis au sein de la même génération.
+
+## Conventions de recherche
+
+Pour un segment actif de direction unitaire u, une référence
+locale v orthogonale est héritée de la direction du parent
+(après la première ouverture). En mode plan, les directions
+des deux descendants sont +v et -v. En mode rotation locale,
+à partir de la troisième génération, elles sont +(u × v)
+et -(u × v). Les descendants partent de l'extrémité du parent,
+ont chacun sa référence u, et reçoivent chacun e/2.
+Le stock du parent devient nul ; sa trace est conservée.
+La première moitié horizontale garde son stock initial.
+La longueur des descendants est fixée à la demi-longueur
+du segment initial, sans réduction à chaque division.
+Ce choix dissocie longueur et énergie mais ne démontre
+aucune loi énergétique ou mécanique de maintien.
+Les traces sans stock ne sont pas des corps physiques.
+
+Les positions et stocks sont représentés en entiers BigInt
+avec unité 2^11. Le rang de l'ensemble des directions est
+calculé exactement par produits vectoriels et scalaires :
+un segment non nul donne rang 1, une direction indépendante
+donne rang 2, une direction hors de leur plan donne rang 3.
+Le graphe connecté conserve ainsi le rang affine de ses
+sommets. En mode plan, z=0 et le rang reste 2. En mode
+rotation locale, le rang 3 est obtenu à la génération 3.
+L'espace ambiant 3D est disponible pour l'expérience ;
+la règle de rotation est une hypothèse prescrite, non une
+démonstration d'émergence spontanée de dimension.
+Le plafond de 11 générations est instrumental.
+Les intersections, superpositions, fermetures de surfaces,
+maintien relatif, maintien absolu, champ et dynamique
+physique ne sont pas encore résolus. Le stock global est
+conservé exactement par les règles de transmission ; il ne
+s'agit pas d'une énergie physique calibrée en joules.
+
+## Interface
+
+Le point d'entrée historique V.3 est actualisé.
+Le noyau origo-division.js reste le seul générateur de ce
+témoin. La caméra Canvas 2D projette les coordonnées 3D
+en orthographique ou perspective ; aucun changement
+de caméra ne déclenche de transformation du modèle.
+Orbiter par glissement, déplacer par clic droit ou Maj,
+zoomer par molette, boutons et gestes à deux pointeurs.
+Vues face, dessus, perspective, recentrage et cadre
+adaptatif ; filtrage des branches actives et couleurs par
+axe ou génération. Pas automatique ou manuel et export
+JSON schema=2 avec stocks exacts sérialisés en chaînes.
+Le mode de bifurcation réinitialise l'expérience.
+Les recouvrements géométriques peuvent apparaître :
+les branches restent distinctes par identité et filiation.
+
+## Qualification ciblée
+
+node --test tests/codex-interactio.cjs tests/codex-campus.cjs tests/codex-origo-v3.cjs tests/codex-origo-division.cjs
+
+21/21 réussis. Les deux tests de la règle obsolète en
+spirale sont remplacés par trois tests : premières
+générations exactes, contrôle comparatif des rangs jusqu'à
+11 générations, conservation locale et globale, opposition
+et orthogonalité des enfants, filiation et rejet des
+entrées hors contrat. Les 18 autres tests restent inchangés.
+
+Chromium local avec scripts intégrés en ligne : état initial,
+T, rang 3, contrôle plan, rotation par glissement, vues,
+zoom, lecture/pause, export et absence de débordement
+horizontal à 390 px ; aucune erreur JavaScript observée.
+Captures du T, de la sixième génération en perspective
+et de la version mobile vérifiées. Gestes multitouch
+et pan non qualifiés sur matériel réel. Pas de qualification
+du déploiement GitHub Pages dans cet essai.
+Les blobs publiés correspondent aux fichiers exécutés.
+ELECTRA, CAMPUS, RELATIO, le Livre III et les frameworks
+demeurent inchangés. Le couplage des lois du générateur
+historique aux nouvelles branches reste à développer ;
+il n'est pas prétendu réalisé par cette interface.
+
+## Historique — versions remplacées
+
+Le texte qui suit documente les expériences antérieures,
+et non le comportement actuel de PERSPECTIVA.
+
+---
+
 # ORIGO V.3 — DIVISIO : correction du générateur
 
 **ANGLE — ÉNERGIE — SYMÉTRIE — PERTE — TEMPS**
