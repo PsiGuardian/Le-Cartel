@@ -198,7 +198,7 @@ Limites : 32 solides pleins, budgets explicites de découpage et
 raccordement, mêmes identifiants de domaines. Aucun changement de
 SYNOPSIS.md, ELECTRA, Livre III ou des quatre frameworks.
 
-Suite proposée : COHAERENTIA VI — CONSOLIDATIO. Définir les
+Suite publiée : [COHAERENTIA VI — CONSOLIDATIO](ANGULUS-PRIMORDIALIS-VI-6-CONSOLIDATIO.md). Définir les
 provenances multiples et l'identité des faces, fusionner les fragments
 coplanaires sans perdre les cavités ni les jonctions, établir un
 contrat distinct pour les surfaces isolées. Puis exposer un flux
