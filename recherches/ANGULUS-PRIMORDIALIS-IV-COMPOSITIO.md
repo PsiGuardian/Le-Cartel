@@ -190,7 +190,7 @@ de benchmark multidomaine, ni intégration dans les frameworks.
 | PRI-34 | Hiérarchie de groupes contigus ; génération spatiale générale ouverte |
 | PRI-35 | Laboratoire ciblé qualifié dans Chromium |
 
-Suite proposée : ANGULUS PRIMORDIALIS V — CONFLUENTIA.
+Suite publiée : [ANGULUS PRIMORDIALIS V — CONFLUENTIA](ANGULUS-PRIMORDIALIS-V-CONFLUENTIA.md).
 Étendre les raccordements à des faces orientées, aux graphes
 avec cycles et aux subdivisions non conformes ; tester la
 compatibilité des chemins et des transformations ; rechercher
