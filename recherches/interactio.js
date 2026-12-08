@@ -1,4 +1,5 @@
 'use strict';
+(function(){
 // INTERACTIO I: discrete relational model; no physical force law.
 const check=(ok,msg)=>{if(!ok)throw new RangeError(msg);};
 const integer=x=>typeof x==='bigint';
@@ -27,4 +28,6 @@ function transfer(state,moves,duration){
 }
 function scaleLedger(state,energy,time){check(integer(energy)&&energy>0n&&integer(time)&&time>0n,'invalid scale');transfer(state,[],1n);return {time:state.time*time,reserve:state.reserve*energy,stocks:new Map([...state.stocks].map(([k,v])=>[k,v*energy]))};}
 const total=s=>[...s.stocks.values()].reduce((a,b)=>a+b,s.reserve);
-module.exports={analyze,gauge,transfer,scaleLedger,total};
+const api={analyze,gauge,transfer,scaleLedger,total};
+if(typeof module==='object'&&module.exports)module.exports=api;else globalThis.Interactio=api;
+})();

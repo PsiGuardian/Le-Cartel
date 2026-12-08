@@ -1,6 +1,7 @@
 'use strict';
+(function(){
 // CAMPUS: oriented incidence and exact noncompact quadratic field dynamics.
-const I=require('./interactio.js');
+const I=typeof module==='object'&&module.exports?require('./interactio.js'):globalThis.Interactio;
 const check=(v,m)=>{if(!v)throw new RangeError(m);},abs=x=>x<0n?-x:x;
 const gcd=(a,b)=>{a=abs(a);b=abs(b);while(b)[a,b]=[b,a%b];return a;};
 const frac=(n,d=1n)=>{check(d>0n,'positive denominator required');const g=gcd(n,d);return {n:n/g,d:d/g};};
@@ -41,4 +42,6 @@ function step(m,input,{damp=false}={}){const s=state(m,input),q=m.substeps,K=adj
 function gauge(m,s,chi){check(Array.isArray(chi)&&chi.length===m.nodes.length&&chi.every(x=>typeof x==='bigint'),'invalid lifted gauge');const d=gradient(m,chi);return state(m,{...s,A:s.A.map((a,i)=>a+s.den*d[i])});}
 // Units are external calibrations, not a derivation of physical constants.
 function units(m,{length=1n,time=1n,energy=1n}={}){check([length,time,energy].every(x=>typeof x==='bigint'&&x>0n),'invalid units');return {length,stepDuration:frac(time,m.substeps),speedUnit:frac(length,time),energy};}
-module.exports={compile,gradient,curl,adjoint,divergence,holonomy,state,observe,step,gauge,units};
+const api={compile,gradient,curl,adjoint,divergence,holonomy,state,observe,step,gauge,units};
+if(typeof module==='object'&&module.exports)module.exports=api;else globalThis.Campus=api;
+})();
