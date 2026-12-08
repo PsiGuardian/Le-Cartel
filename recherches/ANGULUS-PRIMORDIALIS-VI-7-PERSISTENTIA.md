@@ -245,7 +245,7 @@ modifié lors de ce développement.
 | PRI-50 | Deltas de groupes, partage des groupes inchangés ; copies et parcours globaux résiduels |
 | PRI-55 | 68 tests, grilles compactes jusqu'à 125 domaines, microbenchmark et contrat candidat MORPHOS ; intégration et qualification générale ouvertes |
 
-Suite proposée : COHAERENTIA VIII — TRANSMISSIO. Qualifier
+Suite publiée : [COHAERENTIA VIII — TRANSMISSIO](ANGULUS-PRIMORDIALIS-VI-8-TRANSMISSIO.md). Qualifier
 l'identité des régions et la mémoire des réapparitions, réduire
 les parcours et copies par des index persistants de plans,
 exposer un récepteur transactionnel versionné et tester la

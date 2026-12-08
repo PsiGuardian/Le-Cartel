@@ -246,34 +246,109 @@ function persistentRecords(cache,id,frames){return cache.fragments.get(id).map((
 });}
 function related(a,b){for(const [key,p] of a.charts){const q=b.charts.get(key);if(q&&positiveOverlap(p,q))return true;}return false;}
 // Caller supplies successive immutable boundary caches from the same lineage.
-function persistentBoundary(cache,previous=null,{rebuildPlanes=false}={}){
+function persistentBoundary(cache,previous=null,{rebuildPlanes=false,memoryRevisions=0}={}){
+ check(Number.isSafeInteger(memoryRevisions)&&memoryRevisions>=0&&memoryRevisions<=128,'invalid memory window');
+ const dormant=new Map([...(previous?.dormant??[])].filter(([,v])=>cache.revision-v.revision<=memoryRevisions));
  check(!previous||cache.revision===previous.revision+1&&JSON.stringify(cache.ids)===JSON.stringify(previous.boundary.ids),'incompatible boundary revision');
  const records=new Map(previous?.records),frames=new Map(),dirty=[],before=[],after=[];let nextId=previous?.nextId??0;
  for(const id of cache.ids){if(previous&&cache.fragments.get(id)===previous.boundary.fragments.get(id)&&cache.contours.get(id)===previous.boundary.contours.get(id))continue;
   dirty.push(id);before.push(...(records.get(id)??[]));const rs=persistentRecords(cache,id,frames);records.set(id,rs);after.push(...rs);}
- if(previous&&!dirty.length&&!rebuildPlanes)return {...previous,boundary:cache,revision:cache.revision,events:[],retired:[],work:{owners:0,comparisons:0,planes:0},delta:{baseRevision:previous.revision,revision:cache.revision,removed:[],replacements:[],events:[],retired:[]}};
+ if(previous&&!dirty.length&&!rebuildPlanes)return {...previous,dormant,boundary:cache,revision:cache.revision,events:[],retired:[],work:{owners:0,comparisons:0,planes:0},delta:{baseRevision:previous.revision,revision:cache.revision,removed:[],replacements:[],events:[],retired:[]}};
  const bySource=new Map();for(const a of before)for(const source of a.charts.keys()){if(!bySource.has(source))bySource.set(source,[]);bySource.get(source).push(a);}
  const parents=new Map(),children=new Map(before.map(a=>[a,[]]));let comparisons=0;
  for(const b of after){const candidates=new Set([...b.charts.keys()].flatMap(k=>bySource.get(k)??[])),ps=[];for(const a of candidates){comparisons++;if(related(a,b)){ps.push(a);children.get(a).push(b);}}parents.set(b,ps);}
- const events=[];for(const b of after){const ps=parents.get(b);if(ps.length===1&&children.get(ps[0]).length===1)b.id=ps[0].id;else{check(Number.isSafeInteger(nextId+1),'lineage ID overflow');b.id='f'+nextId++;}b.record={...b.record,lineageId:b.id};
-  events.push({id:b.id,parents:ps.map(a=>a.id).sort(),kind:ps.length===0?'birth':ps.length===1&&children.get(ps[0]).length===1?'continue':ps.length===1?'split':ps.some(a=>children.get(a).length>1)?'recombine':'merge'});}
+ // A dormant identity can resume only on an isolated one-to-one match.
+ const remembered=new Map(),dormantChildren=new Map(),dormantBySource=new Map();
+ for(const a of dormant.values())for(const key of a.fragment.charts.keys()){if(!dormantBySource.has(key))dormantBySource.set(key,[]);dormantBySource.get(key).push(a);}
+ for(const b of after)for(const a of new Set([...b.charts.keys()].flatMap(k=>dormantBySource.get(k)??[]))){if(related(a.fragment,b)){if(!remembered.has(b))remembered.set(b,[]);remembered.get(b).push(a);if(!dormantChildren.has(a))dormantChildren.set(a,[]);dormantChildren.get(a).push(b);}}
+ const events=[];for(const b of after){const ps=parents.get(b),ms=remembered.get(b)??[],resume=ps.length===0&&ms.length===1&&dormantChildren.get(ms[0]).length===1;
+  if(resume)b.id=ms[0].fragment.id;else if(ps.length===1&&children.get(ps[0]).length===1)b.id=ps[0].id;else{check(Number.isSafeInteger(nextId+1),'lineage ID overflow');b.id='f'+nextId++;}b.record={...b.record,lineageId:b.id};
+  events.push({id:b.id,parents:resume?[b.id]:ps.map(a=>a.id).sort(),kind:resume?'resume':ps.length===0?'birth':ps.length===1&&children.get(ps[0]).length===1?'continue':ps.length===1?'split':ps.some(a=>children.get(a).length>1)?'recombine':'merge'});}
  const retired=before.filter(a=>!children.get(a).some(b=>b.id===a.id)).map(a=>a.id).sort();
- // Reuse plane groups if member references and audited shared-edge status are unchanged.
- const groups=new Map();for(const id of cache.ids)for(const r of records.get(id)){if(!groups.has(r.plane))groups.set(r.plane,[]);groups.get(r.plane).push(r.record);}
+ // Once a remembered footprint intersects a visible successor, do not resurrect it again.
+ for(const a of dormantChildren.keys())dormant.delete(a.fragment.id);
+ if(memoryRevisions)for(const a of before)if(children.get(a).length===0)dormant.set(a.id,{fragment:a,revision:cache.revision});
+ while(dormant.size>4096)dormant.delete(dormant.keys().next().value);
+ // Maintain plane membership from changed owners; no global traversal of their fragments.
+ const touched=new Set([...before,...after].map(r=>r.plane)),dirtySet=new Set(dirty),groups=new Map(previous?.groups),rank=new Map(cache.ids.map((id,i)=>[id,i]));
+ const owner=r=>JSON.parse(r.sourceId)[0],position=r=>records.get(owner(r)).findIndex(x=>x.record===r),order=(a,b)=>rank.get(owner(a))-rank.get(owner(b))||position(a)-position(b);
+ const added=new Map();for(const r of after){if(!added.has(r.plane))added.set(r.plane,[]);added.get(r.plane).push(r.record);}
+ for(const plane of touched){const rs=[...(groups.get(plane)??[]).filter(r=>!dirtySet.has(owner(r))),...(added.get(plane)??[])].sort(order);if(rs.length)groups.set(plane,rs);else groups.delete(plane);}
+ // Preserve historical deterministic ordering by first member; scan groups, not all fragments.
+ const ordered=new Map([...groups].sort((a,b)=>order(a[1][0],b[1][0])));
  const regions=new Map(),removed=[],replacements=[];let rebuilt=0;
- for(const [plane,rs] of groups){const old=previous?.groups.get(plane),same=old&&old.length===rs.length&&rs.every((r,i)=>r===old[i]&&r.vertexKeys.every((a,j)=>{const k=edgeKey(a,r.vertexKeys[(j+1)%r.vertexKeys.length]);return cache.audit.edges.get(k).bad===previous.boundary.audit.edges.get(k).bad;}));
-  if(same){groups.set(plane,old);if(!rebuildPlanes){regions.set(plane,previous.regions.get(plane));continue;}}
+ for(const [plane,rs] of ordered){const old=previous?.groups.get(plane),same=old&&old.length===rs.length&&rs.every((r,i)=>r===old[i]&&r.vertexKeys.every((a,j)=>{const k=edgeKey(a,r.vertexKeys[(j+1)%r.vertexKeys.length]);return cache.audit.edges.get(k).bad===previous.boundary.audit.edges.get(k).bad;}));
+  if(same){ordered.set(plane,old);if(!rebuildPlanes){regions.set(plane,previous.regions.get(plane));continue;}}
   const ps=planarPatches(cache,new Map([[plane,rs]]));regions.set(plane,ps);replacements.push({plane,regions:ps});rebuilt++;
  }
  for(const plane of previous?.groups.keys()??[])if(!groups.has(plane))removed.push(plane);
- return {boundary:cache,revision:cache.revision,records,groups,regions,nextId,events,retired,work:{owners:dirty.length,comparisons,planes:rebuilt},delta:{baseRevision:previous?.revision??null,revision:cache.revision,removed,replacements,events,retired}};
+ return {boundary:cache,revision:cache.revision,records,groups:ordered,regions,nextId,dormant,events,retired,work:{owners:dirty.length,comparisons,planes:rebuilt},delta:{baseRevision:previous?.revision??null,revision:cache.revision,removed,replacements,events,retired}};
 }
 // Triangulate convex members, not holes: each member is already an exact partition cell.
-function triangulateRegion(region){
+function triangulateRegion(region,options={}){
  const triangles=[];for(const member of region.members){const vs=member.vertexKeys.map(parseVertex),center=sample(vs);check(vs.length>=3,'invalid member contour');
   const emit=keys=>triangles.push({vertexKeys:keys,sourceId:member.sourceId,fragmentKey:member.fragmentKey,lineageId:member.lineageId??null,provenance:member.provenance});
-  if(vs.length===3)emit(member.vertexKeys.slice());else for(let i=0;i<vs.length;i++){const j=(i+1)%vs.length;check(cross(diff(vs[i],center),diff(vs[j],center)).some(x=>x!==0n),'degenerate triangle');emit([vkey(center),member.vertexKeys[i],member.vertexKeys[j]]);}
+  if(vs.length===3)emit(member.vertexKeys.slice());else if(options.simplify===true&&vs.slice(1,-1).every((v,i)=>cross(diff(v,vs[0]),diff(vs[i+2],vs[0])).some(x=>x!==0n))){for(let i=1;i+1<vs.length;i++)emit([member.vertexKeys[0],member.vertexKeys[i],member.vertexKeys[i+1]]);}else for(let i=0;i<vs.length;i++){const j=(i+1)%vs.length;check(cross(diff(vs[i],center),diff(vs[j],center)).some(x=>x!==0n),'degenerate triangle');emit([vkey(center),member.vertexKeys[i],member.vertexKeys[j]]);}
  }return triangles;
 }
-const api={intersection,pair,union,pairCache,updateCache,approximate,exterior,updateExterior,materializeExterior,planarPatches,foldedContact,surfaceLayer,persistentBoundary,triangulateRegion};if(typeof module==='object'&&module.exports)module.exports=api;else root.INTERSECTIO=api;
+// TRANSMISSIO — region lineage, bounded visibility memory and receiver/projection contracts.
+function transmissio(cache,previous=null,{stream=previous?.stream,memoryRevisions=8}={}){
+ check(typeof stream==='string'&&stream.length>0&&stream.length<=128&&(!previous||stream===previous.stream),'invalid stream');
+ const state=persistentBoundary(cache,previous?.state??null,{memoryRevisions}),oldByMember=new Map(),oldRegions=[];
+ if(previous&&state.work.owners===0)return {...previous,state,delta:{schema:1,stream,baseRevision:previous.state.revision,revision:state.revision,removed:[],replacements:[],events:[],retired:[],regionEvents:[],retiredRegions:[]}};
+ for(const rs of previous?.regions.values()??[])for(const r of rs){oldRegions.push(r);for(const m of r.members)oldByMember.set(m.lineageId,r);}
+ const eventsById=new Map(state.events.map(e=>[e.id,e])),children=new Map(oldRegions.map(r=>[r,[]])),candidates=[];
+ for(const [plane,rs] of state.regions)for(const r of rs){const parents=new Set();for(const m of r.members){for(const id of [m.lineageId,...(eventsById.get(m.lineageId)?.parents??[])]){const p=oldByMember.get(id);if(p)parents.add(p);}}
+  const c={plane,r,parents:[...parents]};candidates.push(c);for(const p of parents)children.get(p).push(c);}
+ let nextRegion=previous?.nextRegion??0;const regions=new Map(),regionEvents=[],retiredRegions=[];
+ for(const c of candidates){const ps=c.parents,unique=ps.length===1&&children.get(ps[0]).length===1;let r;
+  if(unique&&ps[0].plane===c.plane&&ps[0].members.length===c.r.members.length&&ps[0].members.every((m,i)=>m===c.r.members[i])&&JSON.stringify(ps[0].loops)===JSON.stringify(c.r.loops))r=ps[0];else{check(Number.isSafeInteger(nextRegion+1),'region ID overflow');r={...c.r,regionId:unique?ps[0].regionId:'r'+nextRegion++};regionEvents.push({id:r.regionId,parents:ps.map(p=>p.regionId).sort(),kind:unique?'continue':!ps.length?'birth':ps.length===1?'split':ps.some(p=>children.get(p).length>1)?'recombine':'merge'});}
+  if(!regions.has(c.plane))regions.set(c.plane,[]);regions.get(c.plane).push(r);
+ }
+ for(const r of oldRegions)if(!children.get(r).some(c=>c.parents.length===1&&children.get(r).length===1))retiredRegions.push(r.regionId);
+ const replacements=[],removed=[];for(const [plane,rs] of regions){const old=previous?.regions.get(plane);if(old&&old.length===rs.length&&rs.every((r,i)=>r===old[i]))regions.set(plane,old);else replacements.push({plane,regions:rs});}
+ for(const plane of previous?.regions.keys()??[])if(!regions.has(plane))removed.push(plane);
+ const delta={schema:1,stream,baseRevision:previous?.state.revision??null,revision:state.revision,removed,replacements,events:state.events,retired:state.retired,regionEvents,retiredRegions};
+ return {stream,state,regions,nextRegion,delta};
+}
+const wireInteger=s=>typeof s==='string'&&s.length<=4096&&/^(0|-?[1-9][0-9]*)$/.test(s);
+function wireQuad(key,vertex){check(typeof key==='string'&&key.length<=16384,'wire key budget');const a=key.split(',');check(a.length===4&&a.every(wireInteger),'invalid wire key');const q=a.map(BigInt);check(q.reduce(gcd,0n)===1n&&(vertex?q[3]>0n:q.slice(0,3).some(x=>x!==0n)),'noncanonical wire key');return q;}
+const validId=(s,prefix)=>typeof s==='string'&&s.length<=32&&new RegExp('^'+prefix+'(0|[1-9][0-9]*)$').test(s);
+function validateWireRegion(r,plane){
+ check(r&&r.plane===plane&&validId(r.regionId,'r')&&Array.isArray(r.members)&&r.members.length>0&&r.members.length<=65536&&Array.isArray(r.loops)&&r.loops.length>0&&r.loops.length<=65536&&Number.isFinite(r.area)&&r.area>0,'invalid wire region');
+ const [x,y,z,h]=wireQuad(plane,false),normal=[x,y,z],edges=new Map();let vertices=0;
+ function contour(keys,sign,convex){check(Array.isArray(keys)&&keys.length>=3&&keys.length<=16384&&new Set(keys).size===keys.length,'invalid wire contour');vertices+=keys.length;check(vertices<=100000,'wire vertex budget');const vs=keys.map(k=>{const [x,y,z,d]=wireQuad(k,true),n=[x,y,z];check(dot(normal,n)===h*d,'noncoplanar wire vertex');return {n,d};});
+  if(convex){check(vs.length<=1024,'wire convex budget');const a=vs[0];let positive=false;for(let i=1;i+1<vs.length;i++){const o=dot(normal,cross(diff(vs[i],a),diff(vs[i+1],a)));check(o>=0n,'inverted wire member');if(o>0n)positive=true;}check(positive,'degenerate wire member');
+   for(let i=0;i<vs.length;i++){const u=vs[i],v=vs[(i+1)%vs.length];check(vs.every(w=>dot(normal,cross(diff(v,u),diff(w,u)))>=0n),'nonconvex wire member');}}
+  for(let i=0;i<keys.length;i++){const a=keys[i],b=keys[(i+1)%keys.length],k=edgeKey(a,b);edges.set(k,(edges.get(k)??0)+sign*(a<b?1:-1));}}
+ for(const m of r.members){check(m&&validId(m.lineageId,'f')&&typeof m.sourceId==='string'&&m.sourceId.length<=256&&typeof m.fragmentKey==='string'&&m.fragmentKey.length<=65536&&Array.isArray(m.provenance)&&m.provenance.length>0&&m.provenance.length<=128&&Number.isFinite(m.area)&&m.area>0,'invalid wire member');check(m.provenance.every(p=>Array.isArray(p)&&p.length===2&&typeof p[0]==='string'&&p[0].length>0&&p[0].length<=64&&Number.isInteger(p[1])&&p[1]>=0&&p[1]<6)&&m.provenance.some(p=>JSON.stringify(p)===m.sourceId),'invalid wire provenance');contour(m.vertexKeys,1,true);}
+ for(const loop of r.loops)contour(loop,-1,false);check([...edges.values()].every(v=>v===0),'wire contour balance');
+}
+// Pure receiver: input is JSON text, old state is never mutated. Reset is explicit.
+function receiveRegions(previous,json,{reset=false}={}){
+ check(typeof json==='string'&&json.length<=8000000,'wire message budget');const d=JSON.parse(json);
+ check(d&&d.schema===1&&typeof d.stream==='string'&&d.stream.length>0&&d.stream.length<=128&&Number.isSafeInteger(d.revision)&&d.revision>=0,'invalid wire header');
+ if(d.baseRevision===null)check(!previous||reset,'unexpected full reset');else check(previous&&d.stream===previous.stream&&d.baseRevision===previous.revision&&d.revision===previous.revision+1&&!reset,'wire revision mismatch');
+ check(Array.isArray(d.removed)&&Array.isArray(d.replacements)&&d.removed.length+d.replacements.length<=8192&&new Set(d.removed).size===d.removed.length,'wire group budget');
+ const regions=new Map(d.baseRevision===null?[]:previous.regions),seen=new Set(d.removed);
+ for(const p of d.removed){wireQuad(p,false);check(regions.delete(p),'unknown removed plane');}
+ for(const g of d.replacements){check(g&&typeof g.plane==='string'&&!seen.has(g.plane)&&Array.isArray(g.regions)&&g.regions.length>0,'duplicate or empty plane replacement');seen.add(g.plane);for(const r of g.regions)validateWireRegion(r,g.plane);regions.set(g.plane,g.regions);}
+ const regionIds=new Set(),fragmentIds=new Set();for(const rs of regions.values())for(const r of rs){check(!regionIds.has(r.regionId),'duplicate region ID');regionIds.add(r.regionId);for(const m of r.members){check(!fragmentIds.has(m.lineageId),'duplicate fragment ID');fragmentIds.add(m.lineageId);}}
+ check(regionIds.size<=65536&&fragmentIds.size<=65536,'wire state budget');
+ // Event metadata is observational; validate types and IDs without inventing unseen history.
+ const validateEvents=(es,retired,prefix,active)=>{check(Array.isArray(es)&&Array.isArray(retired)&&es.length<=65536&&retired.length<=65536&&new Set(retired).size===retired.length,'wire event budget');const seen=new Set();for(const e of es){check(e&&validId(e.id,prefix)&&active.has(e.id)&&!seen.has(e.id)&&['birth','continue','split','merge','recombine','resume'].includes(e.kind)&&Array.isArray(e.parents)&&e.parents.length<=65536&&e.parents.every(id=>validId(id,prefix)),'invalid wire event');seen.add(e.id);}check(retired.every(id=>validId(id,prefix)&&!active.has(id)),'invalid retired identity');};
+ validateEvents(d.events,d.retired,'f',fragmentIds);validateEvents(d.regionEvents,d.retiredRegions,'r',regionIds);
+ return {stream:d.stream,revision:d.revision,regions,events:d.events,retired:d.retired,regionEvents:d.regionEvents,retiredRegions:d.retiredRegions};
+}
+// Correct round-to-nearest-even of a rational to finite binary32 (no Float64 double rounding).
+function binary32(q){if(q.n===0n)return 0;const n=abs(q.n),d=q.d;let e=n.toString(2).length-d.toString(2).length;if((e>=0?n<d<<BigInt(e):n<<BigInt(-e)<d))e--;check(e<=127,'Float32 overflow');const step=Math.max(-149,e-23),a=step<0?n<<BigInt(-step):n,b=step>0?d<<BigInt(step):d;let m=a/b;const rem=a%b;if(2n*rem>b||2n*rem===b&&m%2n!==0n)m++;const x=Number(m)*2**step*(q.n<0n?-1:1);check(Number.isFinite(Math.fround(x)),'Float32 overflow');return Math.fround(x);}
+function fromNumber(x){const [n,e]=dyadic(x);return scaled(n,1n,e);}
+function projectTriangles(triangles,{origin=[0,0,0],maxError}={}){
+ check(Array.isArray(triangles)&&triangles.length<=100000&&Array.isArray(origin)&&origin.length===3&&origin.every(Number.isFinite)&&Number.isFinite(maxError)&&maxError>=0,'projection requires error budget');const o=origin.map(fromNumber),limit=fromNumber(maxError),positions=[],indices=[],keys=[],lookup=new Map(),rounded=new Map(),exact=[],converted=[];let error=rational(0n);
+ function put(k){if(lookup.has(k))return lookup.get(k);const v=parseVertex(k),qs=v.n.map((n,i)=>minus(rational(n,v.d),o[i])),xyz=qs.map(q=>binary32(q));for(let i=0;i<3;i++){const q=minus(fromNumber(xyz[i]),qs[i]),a=rational(abs(q.n),q.d);check(a.n*limit.d<=limit.n*a.d,'Float32 error budget exceeded');if(a.n*error.d>error.n*a.d)error=a;}
+  const tag=xyz.join(',');check(!rounded.has(tag),'Float32 vertex collision');rounded.set(tag,k);const i=keys.length;lookup.set(k,i);keys.push(k);positions.push(...xyz);exact.push(v);const qs2=xyz.map(fromNumber),d=qs2.reduce((p,q)=>p*q.d,1n);converted.push(homogeneous(qs2.map(q=>q.n*(d/q.d)),d));return i;}
+ for(const t of triangles){check(t&&Array.isArray(t.vertexKeys)&&t.vertexKeys.length===3,'invalid triangle');const ix=t.vertexKeys.map(put),normal=vs=>cross(diff(vs[ix[1]],vs[ix[0]]),diff(vs[ix[2]],vs[ix[0]]));check(dot(normal(exact),normal(converted))>0n,'Float32 triangle degenerate or inverted');indices.push(...ix);}
+ return {origin:origin.slice(),positions:new Float32Array(positions),indices:new Uint32Array(indices),vertexKeys:keys,triangleProvenance:triangles.map(({vertexKeys,...t})=>t),maxCoordinateError:error};
+}
+const api={intersection,pair,union,pairCache,updateCache,approximate,exterior,updateExterior,materializeExterior,planarPatches,foldedContact,surfaceLayer,persistentBoundary,triangulateRegion,transmissio,receiveRegions,projectTriangles};if(typeof module==='object'&&module.exports)module.exports=api;else root.INTERSECTIO=api;
 })(typeof globalThis==='object'?globalThis:this);
