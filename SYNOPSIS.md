@@ -1,6 +1,6 @@
 # Le-Cartel — Synopsis
 
-## Le dernier bouc émissaire
+## Le dernier bouc émissaire présumé
 
 **Fiction d'anticipation et uchronie.** Les organisations occultes, technologies secrètes, manipulations et responsabilités décrites ci-dessous appartiennent à un univers imaginaire. Elles ne constituent ni des accusations contre des personnes ou organisations réelles, ni une explication historique de la Shoah ou de la montée du nazisme. Les responsables nazis demeurent responsables de leurs propres crimes.
 
@@ -35,9 +35,9 @@ Les protagonistes craignent de voir se reproduire les mécanismes de désignatio
 
 Dans cette uchronie, une faction clandestine tente d'exploiter l'intérêt du régime hitlérien pour des connaissances et technologies antiques imaginaires. Cette intrigue n'exonère en rien les auteurs des crimes nazis. Le danger central est précisément la répétition de la persécution d'innocents sous prétexte de découvrir un ennemi caché.
 
-### Le dernier bouc émissaire
+### Le dernier bouc émissaire présumé
 
-Dans la fiction, un réseau initiatique comptant environ six millions de membres est présenté comme le prochain coupable idéal. Le Cartel cherche à instrumentaliser une version fictive de la franc-maçonnerie, dont les membres deviennent à leur tour des pions et des victimes potentielles. La responsabilité ne découle jamais de la simple appartenance à cette organisation.
+Dans la fiction, un réseau initiatique comptant environ six millions de membres est présenté comme le prochain coupable idéal. Le Cartel cherche à instrumentaliser une version fictive de la franc-maçonnerie, dont certains personnages deviennent des pions ou des victimes potentielles. Leur statut de bouc émissaire demeure présumé : l'intrigue laisse ouverte la possibilité que certains personnages fictifs soient individuellement complices du Cartel, tandis que d'autres ignorent ses activités ou les subissent. La responsabilité de chaque personnage doit être établie par ses actes et les preuves recueillies, jamais par sa seule appartenance à cette organisation. Cette incertitude narrative ne constitue aucune présomption de culpabilité envers les francs-maçons réels.
 
 Au sommet du dispositif imaginaire se trouve un personnage appelé le Grand Architecte de l'Univers. Derrière son apparence de bienfaiteur, il incarne un maître esclavagiste prêt à sacrifier jusqu'à ses plus fidèles disciples pour préserver sa domination. Les protagonistes découvrent que cette figure n'est peut-être elle-même qu'un élément d'une hiérarchie plus ancienne, dont certains maîtres se font passer pour des divinités.
 

@@ -1,6 +1,6 @@
 # Le-Cartel
 
-**Univers narratif :** [Synopsis — Le dernier bouc émissaire](SYNOPSIS.md) (fiction d'anticipation et uchronie).
+**Univers narratif :** [Synopsis — Le dernier bouc émissaire présumé](SYNOPSIS.md) (fiction d'anticipation et uchronie).
 
 [**▶ Lancer la simulation ORIGO en direct**](https://psiguardian.github.io/Le-Cartel/) · [Codex des régimes de forme](CODEX-REGIMES.md)
 
