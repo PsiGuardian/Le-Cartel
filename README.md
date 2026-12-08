@@ -8,6 +8,8 @@
 
 **Recherche ORIGO :** [ANGULUS PRIMORDIALIS — géométrie relationnelle et ères](recherches/ANGULUS-PRIMORDIALIS.md) · [II — DIMENSIO](recherches/ANGULUS-PRIMORDIALIS-II-DIMENSIO.md) · [III — METRICA](recherches/ANGULUS-PRIMORDIALIS-III-METRICA.md) · [IV — COMPOSITIO](recherches/ANGULUS-PRIMORDIALIS-IV-COMPOSITIO.md) · [V — CONFLUENTIA](recherches/ANGULUS-PRIMORDIALIS-V-CONFLUENTIA.md) · [VI — COHAERENTIA](recherches/ANGULUS-PRIMORDIALIS-VI-COHAERENTIA.md) · [VI.2 — ROTATIO](recherches/ANGULUS-PRIMORDIALIS-VI-2-ROTATIO.md) · [VI.3 — INTERSECTIO](recherches/ANGULUS-PRIMORDIALIS-VI-3-INTERSECTIO.md) · [VI.4 — EXTERIORA](recherches/ANGULUS-PRIMORDIALIS-VI-4-EXTERIORA.md) · [VI.5 — LOCALITAS](recherches/ANGULUS-PRIMORDIALIS-VI-5-LOCALITAS.md) · [VI.6 — CONSOLIDATIO](recherches/ANGULUS-PRIMORDIALIS-VI-6-CONSOLIDATIO.md) · [VI.7 — PERSISTENTIA](recherches/ANGULUS-PRIMORDIALIS-VI-7-PERSISTENTIA.md) · [VI.8 — TRANSMISSIO](recherches/ANGULUS-PRIMORDIALIS-VI-8-TRANSMISSIO.md) · [Laboratoire CONFLUENTIA](https://psiguardian.github.io/Le-Cartel/recherches/confluentia.html) · [Laboratoire COMPOSITIO](https://psiguardian.github.io/Le-Cartel/recherches/compositio.html) · [Laboratoire interactif DIMENSIO](https://psiguardian.github.io/Le-Cartel/recherches/dimensio.html).
 
+**Livre IV — UNIVERSALITAS (recherche candidate) :** [INTERACTIO PRIMORDIALIS I — RELATIO](recherches/INTERACTIO-PRIMORDIALIS.md).
+
 guardian ? Lulz
 
 Vous pourrez donner 1001 mots différents à chaque interactions, mais ce ne sera Jamais que :
