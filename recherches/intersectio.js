@@ -179,8 +179,8 @@ function updateExterior(cache,next,{materialize=cache.mesh!==null,rebalance=fals
 // Oriented plane key: preserve the sign of the outward normal.
 function planeKey(poly){const a=poly[0];let n;for(let i=1;i+1<poly.length;i++){n=cross(diff(poly[i],a),diff(poly[i+1],a));if(n.some(x=>x!==0n))break;}check(n&&n.some(x=>x!==0n),'degenerate fragment');const v=[...mul(n,a.d),dot(n,a.n)],g=v.reduce(gcd,0n);return v.map(x=>x/g).join(',');}
 // Planar patches are a derived view, not a replacement of the audited incidence mesh.
-function planarPatches(cache){
- const groups=new Map(),patches=[];for(const id of cache.ids)for(const [i,f] of cache.fragments.get(id).entries()){
+function planarPatches(cache,preparedGroups=null){
+ const groups=preparedGroups??new Map(),patches=[];if(!preparedGroups)for(const id of cache.ids)for(const [i,f] of cache.fragments.get(id).entries()){
   const contour=cache.contours.get(id)[i],plane=planeKey(f.vertices),r={...faceRecord(f,contour),area:area(contour,contour.map((_,k)=>k),0)};if(!groups.has(plane))groups.set(plane,[]);groups.get(plane).push(r);
  }
  for(const [plane,fs] of groups){
@@ -223,5 +223,57 @@ function surfaceLayer(snapshot,id,solidIds=[]){
  const frame={...p,origin:p.origin.map(x=>{const [n,e]=dyadic(x);return scaled(n,1n,e);})};const fragments=polys.map(poly=>{const q=sample(poly),coveredBy=neighbors.filter(b=>b.planes.every(h=>evalPlane(h,q)<=0n)).map(b=>b.id).sort();return {owner:id,coveredBy,vertexKeys:poly.map(v=>vkey(worldVertex(frame,v))),area:area(poly,poly.map((_,i)=>i),p.e)};});
  return {status:'rank-two',fragments,area:fragments.reduce((s,f)=>s+f.area,0),exposedArea:fragments.filter(f=>!f.coveredBy.length).reduce((s,f)=>s+f.area,0)};
 }
-const api={intersection,pair,union,pairCache,updateCache,approximate,exterior,updateExterior,materializeExterior,planarPatches,foldedContact,surfaceLayer};if(typeof module==='object'&&module.exports)module.exports=api;else root.INTERSECTIO=api;
+// PERSISTENTIA: history in source charts, plane deltas and provenance-safe triangles.
+function parseVertex(key){const v=key.split(',').map(BigInt);check(v.length===4&&v[3]>0n,'invalid vertex key');return {n:v.slice(0,3),d:v[3]};}
+function chartFrame(snapshot,id){
+ const p=prepare(snapshot,[id]),s=p.solids[0],normals=axes.map(i=>cross(s.basis[(i+1)%3],s.basis[(i+2)%3])),det=dot(s.basis[0],normals[0]);
+ check(det!==0n,'singular source chart');const o=p.origin.map(x=>{const [n,e]=dyadic(x);return scaled(n,1n,e);});return {e:p.e,o,normals,det};
+}
+function sourceChart(frame,face,vertices){
+ const tangents=axes.filter(i=>i!==Math.floor(face/2));
+ const vs=vertices.map(v=>{const q=v.n.map((n,k)=>minus(rational(n,v.d),frame.o[k])),d=q.reduce((a,b)=>a*b.d,1n),n=q.map(x=>x.n*(d/x.d));
+  const xy=tangents.map(i=>scaled(dot(frame.normals[i],n),d*frame.det,-frame.e));return homogeneous([xy[0].n*xy[1].d,xy[1].n*xy[0].d,0n],xy[0].d*xy[1].d);});
+ const unique=[...new Map(vs.map(v=>[vkey(v),v])).values()];return hull(unique,unique.map((_,i)=>i),[0n,0n,1n]).map(i=>unique[i]);
+}
+function positiveOverlap(a,b){
+ let poly=a;for(let i=0;i<b.length&&poly.length>=3;i++){const u=b[i],v=b[(i+1)%b.length],n=cross(diff(v,u),[0n,0n,1n]);poly=clipClosed(poly,{n:mul(n,u.d),h:dot(n,u.n)});}
+ if(poly.length<3)return false;const u=poly[0];return poly.slice(1).some((v,i)=>poly.slice(i+2).some(w=>cross(diff(v,u),diff(w,u))[2]!==0n));
+}
+function persistentRecords(cache,id,frames){return cache.fragments.get(id).map((f,i)=>{
+ const contour=cache.contours.get(id)[i],record={...faceRecord(f,contour),area:area(contour,contour.map((_,k)=>k),0)},charts=new Map();
+ for(const [source,face] of f.provenance){if(!frames.has(source))frames.set(source,chartFrame(cache.snapshot,source));charts.set(JSON.stringify([source,face]),sourceChart(frames.get(source),face,f.vertices));}
+ return {plane:planeKey(f.vertices),record,charts};
+});}
+function related(a,b){for(const [key,p] of a.charts){const q=b.charts.get(key);if(q&&positiveOverlap(p,q))return true;}return false;}
+// Caller supplies successive immutable boundary caches from the same lineage.
+function persistentBoundary(cache,previous=null,{rebuildPlanes=false}={}){
+ check(!previous||cache.revision===previous.revision+1&&JSON.stringify(cache.ids)===JSON.stringify(previous.boundary.ids),'incompatible boundary revision');
+ const records=new Map(previous?.records),frames=new Map(),dirty=[],before=[],after=[];let nextId=previous?.nextId??0;
+ for(const id of cache.ids){if(previous&&cache.fragments.get(id)===previous.boundary.fragments.get(id)&&cache.contours.get(id)===previous.boundary.contours.get(id))continue;
+  dirty.push(id);before.push(...(records.get(id)??[]));const rs=persistentRecords(cache,id,frames);records.set(id,rs);after.push(...rs);}
+ if(previous&&!dirty.length&&!rebuildPlanes)return {...previous,boundary:cache,revision:cache.revision,events:[],retired:[],work:{owners:0,comparisons:0,planes:0},delta:{baseRevision:previous.revision,revision:cache.revision,removed:[],replacements:[],events:[],retired:[]}};
+ const bySource=new Map();for(const a of before)for(const source of a.charts.keys()){if(!bySource.has(source))bySource.set(source,[]);bySource.get(source).push(a);}
+ const parents=new Map(),children=new Map(before.map(a=>[a,[]]));let comparisons=0;
+ for(const b of after){const candidates=new Set([...b.charts.keys()].flatMap(k=>bySource.get(k)??[])),ps=[];for(const a of candidates){comparisons++;if(related(a,b)){ps.push(a);children.get(a).push(b);}}parents.set(b,ps);}
+ const events=[];for(const b of after){const ps=parents.get(b);if(ps.length===1&&children.get(ps[0]).length===1)b.id=ps[0].id;else{check(Number.isSafeInteger(nextId+1),'lineage ID overflow');b.id='f'+nextId++;}b.record={...b.record,lineageId:b.id};
+  events.push({id:b.id,parents:ps.map(a=>a.id).sort(),kind:ps.length===0?'birth':ps.length===1&&children.get(ps[0]).length===1?'continue':ps.length===1?'split':ps.some(a=>children.get(a).length>1)?'recombine':'merge'});}
+ const retired=before.filter(a=>!children.get(a).some(b=>b.id===a.id)).map(a=>a.id).sort();
+ // Reuse plane groups if member references and audited shared-edge status are unchanged.
+ const groups=new Map();for(const id of cache.ids)for(const r of records.get(id)){if(!groups.has(r.plane))groups.set(r.plane,[]);groups.get(r.plane).push(r.record);}
+ const regions=new Map(),removed=[],replacements=[];let rebuilt=0;
+ for(const [plane,rs] of groups){const old=previous?.groups.get(plane),same=old&&old.length===rs.length&&rs.every((r,i)=>r===old[i]&&r.vertexKeys.every((a,j)=>{const k=edgeKey(a,r.vertexKeys[(j+1)%r.vertexKeys.length]);return cache.audit.edges.get(k).bad===previous.boundary.audit.edges.get(k).bad;}));
+  if(same){groups.set(plane,old);if(!rebuildPlanes){regions.set(plane,previous.regions.get(plane));continue;}}
+  const ps=planarPatches(cache,new Map([[plane,rs]]));regions.set(plane,ps);replacements.push({plane,regions:ps});rebuilt++;
+ }
+ for(const plane of previous?.groups.keys()??[])if(!groups.has(plane))removed.push(plane);
+ return {boundary:cache,revision:cache.revision,records,groups,regions,nextId,events,retired,work:{owners:dirty.length,comparisons,planes:rebuilt},delta:{baseRevision:previous?.revision??null,revision:cache.revision,removed,replacements,events,retired}};
+}
+// Triangulate convex members, not holes: each member is already an exact partition cell.
+function triangulateRegion(region){
+ const triangles=[];for(const member of region.members){const vs=member.vertexKeys.map(parseVertex),center=sample(vs);check(vs.length>=3,'invalid member contour');
+  const emit=keys=>triangles.push({vertexKeys:keys,sourceId:member.sourceId,fragmentKey:member.fragmentKey,lineageId:member.lineageId??null,provenance:member.provenance});
+  if(vs.length===3)emit(member.vertexKeys.slice());else for(let i=0;i<vs.length;i++){const j=(i+1)%vs.length;check(cross(diff(vs[i],center),diff(vs[j],center)).some(x=>x!==0n),'degenerate triangle');emit([vkey(center),member.vertexKeys[i],member.vertexKeys[j]]);}
+ }return triangles;
+}
+const api={intersection,pair,union,pairCache,updateCache,approximate,exterior,updateExterior,materializeExterior,planarPatches,foldedContact,surfaceLayer,persistentBoundary,triangulateRegion};if(typeof module==='object'&&module.exports)module.exports=api;else root.INTERSECTIO=api;
 })(typeof globalThis==='object'?globalThis:this);

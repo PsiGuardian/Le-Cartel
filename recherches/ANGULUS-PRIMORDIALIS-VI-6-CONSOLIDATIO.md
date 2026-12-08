@@ -270,7 +270,7 @@ local favorables. Aucune mesure énergétique ou généralisation
 | PRI-54 | Volume orienté et audits antérieurs conservés, comparaison aux contours consolidés |
 | PRI-55 | 62 tests ciblés, chaîne de 128 domaines et benchmarks CPU/mémoire/transmission ; compositions générales ouvertes |
 
-Suite proposée : COHAERENTIA VII — PERSISTENTIA. Construire la
+Suite publiée : [COHAERENTIA VII — PERSISTENTIA](ANGULUS-PRIMORDIALIS-VI-7-PERSISTENTIA.md). Construire la
 lignée des fragments et des régions à travers les événements de
 division/fusion ; maintenir les régions planes et leurs deltas
 localement ; trianguler les contours troués sans perdre les
