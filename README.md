@@ -6,7 +6,7 @@
 
 **Fondements mathématiques :** [CODEX VIII — PARSIMONIA GEOMETRICA](CODEX-VIII-PARSIMONIA-GEOMETRICA.md) · [Registre des théorèmes I–XLIV](theoremes/README.md) · [Livre III — clôture complète et qualification](theoremes/LIVRE-III-CLOTURE.md)
 
-**Recherche ORIGO :** [ANGULUS PRIMORDIALIS — géométrie relationnelle et ères](recherches/ANGULUS-PRIMORDIALIS.md) · [II — DIMENSIO](recherches/ANGULUS-PRIMORDIALIS-II-DIMENSIO.md) · [III — METRICA](recherches/ANGULUS-PRIMORDIALIS-III-METRICA.md) · [IV — COMPOSITIO](recherches/ANGULUS-PRIMORDIALIS-IV-COMPOSITIO.md) · [V — CONFLUENTIA](recherches/ANGULUS-PRIMORDIALIS-V-CONFLUENTIA.md) · [Laboratoire CONFLUENTIA](https://psiguardian.github.io/Le-Cartel/recherches/confluentia.html) · [Laboratoire COMPOSITIO](https://psiguardian.github.io/Le-Cartel/recherches/compositio.html) · [Laboratoire interactif DIMENSIO](https://psiguardian.github.io/Le-Cartel/recherches/dimensio.html).
+**Recherche ORIGO :** [ANGULUS PRIMORDIALIS — géométrie relationnelle et ères](recherches/ANGULUS-PRIMORDIALIS.md) · [II — DIMENSIO](recherches/ANGULUS-PRIMORDIALIS-II-DIMENSIO.md) · [III — METRICA](recherches/ANGULUS-PRIMORDIALIS-III-METRICA.md) · [IV — COMPOSITIO](recherches/ANGULUS-PRIMORDIALIS-IV-COMPOSITIO.md) · [V — CONFLUENTIA](recherches/ANGULUS-PRIMORDIALIS-V-CONFLUENTIA.md) · [VI — COHAERENTIA](recherches/ANGULUS-PRIMORDIALIS-VI-COHAERENTIA.md) · [Laboratoire CONFLUENTIA](https://psiguardian.github.io/Le-Cartel/recherches/confluentia.html) · [Laboratoire COMPOSITIO](https://psiguardian.github.io/Le-Cartel/recherches/compositio.html) · [Laboratoire interactif DIMENSIO](https://psiguardian.github.io/Le-Cartel/recherches/dimensio.html).
 
 guardian ? Lulz
 

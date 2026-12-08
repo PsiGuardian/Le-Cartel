@@ -150,7 +150,7 @@ ou de transfert aux frameworks.
 | PRI-44 | Réseaux affines irréguliers par composition ; terrain général ouvert |
 | PRI-45 | Laboratoire ciblé testé |
 
-Suite proposée : ANGULUS PRIMORDIALIS VI — COHAERENTIA :
+Suite publiée : [ANGULUS PRIMORDIALIS VI — COHAERENTIA](ANGULUS-PRIMORDIALIS-VI-COHAERENTIA.md) :
 identités d'interface transversales aux cycles, compatibilité des
 rotations, transfert conservatif sur partitions non conformes,
 invalidation locale effective et hiérarchie de présélection.
