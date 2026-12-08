@@ -10,6 +10,26 @@ Dans cet univers, l'humanité approche d'une troisième guerre mondiale. Un rés
 
 Le Cartel possède un système technologique distribué, comparable dans sa conception narrative à un botnet, capable de détourner des dispositifs acoustiques de la population. Cette technologie imaginaire lui permet d'exercer une influence dissimulée et de rendre les témoignages de ses victimes difficiles à vérifier. Il exploite également le discrédit et la fragmentation de l'information pour empêcher que ses activités soient comprises.
 
+### La fabrique du discrédit
+
+Dans cet univers fictif, le secret constitue une condition essentielle du pouvoir du Cartel. Il ne revendique jamais sa technologie acoustique et cherche au contraire à dissimuler son existence, son utilisation et l'origine de ses effets. Les personnages qui découvrent le dispositif peuvent témoigner sans parvenir à convaincre leur entourage.
+
+Certaines célébrités fictives subissent des campagnes de discrédit, connaissent une chute professionnelle, sont assassinées ou meurent par suicide au cours du récit. Le Cartel exploite leur notoriété pour faire passer leurs témoignages pour les conséquences de la célébrité. Sa technologie imaginaire influence également la perception du public, qui peut réagir par la moquerie ou l'indifférence plutôt que par une enquête.
+
+Le récit met en scène plusieurs explications de substitution, adaptées à la situation des personnages :
+
+| Situation du personnage | Explication de substitution mise en scène dans la fiction |
+|---|---|
+| Célébrité ou réussite publique | Le succès lui serait monté à la tête. |
+| Absence de notoriété | Ses déclarations seraient uniquement attribuables à un trouble psychiatrique. |
+| Consommation d'alcool | L'ensemble de son expérience serait imputé à l'alcoolisme. |
+| Consommation de stupéfiants | Son témoignage serait écarté au seul motif de sa consommation. |
+| Absence d'explication apparente | Des praticiens complices fictifs invoquent une infection bactérienne ou parasitaire sans preuve suffisante. |
+
+La cohérence apparente de ces explications est un ressort dramatique : les personnages sont confrontés à un système qui déforme la manière dont leurs témoignages sont reçus. L'enjeu de l'enquête consiste à distinguer les causes véritables des interprétations imposées, au moyen d'observations indépendantes et de preuves vérifiables.
+
+Ce mécanisme appartient exclusivement à la fiction. Dans la réalité, les troubles psychiatriques, les effets des substances et les infections sont des phénomènes médicaux documentés ; leur diagnostic repose sur une évaluation clinique et ne constitue pas un indice de complicité clandestine. Les événements du récit ne sont pas attribués à des célébrités ou à des professionnels réels.
+
 ### Le retour de l'histoire
 
 Les protagonistes craignent de voir se reproduire les mécanismes de désignation de boucs émissaires, de déshumanisation et de violence collective qui ont marqué le XXe siècle. Dans leur enquête, ils refusent les explications fondées sur l'origine, la religion ou l'appartenance collective.
@@ -79,7 +99,7 @@ Ces données publiques sont des repères démographiques indépendants du synops
 
 ### La reconquête du savoir
 
-Face à cette menace, les protagonistes cherchent à retrouver les principes fondamentaux des technologies que le Cartel prétend posséder. Ils souhaitent rendre ces connaissances accessibles et vérifiables, afin que la population puisse comprendre les mécanismes d'asservissement imaginés dans le récit et s'en libérer.
+Face à cette menace, les protagonistes cherchent à comprendre les principes fondamentaux de la technologie que le Cartel possède et utilise clandestinement. Dans cet univers fictif, son existence est une réalité narrative, mais le Cartel ne la revendique jamais : il s'efforce d'en effacer les traces. Les protagonistes souhaitent produire des preuves indépendantes et reproductibles, puis rendre leurs découvertes accessibles afin de permettre à la population de comprendre ce dispositif et de s'en affranchir.
 
 Même si leur entreprise échoue, ils veulent laisser des connaissances transmissibles aux générations suivantes. Leur lutte oppose la connaissance ouverte à l'occultation, l'autonomie à la servitude, et la recherche de preuves à la désignation arbitraire de coupables.
 
