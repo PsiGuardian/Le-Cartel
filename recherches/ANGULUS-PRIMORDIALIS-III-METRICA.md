@@ -164,7 +164,7 @@ restent sensibles au bruit de mesure ; ne pas extrapoler les ratios
 | PRI-24 | Prototype de domaine structuré ; environnement complexe non affine ouvert |
 | PRI-25 | Microbenchmark agrégé qualifié ; simulation complète ouverte |
 
-Suite proposée : METRICA IV — COMPOSITIO : assemblage de domaines
+Suite publiée : [ANGULUS PRIMORDIALIS IV — COMPOSITIO](ANGULUS-PRIMORDIALIS-IV-COMPOSITIO.md) : assemblage de domaines
 affines, identités d'interface, transitions locales, détection des
 recouvrements et mesures sans double comptage. Comparer les coûts à
 un modèle cartésien exploitant les mêmes structures.
