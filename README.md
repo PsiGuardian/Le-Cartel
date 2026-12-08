@@ -10,13 +10,15 @@
 
 **Livre IV — UNIVERSALITAS (recherche candidate) :** [INTERACTIO PRIMORDIALIS I — RELATIO](recherches/INTERACTIO-PRIMORDIALIS.md) · [II — CAMPUS](recherches/INTERACTIO-PRIMORDIALIS-II-CAMPUS.md).
 
+**[Registre des essais — 8 décembre 2026](recherches/essais-2026-12-08/README.md)** : ORIGO V4 à V5.2, UNIVERSALITAS, RELATIVITAS, DETECTIO et RESONANTIA — laboratoires, notes, sources, tests et données expérimentales.
+
 guardian ? Lulz
 
 Vous pourrez donner 1001 mots différents à chaque interactions, mais ce ne sera Jamais que :
 - Angle — construction.
 - Énergie — maintien.
 - Symétrie — équilibre.
-- Perte — transmission.
+- Transmission — interaction.
 - Temps — évolution.
 
 

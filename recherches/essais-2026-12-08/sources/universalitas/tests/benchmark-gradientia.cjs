@@ -1,0 +1,3 @@
+'use strict';
+const fs=require('node:fs'),A=require('../recherches/autonomia.js'),G=require('../recherches/gradientia.js');
+const rows=[];for(const confined of [true,false])for(const armShare of [.1,.3,.6,.9]){const s=A.initial({shape:'cube'}),g=G.create();for(let i=1;i<=10;i++){const step=A.step(s,{confined,armShare});if(step.paused)break;const r=g.observe(s,{resolution:24});rows.push({confined,armShare,...r.summary});if(step.terminal)break;}console.log(JSON.stringify(rows.at(-1)));}const keys=Object.keys(rows[0]);fs.writeFileSync(process.argv[2]||'gradientia.csv',keys.join(';')+'\n'+rows.map(r=>keys.map(k=>r[k]??'').join(';')).join('\n')+'\n');

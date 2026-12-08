@@ -1,0 +1,19 @@
+{
+  "g": 48,
+  "edges": 154151,
+  "front": 103317,
+  "energyError": 1.3322676295501878e-15,
+  "oldMs": 5929.652641,
+  "newMs": 4585.50616,
+  "work": {
+    "front": 96829,
+    "added": 9663,
+    "changed": 47946,
+    "templatesComputed": 0,
+    "templatesReused": 96829,
+    "historicalGeometryRecomputed": 0,
+    "transitionHits": 45000,
+    "transitionMisses": 0,
+    "transitionEntries": 8192
+  }
+}

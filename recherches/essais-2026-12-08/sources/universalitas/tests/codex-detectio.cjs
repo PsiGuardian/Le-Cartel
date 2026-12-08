@@ -1,0 +1,15 @@
+'use strict';
+const {test}=require('node:test'),a=require('node:assert/strict'),D=require('../recherches/detectio.js'),O=require('../recherches/oscillatio.js');
+const near=(x,y,e=1e-10)=>a.ok(Math.abs(x-y)<e,`${x} != ${y}`);
+test('vacuum and ideal capacitor: external null does not imply internal null',()=>{near(D.scene('vacuum',0,0).u,0);near(D.scene('capacitor',2,0).u,0);near(D.scene('capacitor',0,0).u,.5)});
+test('traveling wave: invariants zero but density positive',()=>{const f=D.scene('wave',0,0);near(f.I,0);near(f.J,0);near(f.u,1)});
+test('one period mean disappears but RMS persists',()=>{const r=D.measure('wave',{duration:.25,frequency:4});near(r.axisMeanE,0);near(r.rmsE,Math.SQRT1_2);near(r.avgU,.5);near(r.varianceU,.5);a.equal(r.meanDetectedE,false);a.equal(r.rmsDetectedE,true)});
+test('standing wave node is not necessarily zero energy',()=>{const f=D.scene('standing',.25,.25);near(Math.hypot(...f.E),0);near(f.u,2)});
+test('axis blind detector',()=>{const r=D.measure('wave',{axis:0});near(r.axisRmsE,0);near(r.avgU,1)});
+test('Newtonian differential candidate',()=>{near(D.differential(0,0),0);near(D.differential(.1,-.1),.2)});
+test('ORIGO read-only cancellation, actual state contract',()=>{const A=require('../recherches/autonomia.js'),s=A.initial();for(let i=0;i<6;i++)A.step(s);const before=structuredClone(s),r=D.origo(s);a.deepEqual(s,before);near(r.error,0);a.ok(r.cancellation>.99);a.ok(r.directed>0)});
+test('window response exact zeros and DC',()=>{near(O.windowResponse(4,.25),0);near(O.windowResponse(0,9),1)});
+test('isolated oscillators do not transfer',()=>{const m=O.model({coupling:0});near(m.sample(10.123).local[1],0);near(m.frequencies[0],1);near(m.frequencies[1],2)});
+test('coupling creates transfer and conservative energy',()=>{const m=O.model({f0:1,f1:1,coupling:4}),E=m.sample(0).total;let max=0;for(let i=0;i<1000;i++){const r=m.sample(i*.073);near(r.total,E,1e-9);max=Math.max(max,r.local[1]/E)}a.ok(max>.9)});
+test('eigenfrequency bound and initial conditions',()=>{for(const f0 of [.5,1,3])for(const f1 of [.5,2,4])for(const coupling of [0,4,50]){const m=O.model({f0,f1,coupling,displacement:[.3,-.6],velocity:[.4,1]});a.ok(m.frequencies[0]>=m.bound[0]-1e-12);a.ok(m.frequencies[1]<=m.bound[1]+1e-12);m.sample(0).q.forEach((v,i)=>near(v,[.3,-.6][i]));m.sample(0).v.forEach((v,i)=>near(v,[.4,1][i]));}});
+test('forced resonance depends on natural frequency',()=>{near(O.gain(1,1,.1),1/(.4*Math.PI));a.ok(O.gain(1,1,.1)>O.gain(2,1,.1)*90);});

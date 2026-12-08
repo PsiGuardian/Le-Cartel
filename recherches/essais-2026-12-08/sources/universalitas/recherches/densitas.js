@@ -1,0 +1,30 @@
+'use strict';
+(function(root){
+// Observer only. The AUTONOMIA state is authoritative and append-only in its traces.
+const caches=new WeakMap();
+function grid(s,n){if(!Number.isInteger(n)||n<4||n>64||!Number.isFinite(s.side)||s.side<=0||![2,3].includes(s.dim))throw Error('Grille invalide (4 à 64).');return {n,dim:s.dim,side:s.side,h:s.side/n,size:n**s.dim};}
+function index(p,g){let id=0,m=1;for(let i=0;i<g.dim;i++){if(p[i]<0||p[i]>g.side||!Number.isFinite(p[i]))return -1;id+=Math.min(g.n-1,Math.floor(p[i]/g.h))*m;m*=g.n;}return id;}
+// Clip to the initial domain, then split at grid planes. Only positive-length
+// intervals count; a face-aligned trace belongs to the upper cell (outer face last).
+function raster(a,b,g,visit){const d=b.map((v,i)=>v-a[i]),len=Math.hypot(...d);if(!len)return 0;let lo=0,hi=1;
+ for(let k=0;k<g.dim;k++){if(d[k]===0){if(a[k]<0||a[k]>g.side)return 0;continue;}const t0=-a[k]/d[k],t1=(g.side-a[k])/d[k];lo=Math.max(lo,Math.min(t0,t1));hi=Math.min(hi,Math.max(t0,t1));}if(hi<=lo)return 0;
+ const cuts=[lo,hi];for(let k=0;k<g.dim;k++){if(!d[k])continue;const x=a[k]+d[k]*lo,y=a[k]+d[k]*hi;const first=Math.max(1,Math.floor(Math.min(x,y)/g.h)+1),last=Math.min(g.n-1,Math.ceil(Math.max(x,y)/g.h)-1);for(let j=first;j<=last;j++){const t=(j*g.h-a[k])/d[k];if(t>lo&&t<hi)cuts.push(t);}}cuts.sort((x,y)=>x-y);
+ for(let j=1;j<cuts.length;j++){const l=cuts[j]-cuts[j-1];if(l<=0)continue;const t=cuts[j-1]+l/2,p=a.map((x,k)=>Math.max(0,Math.min(g.side,x+d[k]*t)));visit(index(p,g),len*l);}return len*(hi-lo);}
+function coords(i,g){const p=[];for(let k=0;k<g.dim;k++){p.push(i%g.n);i=Math.floor(i/g.n);}return p;}
+function inner(p,g){return p.every(x=>x>0&&x<g.n-1);}
+function central(p,g){return p.every(x=>x+.5>=g.n/4&&x+.5<=3*g.n/4);}
+function history(s,n){let c=caches.get(s);if(!c||c.g.n!==n||c.g.side!==s.side||c.g.dim!==s.dim||c.cursor>s.edges.length){const g=grid(s,n);c={g,cursor:0,length:new Float64Array(g.size),occupied:0,totalLength:0,version:0,voids:null,summary:null};caches.set(s,c);}const from=c.cursor;for(;c.cursor<s.edges.length;c.cursor++){const e=s.edges[c.cursor];c.totalLength+=raster(e.a,e.b,c.g,(i,l)=>{if(c.length[i]===0)c.occupied++;c.length[i]+=l;});}if(c.cursor!==from){c.version++;c.voids=null;c.summary=null;}return {c,added:c.cursor-from};}
+function holes(c){if(c.voids)return c.voids;const {g,length}=c,seen=new Uint8Array(g.size),q=new Int32Array(g.size);let tail=0,head=0;function put(i){if(!seen[i]&&!length[i]){seen[i]=1;q[tail++]=i;}}
+ for(let i=0;i<g.size;i++)if(!inner(coords(i,g),g))put(i);
+ while(head<tail){const i=q[head++],p=coords(i,g);let m=1;for(let k=0;k<g.dim;k++){if(p[k]>0)put(i-m);if(p[k]+1<g.n)put(i+m);m*=g.n;}}
+ let enclosed=0;for(let i=0;i<g.size;i++)if(!length[i]&&!seen[i])enclosed++;return c.voids={exteriorEmpty:tail,enclosed,mask:seen};}
+function geometrySummary(c){if(c.summary)return c.summary;const {g,length}=c;let interiorCells=0,interiorOccupied=0,centralCells=0,centralOccupied=0;for(let i=0;i<g.size;i++){const p=coords(i,g);if(inner(p,g)){interiorCells++;if(length[i]>0)interiorOccupied++;}if(central(p,g)){centralCells++;if(length[i]>0)centralOccupied++;}}return c.summary={interiorCells,interiorOccupied,centralCells,centralOccupied};}
+function observe(s,{resolution=24,voids=true}={}){const {c,added}=history(s,resolution),g=c.g,L=c.length,energy=new Float64Array(g.size),active=new Float64Array(g.size),junction=new Float64Array(g.size);let outside=0,located=0,activeInside=0,heldInside=0,centralEnergy=0;function deposit(p,e,a){if(!e)return;const i=index(p,g);if(i<0){outside+=e;return;}energy[i]+=e;a[i]+=e;located+=e;if(p.slice(0,g.dim).every(x=>x>=g.side/4&&x<3*g.side/4))centralEnergy+=e;if(a===active)activeInside+=e;else heldInside+=e;}
+ for(const a of s.generators)deposit(a.p,a.e,active);for(const a of s.rays)deposit(a.p,a.e,active);for(const i of s.network.positive){const a=s.network.nodes[i];deposit(a.p,a.e,junction);}
+ let energyCells=0,interiorEnergy=0,peak=0;for(let i=0;i<g.size;i++){const e=energy[i];if(!e)continue;energyCells++;peak=Math.max(peak,e);const p=coords(i,g);if(inner(p,g))interiorEnergy+=e;}
+ const h=voids?holes(c):null,gs=geometrySummary(c);const measure=g.side**g.dim,cellMeasure=g.h**g.dim;return {generation:s.tick,dimension:g.dim,resolution:g.n,measure,cellMeasure,edges:s.edges.length,cycles:s.network.cycles,occupied:c.occupied,occupancy:c.occupied/g.size,interiorOccupancy:gs.interiorOccupied/gs.interiorCells,centralOccupancy:gs.centralOccupied/gs.centralCells,traceLength:c.totalLength,lineDensity:c.totalLength/measure,located,activeInside,heldInside,outside,unlocated:s.lost+s.dormant+s.boundary,interiorEnergy,centralEnergy,energyDensity:located/measure,peakDensity:peak/cellMeasure,energyCells,energyOccupancy:energyCells/g.size,energyError:located+outside+s.lost+s.dormant+s.boundary-s.energy,enclosedCells:h?.enclosed??null,exteriorEmpty:h?.exteriorEmpty??null,work:{newEdges:added,historyCursor:c.cursor,live:s.generators.length+s.rays.length+s.network.positive.size},length:L,energy,active,junction,exteriorMask:h?.mask??null};}
+function summary(r){const {length,energy,active,junction,exteriorMask,...out}=r;return out;}
+// A descriptive finite-window test, not a proof of equilibrium.
+function plateau(samples,{window=5,tolerance=1e-4}={}){if(!Number.isInteger(window)||window<2||tolerance<0||!Number.isFinite(tolerance))throw Error('Fenêtre invalide');const t=samples.slice(-window);if(t.length<window)return {observed:false,reason:'fenêtre incomplète'};if(t.some((x,i)=>i&&x.generation!==t[i-1].generation+1))return {observed:false,reason:'générations non consécutives'};let delta=0;for(let i=1;i<t.length;i++){for(const key of ['occupancy','centralOccupancy','energyDensity','centralEnergy','activeInside','heldInside'])delta=Math.max(delta,Math.abs(t[i][key]-t[i-1][key]));}return {observed:delta<=tolerance,delta,window,tolerance};}
+const api={grid,index,raster,observe,summary,plateau};if(typeof module==='object'&&module.exports)module.exports=api;else root.Densitas=api;
+})(globalThis);

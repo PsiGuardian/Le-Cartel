@@ -1,0 +1,4 @@
+{"g":35,"angle":90,"bias":0.5,"edges":11942,"front":5488,"oldMs":346.342091,"newMs":272.254635,"speedup":1.2721256003593842,"oldHeapDelta":4118592,"newHeapDelta":5529536,"replayed":250686,"preparedOrMissed":11940}
+{"g":60,"angle":90,"bias":0.5,"edges":20534,"front":6334,"oldMs":867.7040970000007,"newMs":623.967138,"speedup":1.3906246726089615,"oldHeapDelta":6528848,"newHeapDelta":9099320,"replayed":699342,"preparedOrMissed":20532}
+{"g":60,"angle":120,"bias":0.506,"edges":25994,"front":6343,"oldMs":1602.6623339999987,"newMs":1493.5848719999995,"speedup":1.0730306419439948,"oldHeapDelta":8846960,"newHeapDelta":8700368,"replayed":0,"preparedOrMissed":0}
+{"g":38,"angle":27.5,"bias":0.444,"edges":86027,"front":5558,"oldMs":812.2399909999986,"newMs":744.9771570000012,"speedup":1.0902884516229499,"oldHeapDelta":25904376,"newHeapDelta":25924936,"replayed":0,"preparedOrMissed":0}
