@@ -181,7 +181,7 @@ complet. Les mesures d'intersection et d'union restent inchangées.
 | PRI-54 | Invariants géométriques qualifiés sous hypothèses ; certification numérique ouverte |
 | PRI-55 | 31 tests et benchmark géométrique ciblé ; qualification intégrée ouverte |
 
-Suite proposée : COHAERENTIA III — INTERSECTIO. Calculer les volumes
+Suite publiée : [COHAERENTIA III — INTERSECTIO](ANGULUS-PRIMORDIALIS-VI-3-INTERSECTIO.md). Calculer les volumes
 d'intersection de parallélépipèdes obliques par découpage convexe,
 traiter les dégénérescences, puis reconstruire les frontières
 extérieures sans double comptage. Comparer à des cas analytiques
