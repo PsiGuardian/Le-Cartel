@@ -29,6 +29,18 @@ La cohérence apparente de ces explications est un ressort dramatique : les pers
 
 Ce mécanisme appartient exclusivement à la fiction. Dans la réalité, les troubles psychiatriques, les effets des substances et les infections sont des phénomènes médicaux documentés ; leur diagnostic repose sur une évaluation clinique et ne constitue pas un indice de complicité clandestine. Les événements du récit ne sont pas attribués à des célébrités ou à des professionnels réels.
 
+### Le chantage et l'usurpation des voix
+
+Dans l'univers fictif de Le-Cartel, l'antagoniste exerce également des pressions psychologiques et recourt au chantage. Le détournement d'enregistrements téléphoniques et la reproduction artificielle de timbres de voix lui permettent, dans le récit, d'usurper l'identité vocale de proches vivants ou décédés. Certains personnages croient entendre un membre de leur famille, une divinité ou une figure diabolique. Le Cartel cherche ainsi à compromettre leur liberté de décision et à les pousser à agir contre leurs convictions.
+
+La technologie imaginaire du récit comporte aussi une capacité spéculative d'imitation de la voix intérieure. Les protagonistes affrontent alors une difficulté supplémentaire : distinguer leurs propres intentions des messages que l'antagoniste tente de leur faire attribuer à eux-mêmes.
+
+Une scène envisagée explore le rapport entre cette incertitude et l'ego : un personnage s'étonne de la complexité d'un discours intérieur, de mots qu'il croit ne pas connaître ou d'une langue qui lui semble étrangère. Un autre attribue spontanément cette expérience à sa propre intelligence. Le récit oppose ainsi le doute, la vanité et la nécessité de vérifier ses interprétations. Ces impressions subjectives ne constituent pas, même pour les enquêteurs du récit, une preuve suffisante de l'origine d'un message.
+
+L'enjeu dramatique du chantage est la préservation du libre arbitre, des relations familiales et de la capacité à refuser une pression, quelle que soit l'autorité apparente de la voix.
+
+La synthèse vocale à partir d'enregistrements existe dans la réalité ; en revanche, les capacités de manipulation directe de la pensée décrites ici sont fictives. Entendre une voix ou avoir une pensée inhabituelle, notamment dans une autre langue, ne démontre ni une intervention extérieure ni l'existence d'un dispositif caché.
+
 ### Le retour de l'histoire
 
 Les protagonistes craignent de voir se reproduire les mécanismes de désignation de boucs émissaires, de déshumanisation et de violence collective qui ont marqué le XXe siècle. Dans leur enquête, ils refusent les explications fondées sur l'origine, la religion ou l'appartenance collective.
