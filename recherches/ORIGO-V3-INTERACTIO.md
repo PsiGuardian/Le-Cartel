@@ -1,8 +1,68 @@
+# ORIGO V.3 — DIVISIO : correction du générateur
+
+**ANGLE — ÉNERGIE — SYMÉTRIE — PERTE — TEMPS**
+
+[Expérience principale](origo-v3.html) · [Témoin indépendant CAMPUS](origo-campus.html).
+
+Correction demandée par l'auteur : partir d'un seul segment
+horizontal, le diviser 50/50 et ouvrir une moitié à 90 degrés ;
+diviser ensuite seulement le segment vertical à 90 degrés,
+puis réitérer sur le segment nouvellement orienté.
+Aucune grille ni surface préconstruite ; aucune troisième
+dimension préexistante. Le champ CAMPUS reste un témoin
+indépendant, non le générateur. L'ancienne interface est
+conservée sous origo-campus.html sans changer ses octets.
+
+## Convention initiale à confirmer
+
+Le segment est coupé en son milieu. La moitié proximale
+conserve son orientation ; la moitié distale tourne autour
+du milieu. La longueur et le stock énergétique normalisé
+sont chacun partagés en deux parts égales. Le sens +90°
+est le défaut ; -90° est également sélectionnable.
+Ce sont des conventions de construction, pas des lois
+physiques déduites. La perte désigne la rupture de
+l'alignement et le transfert de la moitié du stock,
+pas une destruction d'énergie. L'association à
+l'interaction faible reste une hypothèse de recherche.
+
+Soit le segment actif de A à B, avec v=B-A, stock e.
+M=(A+B)/2, C=M+R(±90°)v/2. Remplacer le segment par
+A->M et M->C, chacun de stock e/2 ; seul M->C est actif.
+Après n divisions, n+1 segments existent. Le stock actif
+vaut 2^-n, la somme des stocks et des longueurs vaut 1.
+Le temps est compté en divisions, non en secondes physiques.
+Les coordonnées et stocks sont des entiers BigInt en
+unités de 2^-32 ; plafond instrumental de 32 divisions.
+Le code ne résout pas les rencontres, la cohésion, le
+maintien global, la gravité ou l'électromagnétisme.
+Les couleurs et le zoom ne modifient pas le calcul.
+
+## Qualification
+
+node --test tests/codex-interactio.cjs tests/codex-campus.cjs tests/codex-origo-v3.cjs tests/codex-origo-division.cjs
+
+20/20 tests réussis, dont deux nouveaux : état initial,
+deux premières divisions, coordonnées exactes, angles
+droits, conservation et partage égal sur 32 divisions,
+immutabilité des segments non actifs et rejet du plafond.
+Contrôle Chromium avec scripts chargés en ligne :
+initialisation, pas manuel, lecture/pause, remise à zéro,
+zoom, sens inverse, absence de débordement à 390 px.
+Le chargement file:// est bloqué dans l'environnement ;
+pas de qualification directe du déploiement GitHub Pages.
+L'index historique ELECTRA, les noyaux RELATIO/CAMPUS,
+les tests antérieurs et les frameworks restent inchangés.
+
+---
+
+## Historique — première adaptation V.3 (remplacée comme point d'entrée)
+
 # ORIGO V.3 — EXPLORATIO / INTERACTIO
 
 **ANGLE — ÉNERGIE — SYMÉTRIE — PERTE — TEMPS**
 
-[Ouvrir le laboratoire](origo-v3.html) · [RELATIO](INTERACTIO-PRIMORDIALIS.md) · [CAMPUS](INTERACTIO-PRIMORDIALIS-II-CAMPUS.md).
+[Ouvrir le témoin CAMPUS](origo-campus.html) · [RELATIO](INTERACTIO-PRIMORDIALIS.md) · [CAMPUS](INTERACTIO-PRIMORDIALIS-II-CAMPUS.md).
 
 Adaptation expérimentale de l'esprit d'EXPLORATIO V.3 à la
 méthodologie INTERACTIO, sur la base de CAMPUS (f431d92).
