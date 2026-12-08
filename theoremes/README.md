@@ -76,6 +76,10 @@ La publication sur `main` intervient directement après rédaction et vérificat
 | XLIII | [DISPERSIO](XLIII-DISPERSIO.md) — démontré | Décomposition intra/intergroupes, coût de fusion, moments directionnels, certificats et contribution cinétique non résolue ; exemples vérifiés exactement. | Angle, Énergie, Symétrie, Perte | XXI, XXVI, XXXI, XXXIX, XL, XLI, XLII |
 | XLIV | [ECONOMIA](XLIV-ECONOMIA.md) — démontré | Bilan net, amortissement, invalidations, cache, coûts globaux, dominance et choix admissible ; exemples vérifiés exactement. | Symétrie, Temps | VIII, XXVII, XXIX, XXX, XXXI, XXXVIII, XLII, XLIII |
 
+## Recherche hors Livre III
+
+- [ORIGO — ANGULUS PRIMORDIALIS](../recherches/ANGULUS-PRIMORDIALIS.md) : modèle relationnel à deux ouvertures, rang de Gram et durées indépendantes des ères. Résultats conditionnels ; hypothèse d'émergence physique non démontrée. Aucun nouveau numéro de théorème attribué.
+
 ## Priorité ARKHÉ Origins
 
 1. XXXIII–XXXVIII : pression, stabilité et contrôle des résidus (HYDROS).

@@ -4,6 +4,8 @@
 
 **Fondements mathématiques :** [CODEX VIII — PARSIMONIA GEOMETRICA](CODEX-VIII-PARSIMONIA-GEOMETRICA.md) · [Registre des théorèmes I–XLIV](theoremes/README.md) · [Livre III — clôture complète et qualification](theoremes/LIVRE-III-CLOTURE.md)
 
+**Recherche ORIGO :** [ANGULUS PRIMORDIALIS — géométrie relationnelle et ères](recherches/ANGULUS-PRIMORDIALIS.md).
+
 guardian ? Lulz
 
 Vous pourrez donner 1001 mots différents à chaque interactions, mais ce ne sera Jamais que :
