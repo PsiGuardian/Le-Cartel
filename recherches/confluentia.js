@@ -21,24 +21,36 @@ function face(d,axis,side){
  return {base:mul(d.basis[axis],side),vectors:tangent.map(i=>d.basis[i]),counts:tangent.map(i=>d.grid.counts[i])};
 }
 // Mapping: B's face parameters are signed permutations of A's parameters.
-function relation(a,b,e,tol){
- const A=face(a,e.axisA,e.sideA),B=face(b,e.axisB,e.sideB),p=e.map??[1,2];
- check(Array.isArray(p)&&p.length===2&&p.every(x=>Number.isInteger(x)&&Math.abs(x)>=1&&Math.abs(x)<=2)&&Math.abs(p[0])!==Math.abs(p[1]),'face mapping');
+function faceMap(value){const p=value??[1,2];check(Array.isArray(p)&&p.length===2&&p.every(x=>Number.isInteger(x)&&Math.abs(x)>=1&&Math.abs(x)<=2)&&Math.abs(p[0])!==Math.abs(p[1]),'face mapping');return p.slice();}
+function facePair(a,b,e){
+ const A=face(a,e.axisA,e.sideA),B=face(b,e.axisB,e.sideB),map=faceMap(e.map);
  let anchor=B.base.slice();const mapped=[];
- for(let j=0;j<2;j++){const k=Math.abs(p[j])-1,s=Math.sign(p[j]);mapped[k]=mul(B.vectors[j],s);if(s<0)anchor=add(anchor,B.vectors[j]);}
+ for(let j=0;j<2;j++){const k=Math.abs(map[j])-1,s=Math.sign(map[j]);mapped[k]=mul(B.vectors[j],s);if(s<0)anchor=add(anchor,B.vectors[j]);}
+ return {A,B,map,anchor,mapped};
+}
+function relation(a,b,e,tol){
+ const {A,B,map,anchor,mapped}=facePair(a,b,e);
  const residual=Math.max(...A.vectors.map((v,i)=>norm(sub(v,mapped[i]))));
  check(residual<=tol,'incompatible face tangents');
- return {delta:sub(A.base,anchor),residual,A,B,map:p.slice()};
+ return {delta:sub(A.base,anchor),residual,A,B,map};
+}
+function topology(domains,edges){
+ check(Array.isArray(domains)&&domains.length>0&&domains.length<=128&&Array.isArray(edges)&&edges.length<=512,'graph bounds');
+ const ds=new Map(domains.map(d=>[d.id,d]));check(ds.size===domains.length,'duplicate domain');
+ const root=domains[0].id,adj=new Map(domains.map(d=>[d.id,[]])),used=new Set();
+ const es=edges.map(e=>{check(ds.has(e.a)&&ds.has(e.b)&&e.a!==e.b,'edge endpoints');for(const k of ['A','B']){const axis=e['axis'+k],side=e['side'+k],id=e[k.toLowerCase()];check(axes.includes(axis)&&(side===0||side===1),'face');const key=JSON.stringify([id,axis,side]);check(!used.has(key),'face already connected');used.add(key);}return {...e,map:faceMap(e.map)};});
+ es.forEach((e,i)=>{adj.get(e.a).push({i,to:e.b,forward:true});adj.get(e.b).push({i,to:e.a,forward:false});});
+ const queue=[root],parent=new Map([[root,null]]),children=new Map(domains.map(d=>[d.id,[]]));
+ for(let k=0;k<queue.length;k++){const id=queue[k];for(const e of adj.get(id))if(!parent.has(e.to)){parent.set(e.to,{...e,from:id});children.get(id).push(e.to);queue.push(e.to);}}
+ check(queue.length===ds.size,'disconnected graph');return {ds,es,adj,root,parent,children,queue};
 }
 function solve(domains,edges,tol=1e-9){
- check(Array.isArray(domains)&&domains.length>0&&domains.length<=128&&Array.isArray(edges)&&edges.length<=512&&Number.isFinite(tol)&&tol>=0,'graph bounds');
- const ds=new Map(domains.map(d=>[d.id,d]));check(ds.size===domains.length,'duplicate domain');
- const adj=new Map(domains.map(d=>[d.id,[]])),used=new Set();
- const links=edges.map(e=>{check(ds.has(e.a)&&ds.has(e.b)&&e.a!==e.b,'edge endpoints');for(const k of ['A','B']){const key=JSON.stringify([e[k.toLowerCase()],e['axis'+k],e['side'+k]]);check(!used.has(key),'face already connected');used.add(key);}const r=relation(ds.get(e.a),ds.get(e.b),e,tol);adj.get(e.a).push({to:e.b,delta:r.delta});adj.get(e.b).push({to:e.a,delta:mul(r.delta,-1)});return {...r,edge:{...e,map:r.map}};});
- const origins=new Map([[domains[0].id,zero.slice()]]),queue=[domains[0].id];let maxCycleResidual=0;
- for(let i=0;i<queue.length;i++){const id=queue[i];for(const e of adj.get(id)){const o=add(origins.get(id),e.delta);if(!origins.has(e.to)){origins.set(e.to,o);queue.push(e.to);}else{const r=norm(sub(o,origins.get(e.to)));maxCycleResidual=Math.max(maxCycleResidual,r);check(r<=tol,'incompatible cycle');}}}
- check(origins.size===domains.length,'disconnected graph');
- return {domains:ds,origins,links,maxCycleResidual,cycles:edges.length-domains.length+1,tolerance:tol};
+ check(Number.isFinite(tol)&&tol>=0,'graph bounds');const g=topology(domains,edges);
+ const links=g.es.map(e=>({...relation(g.ds.get(e.a),g.ds.get(e.b),e,tol),edge:e}));
+ const origins=new Map([[g.root,zero.slice()]]);let maxCycleResidual=0;
+ for(const id of g.queue.slice(1)){const p=g.parent.get(id);origins.set(id,add(origins.get(p.from),mul(links[p.i].delta,p.forward?1:-1)));}
+ for(const l of links){const r=norm(sub(add(origins.get(l.edge.a),l.delta),origins.get(l.edge.b)));maxCycleResidual=Math.max(maxCycleResidual,r);check(r<=tol,'incompatible cycle');}
+ return {domains:g.ds,origins,links,maxCycleResidual,cycles:edges.length-domains.length+1,tolerance:tol};
 }
 // Exact rational breakpoints, no least-common-multiple refinement.
 function partition(m,n){
@@ -71,5 +83,5 @@ function boxUnion(snapshot){
  }
  const summed=bs.reduce((s,b)=>s+snapshot.domains.get(b.id).volume,0);check(Number.isFinite(volume)&&Number.isFinite(summed),'nonfinite volume');return {volume,summed,excess:summed-volume};
 }
-const api={domain,solve,partition,interfaceMesh,changed,bounds,candidates,boxUnion};if(typeof module==='object'&&module.exports)module.exports=api;else root.CONFLUENTIA=api;
+const api={domain,facePair,topology,solve,partition,interfaceMesh,changed,bounds,candidates,boxUnion};if(typeof module==='object'&&module.exports)module.exports=api;else root.CONFLUENTIA=api;
 })(typeof globalThis==='object'?globalThis:this);

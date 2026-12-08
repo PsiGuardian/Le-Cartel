@@ -172,7 +172,7 @@ favorable à une modification locale de feuille ; aucune économie
 | PRI-54 | Invariants d'identité, de conservation scalaire et de requête qualifiés sur cas ciblés |
 | PRI-55 | 26 tests cumulés et microbenchmark spatial ; qualification multidomaine générale ouverte |
 
-Prochaine priorité : COHAERENTIA II — ROTATIO. Réutiliser la
+Suite publiée : [COHAERENTIA II — ROTATIO](ANGULUS-PRIMORDIALIS-VI-2-ROTATIO.md). Réutiliser la
 résolution de graphe pour les transformations rigides relatives
 et leurs cycles ; distinguer la fermeture d'une rotation de celle
 d'une translation, qualifier les chemins alternatifs et la
