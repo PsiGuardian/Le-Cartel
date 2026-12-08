@@ -24,7 +24,6 @@ Le récit met en scène plusieurs explications de substitution, adaptées à la 
 | Absence de notoriété | Ses déclarations seraient uniquement attribuables à un trouble psychiatrique. |
 | Consommation d'alcool | L'ensemble de son expérience serait imputé à l'alcoolisme. |
 | Consommation de stupéfiants | Son témoignage serait écarté au seul motif de sa consommation. |
-| Absence d'explication apparente | Des praticiens complices fictifs invoquent une infection bactérienne ou parasitaire sans preuve suffisante. |
 
 La cohérence apparente de ces explications est un ressort dramatique : les personnages sont confrontés à un système qui déforme la manière dont leurs témoignages sont reçus. L'enjeu de l'enquête consiste à distinguer les causes véritables des interprétations imposées, au moyen d'observations indépendantes et de preuves vérifiables.
 
