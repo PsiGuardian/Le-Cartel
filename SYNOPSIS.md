@@ -22,6 +22,61 @@ Dans la fiction, un réseau initiatique comptant environ six millions de membres
 
 Au sommet du dispositif imaginaire se trouve un personnage appelé le Grand Architecte de l'Univers. Derrière son apparence de bienfaiteur, il incarne un maître esclavagiste prêt à sacrifier jusqu'à ses plus fidèles disciples pour préserver sa domination. Les protagonistes découvrent que cette figure n'est peut-être elle-même qu'un élément d'une hiérarchie plus ancienne, dont certains maîtres se font passer pour des divinités.
 
+
+#### Repères démographiques réels — estimations des effectifs maçonniques
+
+Le chiffre de six millions utilisé dans le récit correspond à une estimation mondiale publiée dans la [FAQ de la Grande Loge unie d'Angleterre (UGLE)](https://www.ugle.org.uk/discover-freemasonry/frequently-asked-questions). Il ne s'agit pas d'un recensement mondial exhaustif effectué par l'Angleterre. [Freemasons New Zealand](https://freemasonsnz.org/discover/freemasons-nz) avance pour sa part une estimation d'environ cinq millions.
+
+Le tableau ci-dessous présente des ordres de grandeur issus de publications de dates et de périmètres différents, consultées le 8 décembre 2026. Certains chiffres concernent une seule obédience ou des juridictions transnationales. Les estimations anciennes ne sont pas des effectifs actualisés en 2026. Les chiffres marqués d'un astérisque proviennent de la compilation préparatoire et n'ont pas pu être reconfirmés dans cette vérification.
+
+| Pays | Effectif estimé ou déclaré | Date, périmètre et source |
+|---|---:|---|
+| États-Unis | 869 429 | 2023, juridictions recensées par la [MSANA](https://msana.com/services/u-s-membership-statistics/) |
+| Brésil | ≈ 215 000 | [Compilation publiée en 2023](https://masonicfind.com/estimated-number-of-freemasons) |
+| France | ≈ 170 000–180 000 | Ordre de grandeur ; [estimations 2026](https://lecabinetdereflexion.com/planches/combien-de-francs-macons-en-france/) autour de 175 000 |
+| Royaume-Uni | Non consolidé | 160 000–170 000 pour l'UGLE selon ses [FAQ](https://www.ugle.org.uk/discover-freemasonry/frequently-asked-questions) et [présentation](https://www.ugle.org.uk/about-us/about-ugle), incluant l'étranger ; ≈ 27 000 pour la Grande Loge d'Écosse |
+| Canada | 65 956 | 2017, ancienne statistique MSANA reprise par [Freimaurer-Wiki](https://www.freimaurer-wiki.de/index.php/Wie_viele_Freimaurer_gibt_es_weltweit_%3F) |
+| Australie | ≈ 45 000 | [Compilation 2023](https://masonicfind.com/estimated-number-of-freemasons) |
+| Italie | ≈ 35 000–36 000 | [Estimation ancienne](https://rite-ecossais-rectifie.com/le-nombre-de-francs-macons-dans-le-monde/) |
+| Belgique | ≈ 30 000 | [Télésambre, 2024](https://www.telesambre.be/info/les-francs-macons-de-la-loge-de-thuin-se-devoilent-au-public/62681) ; une [autre estimation, 2025](https://www.gadlu.info/le-grand-orient-de-belgique-fait-le-plein-de-nouveaux-membres/), évoque un peu plus de 25 000 |
+| Mexique | ≈ 30 000 | [Compilation 2023](https://masonicfind.com/estimated-number-of-freemasons) |
+| Cuba | ≈ 27 200 | [Étude publiée en 2024](https://www.scielo.sa.cr/scielo.php?pid=S1659-42232024000200167&script=sci_arttext), reprenant un chiffre déjà rapporté [en 2017](https://www.14ymedio.com/cuba/parte-indivisible-cuba-sobrevive-xxi_1_1055653.html) |
+| Inde | ≈ 25 000 | [Compilation 2023](https://masonicfind.com/estimated-number-of-freemasons), estimation |
+| Philippines | ≈ 21 000 | Membres actifs de la [Grande Loge des Philippines](https://www.grandlodge.ph/faq) |
+| Irlande | Non consolidé | ≈ 20 000 pour la Grande Loge d'Irlande selon l'[UGLE](https://www.ugle.org.uk/discover-freemasonry/frequently-asked-questions), juridiction couvrant également l'Irlande du Nord |
+| Chili | ≈ 15 500* | Estimation ancienne non reconfirmée |
+| Turquie | ≈ 15 000 | [Estimation ancienne](https://rite-ecossais-rectifie.com/le-nombre-de-francs-macons-dans-le-monde/) |
+| Allemagne | ≈ 12 000–15 000 | [Compilation 2023](https://masonicfind.com/estimated-number-of-freemasons) et [estimation ancienne](https://rite-ecossais-rectifie.com/le-nombre-de-francs-macons-dans-le-monde/) |
+| Norvège | ≈ 14 000 | [Ordre norvégien](https://frimurer.no/artikler/hvem-er-frimurere), 2026 |
+| Suède | ≈ 12 600 | [Ordre suédois](https://frimurarorden.se/en/start/who-we-are/), membres en Suède uniquement |
+| Argentine | ≈ 10 000 | [Compilation 2023](https://masonicfind.com/estimated-number-of-freemasons) |
+| Roumanie | ≈ 8 000–10 000 | [Estimation ancienne](https://rite-ecossais-rectifie.com/le-nombre-de-francs-macons-dans-le-monde/) et [compilation 2023](https://masonicfind.com/estimated-number-of-freemasons) |
+| Danemark | ≈ 9 500 | [Ordre danois, compilation sans date d'effectif](https://en.wikipedia.org/wiki/List_of_Masonic_Grand_Lodges_in_Europe), pas un total national |
+| Pays-Bas | ≈ 6 000–7 500 | [Compilation 2023](https://masonicfind.com/estimated-number-of-freemasons) et [estimation ancienne](https://rite-ecossais-rectifie.com/le-nombre-de-francs-macons-dans-le-monde/) |
+| Portugal | ≈ 6 000–7 000 | Mêmes compilations |
+| Finlande | ≈ 7 000* | Estimation ancienne du tableau préparatoire ; total national non reconfirmé. L'[Ordre suédois](https://frimurarorden.se/en/start/who-we-are/) déclare environ 1 400 membres en Finlande pour sa seule juridiction. |
+| Suisse | ≈ 3 500–6 000 | [Compilation 2023](https://masonicfind.com/estimated-number-of-freemasons) et [estimation ancienne](https://rite-ecossais-rectifie.com/le-nombre-de-francs-macons-dans-le-monde/) |
+| Espagne | ≈ 3 000–4 500 | Mêmes compilations |
+| Nouvelle-Zélande | 4 456 | [Freemasons New Zealand](https://freemasonsnz.org/discover/freemasons-nz), effectif de l'obédience |
+| Autriche | ≈ 3 700 | [Entretien publié en 2022](https://www.masonicforum.ro/no-61/interviewing-michael-kraus-freemasonry-today/), principale obédience |
+| Islande | ≈ 3 500 | [Estimation ancienne du rite suédois](https://freimaurer-wiki.de/index.php/En%3A_Swedish_Order_of_Freemasons) |
+| Japon | ≈ 2 530* | Estimation ancienne non reconfirmée |
+| Afrique du Sud | ≈ 3 400*–10 000 | Borne basse non reconfirmée ; borne haute issue de la [compilation 2023](https://masonicfind.com/estimated-number-of-freemasons) |
+| Grèce | ≈ 2 000 | [Estimation ancienne](https://rite-ecossais-rectifie.com/le-nombre-de-francs-macons-dans-le-monde/) |
+| Israël | ≈ 2 000* | Estimation ancienne non reconfirmée |
+| Hongrie | ≈ 1 200 | [Estimation ancienne](https://rite-ecossais-rectifie.com/le-nombre-de-francs-macons-dans-le-monde/) |
+| Liban | ≈ 1 000* | Estimation ancienne non reconfirmée |
+| Luxembourg | ≈ 750 | [Estimation ancienne](https://rite-ecossais-rectifie.com/le-nombre-de-francs-macons-dans-le-monde/) |
+| Russie | ≈ 750 | Même compilation ancienne |
+| Serbie | ≈ 700 | Même compilation ancienne |
+| Pologne | ≈ 300 | Même compilation ancienne |
+| Monaco | ≈ 200 | Même compilation ancienne |
+
+Pour tous les autres pays, l'effectif national est **ND (non disponible dans cette compilation)**. ND ne signifie pas zéro membre. Les périmètres pouvant se recouper et les années étant hétérogènes, il serait incorrect d'additionner ces chiffres pour établir un total mondial.
+
+Ces données publiques sont des repères démographiques indépendants du synopsis. Elles ne démontrent ni une coordination clandestine, ni une responsabilité collective, ni l'existence des technologies ou des organisations fictives décrites dans le récit.
+
+
 ### La reconquête du savoir
 
 Face à cette menace, les protagonistes cherchent à retrouver les principes fondamentaux des technologies que le Cartel prétend posséder. Ils souhaitent rendre ces connaissances accessibles et vérifiables, afin que la population puisse comprendre les mécanismes d'asservissement imaginés dans le récit et s'en libérer.
