@@ -14,11 +14,11 @@ function approximate({n,d}){if(!n)return 0;const a=abs(n),k=Math.max(0,a.toStrin
 // Exact IEEE-754 decomposition, with trailing zeros removed to limit bit sizes.
 const buffer=new DataView(new ArrayBuffer(8));
 function dyadic(x){check(Number.isFinite(x),'finite realized coordinate required');if(x===0)return [0n,0];buffer.setFloat64(0,x);const bits=buffer.getBigUint64(0),exp=Number((bits>>52n)&2047n);let n=(bits&((1n<<52n)-1n))+(exp?1n<<52n:0n),e=(exp||1)-1075;while(n%2n===0n){n/=2n;e++;}return [bits>>63n?-n:n,e];}
-function prepare(snapshot,ids,limit=4){
+function prepare(snapshot,ids,limit=4,maxExponent=0){
  check(Array.isArray(ids)&&ids.length>=1&&ids.length<=limit&&new Set(ids).size===ids.length,'invalid domain count or duplicate IDs');
  const ds=ids.map(id=>{const d=snapshot.domains.get(id),o=snapshot.origins.get(id);check(d&&o&&d.basis.length===3&&[o,...d.basis].every(v=>v.length===3&&v.every(Number.isFinite)),'invalid realized domain');return {id,d,o};});
  // Rebased exact integers, not rounded floating subtraction.
- const entries=ds.flatMap(({d,o})=>[o,...d.basis].flat().map(dyadic)),e=Math.min(...entries.filter(([n])=>n!==0n).map(([,e])=>e),0);
+ const entries=ds.flatMap(({d,o})=>[o,...d.basis].flat().map(dyadic)),e=Math.min(...entries.filter(([n])=>n!==0n).map(([,e])=>e),maxExponent);
  const integer=x=>{const [n,k]=dyadic(x);return n===0n?0n:n<<BigInt(k-e);},origin=ds[0].o.map(integer);
  return {e,origin:ds[0].o.slice(),solids:ds.map(({id,d,o})=>({id,folded:d.alpha%180===0,o:sub(o.map(integer),origin),basis:d.basis.map(v=>v.map(integer))}))};
 }
@@ -74,13 +74,22 @@ function cutPolygon(poly,h){
 }
 function sample(poly){return homogeneous(poly.reduce((n,v)=>add(n,v.n),[0n,0n,0n]),poly.reduce((d,v)=>d+v.d,0n));}
 function exactBounds(s){const lo=s.o.slice(),hi=s.o.slice();for(const b of s.basis)for(const k of axes){if(b[k]<0n)lo[k]+=b[k];else hi[k]+=b[k];}return {lo,hi};}
-function exteriorContext(snapshot,ids){
- const p=prepare(snapshot,ids,32);check(p.solids.every(s=>!s.folded),'exterior boundary requires nonfolded solids');
- const solids=p.solids.map(s=>({...s,planes:solidPlanes(s),bounds:exactBounds(s)})),byId=new Map(solids.map(s=>[s.id,s]));
- const index=H.buildBoundsIndex(solids.map(s=>({id:s.id,...s.bounds}))),neighbors=new Map();let visited=0;
- for(const s of solids){const q=H.queryBounds(index,s.bounds);visited+=q.visited;neighbors.set(s.id,q.ids.filter(id=>id!==s.id).map(id=>byId.get(id)));}
+function exteriorContext(snapshot,ids,cache){
+ const p=prepare(snapshot,ids,32,cache?.scale??0);check(p.solids.every(s=>!s.folded),'exterior boundary requires nonfolded solids');
+ const solids=p.solids.map(s=>({...s,planes:solidPlanes(s),bounds:exactBounds(s)})),byId=new Map(solids.map(s=>[s.id,s])),boxes=new Map(solids.map(s=>[s.id,{id:s.id,...s.bounds}]));
+ const sameFrame=cache&&cache.scale===p.e&&p.origin.every((v,i)=>v===cache.frameOrigin[i]);
+ let index,neighbors=new Map(),visited=0,refitted=false;
+ if(sameFrame){
+  const changed=[...boxes.values()].filter(b=>{const a=cache.boxes.get(b.id);return axes.some(k=>a.lo[k]!==b.lo[k]||a.hi[k]!==b.hi[k]);}),dirty=new Set(changed.map(b=>b.id));
+  index=H.refitBounds(cache.index,changed);refitted=true;
+  const sets=new Map(ids.map(id=>[id,new Set(dirty.has(id)?[]:cache.neighbors.get(id).filter(n=>!dirty.has(n)))]));
+  for(const b of changed){const q=H.queryBounds(index,b);visited+=q.visited;for(const id of q.ids)if(id!==b.id){sets.get(b.id).add(id);sets.get(id).add(b.id);}}
+  neighbors=new Map(ids.map(id=>[id,[...sets.get(id)].sort().map(n=>byId.get(n))]));
+ }else{
+  index=H.buildBoundsIndex([...boxes.values()]);for(const s of solids){const q=H.queryBounds(index,s.bounds);visited+=q.visited;neighbors.set(s.id,q.ids.filter(id=>id!==s.id).map(id=>byId.get(id)));}
+ }
  const origin=p.origin.map(x=>{const [n,e]=dyadic(x);return scaled(n,1n,e);});
- return {...p,solids,neighbors,origin,visited};
+ return {...p,solids,neighbors,origin,visited,index,boxes,refitted,frameOrigin:p.origin.slice()};
 }
 function worldVertex(p,v){const q=v.n.map((n,k)=>plus(scaled(n,v.d,p.e),p.origin[k])),d=q.reduce((a,b)=>a*b.d,1n);return homogeneous(q.map(x=>x.n*(d/x.d)),d);}
 function exposed(poly,h,owner,neighbors){
@@ -96,32 +105,61 @@ function ownerFragments(p,s){
   for(const poly of fragments)if(exposed(poly,h,s.id,neighbors))result.push({owner:s.id,face:i,vertices:poly.map(v=>worldVertex(p,v))});
  }return result;
 }
-function stitch(parts){
- const vertices=[],ids=new Map(),faces=[];for(const f of parts){const indices=f.vertices.map(v=>{const k=vkey(v);if(!ids.has(k)){ids.set(k,vertices.length);vertices.push(v);}return ids.get(k);});faces.push({owner:f.owner,face:f.face,indices});}
- const edgeCount=faces.reduce((s,f)=>s+f.indices.length,0);check(edgeCount*vertices.length<=5000000,'boundary stitching budget');
- // Split every edge at all exact vertices lying on it (including T junctions).
- for(const f of faces){const out=[];for(let i=0;i<f.indices.length;i++){
-  const a=f.indices[i],b=f.indices[(i+1)%f.indices.length],u=vertices[a],v=vertices[b],d=diff(v,u),k=axes.find(k=>d[k]!==0n);check(k!==undefined,'zero length edge');const order=cmp(u,v,k),mid=[];
-  for(let j=0;j<vertices.length;j++){const w=vertices[j];if(cmp(u,w,k)!==order||cmp(w,v,k)!==order)continue;if(cross(d,diff(w,u)).every(x=>x===0n))mid.push(j);}
-  mid.sort((i,j)=>-order*cmp(vertices[i],vertices[j],k));out.push(a,...mid);
- }f.indices=out;}
- const edges=new Map(),links=vertices.map(()=>[]);let six=rational(0n),surface=0;for(const f of faces){const ix=f.indices,a=vertices[ix[0]];surface+=area(vertices,ix,0);
-  for(let i=1;i+1<ix.length;i++){const b=vertices[ix[i]],c=vertices[ix[i+1]];six=plus(six,rational(dot(a.n,cross(b.n,c.n)),a.d*b.d*c.d));}
-  for(let i=0;i<ix.length;i++){const a=ix[i],b=ix[(i+1)%ix.length];links[a].push([ix[(i+ix.length-1)%ix.length],b]);const key=a<b?a+','+b:b+','+a,r=edges.get(key)??{count:0,balance:0};r.count++;r.balance+=a<b?1:-1;edges.set(key,r);}
- }
- const unbalanced=[...edges.values()].filter(e=>e.balance!==0).length,nonManifold=[...edges.values()].filter(e=>e.count!==2).length;check(unbalanced===0&&six.n>=0n,'unbalanced oriented boundary');
- let nonManifoldVertices=0;for(const link of links){const adj=new Map();for(const [a,b] of link){if(!adj.has(a))adj.set(a,[]);if(!adj.has(b))adj.set(b,[]);adj.get(a).push(b);adj.get(b).push(a);}const seen=new Set(),todo=[adj.keys().next().value];while(todo.length){const v=todo.pop();if(seen.has(v))continue;seen.add(v);todo.push(...adj.get(v));}if(seen.size!==adj.size||[...adj.values()].some(a=>a.length!==2))nonManifoldVertices++;}
- const exactVolume=rational(six.n,6n*six.d);return {vertices:vertices.map(v=>v.n.map(n=>rational(n,v.d))),faces,exactVolume,volume:approximate(exactVolume),area:surface,topology:{vertices:vertices.length,edges:edges.size,faces:faces.length,euler:vertices.length-edges.size+faces.length,unbalanced,nonManifold,nonManifoldVertices}};
+// A point on a fragment edge belongs to both owners' closed AABBs.
+function splitParts(parts,candidates){
+ const points=[...new Map(candidates.flatMap(f=>f.vertices.map(v=>[vkey(v),v]))).values()];
+ check(parts.reduce((s,f)=>s+f.vertices.length,0)*points.length<=5000000,'boundary stitching budget');
+ return parts.map(f=>{const contour=[];for(let i=0;i<f.vertices.length;i++){
+  const u=f.vertices[i],v=f.vertices[(i+1)%f.vertices.length],d=diff(v,u),k=axes.find(k=>d[k]!==0n);check(k!==undefined,'zero length edge');const order=cmp(u,v,k),mid=[];
+  for(const w of points){if(cmp(u,w,k)!==order||cmp(w,v,k)!==order)continue;if(cross(d,diff(w,u)).every(x=>x===0n))mid.push(w);}
+  mid.sort((a,b)=>-order*cmp(a,b,k));contour.push(u,...mid);
+ }return contour;});
+}
+function signedSix(parts){let six=rational(0n);for(const f of parts){const [a]=f.vertices;for(let i=1;i+1<f.vertices.length;i++){const b=f.vertices[i],c=f.vertices[i+1];six=plus(six,rational(dot(a.n,cross(b.n,c.n)),a.d*b.d*c.d));}}return six;}
+const edgeKey=(a,b)=>a<b?a+'|'+b:b+'|'+a;
+function ownerIncidences(contours){
+ const vertices=new Map(),edges=new Map();let surface=0;
+ for(const c of contours){const keys=c.map(vkey);surface+=area(c,c.map((_,i)=>i),0);for(let i=0;i<keys.length;i++){
+  const a=keys[i],b=keys[(i+1)%keys.length],prev=keys[(i+keys.length-1)%keys.length];if(!vertices.has(a))vertices.set(a,[]);vertices.get(a).push([prev,b]);
+  const key=edgeKey(a,b),r=edges.get(key)??{count:0,balance:0};r.count++;r.balance+=a<b?1:-1;edges.set(key,r);
+ }}return {vertices,edges,surface};
+}
+function edgeAudit(owners){let count=0,balance=0;for(const r of owners.values()){count+=r.count;balance+=r.balance;}return {bad:Number(count!==2),unbalanced:Number(balance!==0)};}
+function vertexAudit(owners){const adj=new Map();for(const link of owners.values())for(const [a,b] of link){if(!adj.has(a))adj.set(a,[]);if(!adj.has(b))adj.set(b,[]);adj.get(a).push(b);adj.get(b).push(a);}const seen=new Set(),todo=[adj.keys().next().value];while(todo.length){const v=todo.pop();if(seen.has(v))continue;seen.add(v);todo.push(...adj.get(v));}return {bad:Number(seen.size!==adj.size||[...adj.values()].some(a=>a.length!==2)),unbalanced:0};}
+// Copy-on-write owner contributions, then re-audit only affected incidences.
+function updateIncidences(previous,contours,recut){
+ const owners=new Map(previous?.owners),edges=new Map(previous?.edges),vertices=new Map(previous?.vertices),pendingEdges=new Map(),pendingVertices=new Map();
+ function stage(index,pending,before,after,id){for(const key of new Set([...(before?.keys()??[]),...after.keys()])){if(!pending.has(key))pending.set(key,new Map(index.get(key)?.owners));const m=pending.get(key);if(after.has(key))m.set(id,after.get(key));else m.delete(id);}}
+ for(const id of recut){const before=owners.get(id),after=ownerIncidences(contours.get(id));stage(edges,pendingEdges,before?.edges,after.edges,id);stage(vertices,pendingVertices,before?.vertices,after.vertices,id);owners.set(id,after);}
+ function commit(index,pending,fn,bad,unbalanced=0){for(const [key,m] of pending){const old=index.get(key);if(old){bad-=old.bad;unbalanced-=old.unbalanced;}if(m.size){const r=fn(m);index.set(key,{...r,owners:m});bad+=r.bad;unbalanced+=r.unbalanced;}else index.delete(key);}return {bad,unbalanced};}
+ const e=commit(edges,pendingEdges,edgeAudit,previous?.nonManifold??0,previous?.unbalanced??0),v=commit(vertices,pendingVertices,vertexAudit,previous?.nonManifoldVertices??0);
+ check(e.unbalanced===0,'unbalanced oriented boundary');return {owners,edges,vertices,unbalanced:e.unbalanced,nonManifold:e.bad,nonManifoldVertices:v.bad,work:{edges:pendingEdges.size,vertices:pendingVertices.size}};
+}
+function stitch(parts,contours,six,audit){
+ const vertices=[],ids=new Map(),faces=[];for(const f of parts)for(const v of f.vertices){const k=vkey(v);if(!ids.has(k)){ids.set(k,vertices.length);vertices.push(v);}}
+ for(let i=0;i<parts.length;i++){const f=parts[i];faces.push({owner:f.owner,face:f.face,indices:contours[i].map(v=>ids.get(vkey(v)))});}
+ check(vertices.length===audit.vertices.size&&six.n>=0n,'inconsistent oriented boundary');
+ const exactVolume=rational(six.n,6n*six.d),surface=[...audit.owners.values()].reduce((s,v)=>s+v.surface,0),edgeCount=audit.edges.size;
+ return {vertices:vertices.map(v=>v.n.map(n=>rational(n,v.d))),vertexKeys:vertices.map(vkey),edgeKeys:[...audit.edges.keys()].sort(),faces,exactVolume,volume:approximate(exactVolume),area:surface,topology:{vertices:vertices.length,edges:edgeCount,faces:faces.length,euler:vertices.length-edgeCount+faces.length,unbalanced:audit.unbalanced,nonManifold:audit.nonManifold,nonManifoldVertices:audit.nonManifoldVertices}};
 }
 const neighborIds=p=>new Map([...p.neighbors].map(([id,bs])=>[id,bs.map(b=>b.id)]));
-function exterior(snapshot,ids=[...snapshot.domains.keys()]){
- const p=exteriorContext(snapshot,ids),fragments=new Map(p.solids.map(s=>[s.id,ownerFragments(p,s)]));return {snapshot,ids:ids.slice(),fragments,mesh:stitch([...fragments.values()].flat()),recomputed:ids.length,neighbors:neighborIds(p),visited:p.visited,candidatePairs:[...p.neighbors.values()].reduce((s,a)=>s+a.length,0)/2};
+// Recut neighbors of every changed fragment owner, not just of the edited solid.
+function affected(ids,oldNeighbors,newNeighbors){const result=new Set(ids);for(const id of ids)for(const n of [...(oldNeighbors.get(id)??[]),...(newNeighbors.get(id)??[])])result.add(n);return result;}
+function finishExterior(snapshot,ids,p,fragments,dirty,cache,reference=false){
+ const neighbors=neighborIds(p),recut=affected(dirty,cache?.neighbors??neighbors,neighbors),contours=new Map(cache?.contours),contributions=new Map(cache?.contributions);
+ let six=cache?.six??rational(0n),stitched=0;const parts=[...fragments.values()].flat();
+ for(const id of ids){const fs=fragments.get(id);if(dirty.has(id)){if(contributions.has(id))six=minus(six,contributions.get(id));const v=signedSix(fs);contributions.set(id,v);six=plus(six,v);}
+  if(reference||recut.has(id)){const candidates=reference?parts:[id,...neighbors.get(id)].flatMap(n=>fragments.get(n));contours.set(id,splitParts(fs,candidates));stitched++;}}
+ const audit=updateIncidences(cache?.audit,contours,reference?new Set(ids):recut),mesh=stitch(parts,[...ids].flatMap(id=>contours.get(id)),six,audit);
+ return {snapshot,ids:ids.slice(),fragments,contours,contributions,six,audit,mesh,volumeDelta:cache?minus(mesh.exactVolume,cache.mesh.exactVolume):null,recomputed:dirty.size,stitched,neighbors,index:p.index,boxes:p.boxes,scale:p.e,frameOrigin:p.frameOrigin,refitted:p.refitted,visited:p.visited,candidatePairs:[...neighbors.values()].reduce((s,a)=>s+a.length,0)/2};
+}
+function exterior(snapshot,ids=[...snapshot.domains.keys()],{reference=false}={}){
+ const p=exteriorContext(snapshot,ids),fragments=new Map(p.solids.map(s=>[s.id,ownerFragments(p,s)]));return finishExterior(snapshot,ids,p,fragments,new Set(ids),null,reference);
 }
 function updateExterior(cache,next){
- const changed=new Set(C.changed(cache.snapshot,next)),p=exteriorContext(next,cache.ids),dirty=new Set(changed);
- for(const id of changed)for(const b of [...(p.neighbors.get(id)??[]).map(b=>b.id),...(cache.neighbors.get(id)??[])])dirty.add(b);
- const fragments=new Map(cache.fragments);let recomputed=0;for(const s of p.solids)if(dirty.has(s.id)){fragments.set(s.id,ownerFragments(p,s));recomputed++;}
- return {snapshot:next,ids:cache.ids.slice(),fragments,mesh:stitch([...fragments.values()].flat()),recomputed,neighbors:neighborIds(p),visited:p.visited,candidatePairs:[...p.neighbors.values()].reduce((s,a)=>s+a.length,0)/2};
+ const changed=new Set(C.changed(cache.snapshot,next).filter(id=>cache.fragments.has(id))),p=exteriorContext(next,cache.ids,cache),dirty=affected(changed,cache.neighbors,neighborIds(p));
+ const fragments=new Map(cache.fragments);for(const s of p.solids)if(dirty.has(s.id))fragments.set(s.id,ownerFragments(p,s));
+ return finishExterior(next,cache.ids,p,fragments,dirty,cache);
 }
 // Rank-two folded domains: intersect their closed planar polygon with a solid or another plane polygon.
 function foldedPolygon(s){

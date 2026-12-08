@@ -54,11 +54,14 @@ function buildBoundsIndex(bounds){
  return {root:build(bounds.slice(),''),paths};
 }
 function buildIndex(snapshot){return buildBoundsIndex(C.bounds(snapshot));}
-function refit(index,previous,next){
- const ids=C.changed(previous,next),subset={domains:new Map(ids.map(id=>[id,next.domains.get(id)])),origins:next.origins};let root=index.root,rebuilt=0;
+function refitBounds(index,bounds){
+ check(index&&index.root&&Array.isArray(bounds),'invalid refit');let root=index.root,rebuilt=0;const type=typeof root.lo[0];
  function put(node,path,i,leaf){rebuilt++;if(i===path.length){check(node.id===leaf.id,'index topology changed');return leaf;}return path[i]==='0'?branch(put(node.left,path,i+1,leaf),node.right):branch(node.left,put(node.right,path,i+1,leaf));}
- for(const b of C.bounds(subset)){check(index.paths.has(b.id),'index topology changed');root=put(root,index.paths.get(b.id),0,b);}
- return {root,paths:index.paths,rebuilt,changed:ids};
+ for(const b of bounds){check(validBox(b,type)&&index.paths.has(b.id),'invalid refit bounds');root=put(root,index.paths.get(b.id),0,b);}
+ return {root,paths:index.paths,rebuilt};
+}
+function refit(index,previous,next){
+ const ids=C.changed(previous,next),subset={domains:new Map(ids.map(id=>[id,next.domains.get(id)])),origins:next.origins};return {...refitBounds(index,C.bounds(subset)),changed:ids};
 }
 function queryBounds(index,box){
  check(index&&index.root&&validBox(box,typeof index.root.lo[0]),'invalid query box');
@@ -79,5 +82,5 @@ function intersection(snapshot,a,b,tol=1e-9){
  for(const d of directions){const length=Math.hypot(...d);if(length===0)continue;if(length<=1e-12){uncertain=true;continue;}const n=unit(d),range=basis=>basis.reduce(([lo,hi],x)=>{const q=dot(n,x);return [lo+Math.min(0,q),hi+Math.max(0,q)];},[0,0]);const [al,ah]=range(A.basis),[bl,bh]=range(B.basis),shift=dot(n,offset),overlap=Math.min(ah,bh+shift)-Math.max(al,bl+shift);if(!Number.isFinite(overlap))return 'uncertain';if(overlap< -tol)return 'disjoint';if(overlap<=tol)uncertain=true;}
  return uncertain?'uncertain':'overlap';
 }
-const api={identity,transfer,buildIndex,buildBoundsIndex,refit,query,queryBounds,intersection};if(typeof module==='object'&&module.exports)module.exports=api;else root.COHAERENTIA=api;
+const api={identity,transfer,buildIndex,buildBoundsIndex,refit,refitBounds,query,queryBounds,intersection};if(typeof module==='object'&&module.exports)module.exports=api;else root.COHAERENTIA=api;
 })(typeof globalThis==='object'?globalThis:this);

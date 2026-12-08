@@ -208,7 +208,7 @@ complexe ni comparaison à un moteur industriel de CSG.
 | PRI-54 | Volume rationnel, aire approchée et audits topologiques qualifiés sur cas ciblés |
 | PRI-55 | 47 tests cumulés et microbenchmark ; qualification générale ouverte |
 
-Suite proposée : COHAERENTIA V — LOCALITAS. Construire un index
+Suite publiée : [COHAERENTIA V — LOCALITAS](ANGULUS-PRIMORDIALIS-VI-5-LOCALITAS.md). Construire un index
 des incidences et des arêtes persistantes, limiter le raccordement
 et les audits aux régions invalidées, refitter les bornes exactes
 avec une échelle commune stable, conserver la provenance multiple
