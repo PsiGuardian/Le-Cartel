@@ -167,7 +167,7 @@ sont des outils expérimentaux CommonJS ; aucun solveur caché.
 | INT-13 | Contre-exemples | Premiers contrôles |
 | INT-14 | Théorème universel | Ouvert |
 
-Suite : INTERACTIO II — CAMPUS. Introduire des faces orientées
+Suite publiée : [INTERACTIO II — CAMPUS](INTERACTIO-PRIMORDIALIS-II-CAMPUS.md). Introduire des faces orientées
 et une métrique, distinguer courbure locale et holonomie,
 définir une énergie de champ candidate invariante de jauge
 et une évolution explicite avec bilan. Rechercher la limite
