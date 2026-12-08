@@ -167,6 +167,6 @@ Qualification :
 | PRI-14 | Microbenchmark exploratoire ; économie générale non établie |
 | PRI-15 | Prototype interactif qualifié sur cas ciblés |
 
-Suite proposée : DIMENSIO III · METRICA — étudier la continuité
+Suite publiée : [ANGULUS PRIMORDIALIS III · METRICA](ANGULUS-PRIMORDIALIS-III-METRICA.md) — étudier la continuité
 de la métrique, la préservation des identités lors des dégénérescences,
 la reconstruction de formes et la comparaison à géométrie équivalente.
