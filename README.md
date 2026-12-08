@@ -2,7 +2,7 @@
 
 **Univers narratif :** [Synopsis — Le dernier bouc émissaire présumé](SYNOPSIS.md) (fiction d'anticipation et uchronie).
 
-[**▶ Lancer ORIGO V.3 — PERSPECTIVA**](https://psiguardian.github.io/Le-Cartel/recherches/origo-v3.html) · [ORIGO VIII.3 — ELECTRA historique](https://psiguardian.github.io/Le-Cartel/) · [Codex des régimes de forme](CODEX-REGIMES.md)
+[**▶ Lancer ORIGO V.3 — EXPLICATIO**](https://psiguardian.github.io/Le-Cartel/recherches/origo-v3.html) · [ORIGO VIII.3 — ELECTRA historique](https://psiguardian.github.io/Le-Cartel/) · [Codex des régimes de forme](CODEX-REGIMES.md)
 
 **Fondements mathématiques :** [CODEX VIII — PARSIMONIA GEOMETRICA](CODEX-VIII-PARSIMONIA-GEOMETRICA.md) · [Registre des théorèmes I–XLIV](theoremes/README.md) · [Livre III — clôture complète et qualification](theoremes/LIVRE-III-CLOTURE.md)
 

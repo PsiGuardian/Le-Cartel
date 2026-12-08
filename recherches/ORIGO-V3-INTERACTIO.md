@@ -1,3 +1,70 @@
+# ORIGO V.3 — EXPLICATIO
+
+**ANGLE — ÉNERGIE — SYMÉTRIE — PERTE — TEMPS**
+
+[Expérience principale](origo-v3.html) · [CAMPUS indépendant](origo-campus.html).
+
+Base : cbb39f4beee76254790d755d007e4a591943b058.
+Conserver le dépliement angulaire tridimensionnel de PERSPECTIVA
+et l'associer à la triple ramification demandée par l'auteur.
+
+## Construction
+
+Le segment horizontal initial représente le plafond. Sa première
+transformation conserve sa trace horizontale entière et crée
+une branche descendante à son milieu, à 90 degrés. Le stock
+initial est réparti en deux moitiés. À l'extrémité de la branche
+verticale, la deuxième génération produit trois descendants :
+deux latéraux opposés et un descendant vers le bas.
+
+Pour les générations suivantes, le mode angulaire 3D réutilise
+le produit vectoriel de PERSPECTIVA : pour la direction unitaire
+u du segment et sa référence héritée v, d=u x v. Les trois
+directions sont +d, -d et DOWN=(0,-1,0). La référence des
+descendants latéraux est DOWN ; celle du descendant vertical
+est d. Les directions latérales sont orthogonales au parent
+et à DOWN. En génération 2, d=X ; le témoin plan conserve
+d=X pour toutes les générations. Le rang des directions
+est calculé exactement, indépendamment de la caméra.
+
+Rangs observés : 1 à l'origine, 2 aux générations 1 et 2,
+3 à partir de la génération 3 en mode angulaire ; le témoin
+plan reste de rang 2. La structure ne reçoit aucun décalage
+visuel artificiel. L'espace ambiant 3D et la rotation locale
+sont des hypothèses de construction déjà présentes dans
+PERSPECTIVA, pas une dérivation physique de l'espace.
+
+L'équidistance initiale est représentée par le milieu du
+plafond. La direction basse reste commune à tous les segments.
+Aucune attraction métrique vers des parois réelles, aucun
+solveur de forces ou de rencontres n'est introduit.
+Les trois descendants reçoivent provisoirement chacun 1/3 du
+stock transmis, sans modifier la longueur des branches
+par division énergétique. La tige conserve sa trace sans
+stock ; le segment initial horizontal maintient sa moitié.
+Ce choix de répartition énergétique n'est pas déduit des
+attractions. Les coordonnées et stocks sont entiers BigInt,
+unité 2*3^7 ; plafond de huit générations, 2187 branches
+actives et 3281 segments à la dernière génération.
+Les superpositions ne sont pas soudées. La conservation
+du stock ne constitue pas un bilan physique en joules.
+
+## Interface et qualification
+
+Conserver la caméra orbitale, les vues, le zoom, le pan,
+la sélection des branches, l'export (schema=3) et le témoin
+plan. Réutiliser le même générateur origo-division.js.
+21/21 tests ciblés réussis, dont les trois tests actualisés
+de la construction ; 18 autres tests inchangés.
+Contrôle Chromium local par scripts intégrés : rang 1 initial,
+rang 2 et trois branches à la deuxième génération, rang 3
+à la troisième, perspective, progression à la cinquième
+génération, témoin plan et bilan conservé, aucune erreur JS.
+Pas de contrôle du déploiement GitHub Pages ou matériel tactile.
+ELECTRA, DIMENSIO, RELATIO, CAMPUS et les frameworks inchangés.
+
+## Historique — PERSPECTIVA (remplacé par EXPLICATIO)
+
 # ORIGO V.3 — PERSPECTIVA
 
 **ANGLE — ÉNERGIE — SYMÉTRIE — PERTE — TEMPS**
