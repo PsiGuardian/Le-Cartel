@@ -170,7 +170,7 @@ exact ou une méthode adaptative Float64/BigInt.
 | PRI-54 | Invariants volumiques exacts relativement aux entrées ; qualification ciblée |
 | PRI-55 | 38 tests cumulés et microbenchmark ; qualification intégrée générale ouverte |
 
-Suite proposée : COHAERENTIA IV — EXTERIORA. Construire les fragments
+Suite publiée : [COHAERENTIA IV — EXTERIORA](ANGULUS-PRIMORDIALIS-VI-4-EXTERIORA.md). Construire les fragments
 exposés des faces par découpage rationnel, éliminer les interfaces
 internes, traiter les coplanarités, orienter et auditer la frontière
 d'union, vérifier les bilans de volume et d'aire. Réutiliser ensuite
