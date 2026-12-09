@@ -12,6 +12,7 @@ Suite du [registre précédent](../essais-2026-12-08/README.md). Les archives or
 | NODUS | [HTML](nodus/UNIVERSALITAS-NEXUS-II-NODUS.html) | [Note](nodus/UNIVERSALITAS-NEXUS-II-NODUS.md) | [ZIP](nodus/UNIVERSALITAS-NEXUS-II-NODUS-patch.zip) |
 | CONVERGENTIA | [HTML](convergentia/UNIVERSALITAS-NODUS-III-CONVERGENTIA.html) | [Note](convergentia/UNIVERSALITAS-NODUS-III-CONVERGENTIA.md) | [ZIP](convergentia/UNIVERSALITAS-NODUS-III-CONVERGENTIA-patch.zip) |
 | CAPTURA | [HTML](captura/UNIVERSALITAS-CONVERGENTIA-II-CAPTURA.html) | [Note](captura/UNIVERSALITAS-CONVERGENTIA-II-CAPTURA.md) | [ZIP](captura/UNIVERSALITAS-CONVERGENTIA-II-CAPTURA-patch.zip) |
+| APERTURA | [HTML](apertura/UNIVERSALITAS-CAPTURA-II-APERTURA.html) | [Note](apertura/UNIVERSALITAS-CAPTURA-II-APERTURA.md) | [ZIP](apertura/UNIVERSALITAS-CAPTURA-II-APERTURA-patch.zip) |
 
 FONTIS : le candidat à champ scalaire auxiliaire a été abandonné au profit d’IDENTITAS (champ = oscillations). Aucun résultat de ce candidat non livré n’est présenté comme qualifié.
 Les archives sont les distributions historiques ; les modules exposés à côté sont des extraits de consultation, pas des versions de développement parallèles.

@@ -1,0 +1,281 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CAPTURA II · APERTURA</title><style>
+:root{color-scheme:dark;font:15px system-ui;background:#101722;color:#e5edf5}*{box-sizing:border-box}body{margin:0}header{padding:18px 22px;border-bottom:1px solid #334455}h1{font-size:23px;margin:0 0 5px}h2{font-size:16px;margin:0 0 12px}p{line-height:1.55}.sub,.note{font-size:12px;color:#a8b7c8;margin:5px 0}main{display:grid;grid-template-columns:292px minmax(0,1fr);gap:14px;padding:14px;max-width:1450px;margin:auto}aside,section{background:#162231;border:1px solid #304256;border-radius:12px;padding:15px;min-width:0}aside{align-self:start}label{display:block;color:#b9c9d8;font-size:13px;margin:12px 0 4px}input,select,button{font:inherit;color:inherit;background:#203449;border:1px solid #426078;border-radius:6px;padding:7px;max-width:100%}input,select{width:100%}input[type=checkbox]{width:auto;margin:0 6px 0 0}button{cursor:pointer}button:hover{background:#355069}.buttons{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.primary{background:#286d69}.right{display:grid;gap:12px;min-width:0}canvas{display:block;width:100%;background:#0e1722;border-radius:7px;touch-action:none}#scene{height:clamp(280px,48vh,540px)}#history{height:145px}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0 12px}.metrics div{background:#0e1722;padding:8px;border-radius:6px;color:#adc2d4;font-size:11px}.metrics b{display:block;font-size:17px;color:#e5edf5;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}#status{font-size:12px;color:#e4b058}.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;margin:7px 0}.legend span:before{content:'●';color:var(--c);margin-right:5px}table{width:100%;font-size:12px;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{padding:7px 5px;border-bottom:1px solid #304256;text-align:right}td:first-child,th:first-child{text-align:left}#measure-output{overflow:auto}#reconstruction{font-size:13px;overflow-wrap:anywhere}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #68b8ed} @media(max-width:720px){main{grid-template-columns:1fr;padding:8px}header{padding:14px}.metrics{grid-template-columns:repeat(2,1fr)}#scene{height:320px}aside{order:1}}
+</style></head><body><header><h1>CAPTURA II · APERTURA</h1><p class="sub">Un champ oscillatoire · ANGLE · ÉNERGIE · SYMÉTRIE · TRANSMISSION · TEMPS</p></header><main><aside><h2>Expérience</h2><label for="seed">Préparation</label><select id="seed"><option value="focused">Convergence préparée</option><option value="staggered">Deux arrivées (3 et 5)</option><option value="dual">Deux foyers (±2)</option><option value="direct">Concentration initiale</option><option value="periodic">Candidat périodique calculé</option></select><label for="mode">Domaine</label><select id="mode"><option value="adaptive">Extension automatique (13 → 41)</option><option value="fixed">Domaine fixe</option><option value="sponge">Couche absorbante comptabilisée</option></select><label for="side">Côté initial (hors mode adaptatif)</label><select id="side"><option>13</option><option>17</option><option selected>25</option><option>33</option><option>41</option></select><label for="beta">Non-linéarité β</label><input id="beta" type="number" min="0" max="16" step=".5" value="8"><label for="stock">Énergie initiale</label><input id="stock" type="number" min=".1" max="192" value="96"><label for="dt">Pas temporel</label><select id="dt"><option value=".01">0,01</option><option value=".005">0,005</option><option value=".002">0,002</option></select><label for="view">Visualisation</label><select id="view"><option value="slice">Coupe centrale · énergie</option><option value="phase">Coupe centrale · phase</option><option value="3d">Projection 3D · énergie</option></select><div class="buttons"><button id="build" class="primary">Réinitialiser</button><button id="run">Démarrer</button><button id="step">+ 0,2 t</button></div><div class="buttons"><button id="expand">Élargir de 8</button><button id="incident">Impulsion incidente</button><button id="export">Exporter JSON</button></div><p class="note">Le mode adaptatif ajoute des sites initialement nuls dès que la couche extérieure contient plus de 10⁻⁵ de l’énergie initiale. Le travail de création des nouvelles relations est comptabilisé. Le budget 41³ n’est pas un espace infini. La couche absorbante est un contrôle numérique, non une loi physique.</p><p id="status" role="status"></p></aside><div class="right"><section><h2>Champ et bilan étendu</h2><div class="metrics"><div>Temps<b id="time"></b></div><div>Côté du domaine<b id="size"></b></div><div>Énergie dans le champ<b id="field"></b></div><div>Énergie exportée<b id="escaped"></b></div><div>Travail d’extension<b id="work"></b></div><div>Travail incident<b id="incidentWork"></b></div><div>Erreur du bilan<b id="error"></b></div><div>Voisinage de la cible / H₀<b id="core"></b></div><div>Couche extérieure / H₀<b id="shell"></b></div><div>Extérieur du cube 9³ / H₀<b id="outer"></b></div><div>Flux entrant<b id="incoming"></b></div><div>Flux sortant<b id="outgoing"></b></div></div><canvas id="scene" aria-label="Champ oscillatoire"></canvas><p class="note">Cercle blanc : cible préparée ; vert : maximum instantané. Le maillage représente le champ, non des segments matériels. Glisser pour tourner en 3D ; molette pour zoomer. La projection 3D est sous-échantillonnée pour les grands domaines.</p></section><section><h2>Capture, dispersion et export</h2><canvas id="history" aria-label="Évolution des fractions énergétiques"></canvas><div class="legend"><span style="--c:#54b784">Cible</span><span style="--c:#68b8ed">Extérieur du cube 9³</span><span style="--c:#e4b058">Réservoir extérieur</span></div><p class="note">Moyenne des dix dernières unités de temps : <b id="mean">—</b> · minimum : <b id="minimum">—</b>. Les courbes utilisent H₀ comme référence et ne sont pas une partition en régions disjointes.</p><p id="periodic" class="note"></p></section></div></main><script>
+'use strict';
+(function(root){
+// Fixed geometric graph, unit inertia at each junction, dimensionless Hamiltonian.
+// This is an independent experimental channel, not an additional ORIGO energy stock.
+const TAU=2*Math.PI, MAX=64;
+const sum=a=>a.reduce((s,x)=>s+x,0), dot=(a,b)=>sum(a.map((x,i)=>x*b[i]));
+function graph(points,edges,meta={}){
+ const n=points.length;if(n<1||n>MAX||points.some(p=>p.length!==3||!p.every(Number.isFinite)))throw Error('Graphe invalide (1–64 sommets)');
+ const unique=new Set(), links=[];for(const [a,b] of edges){if(!Number.isInteger(a)||!Number.isInteger(b)||a<0||b<0||a>=n||b>=n||a===b)throw Error('Arête invalide');const i=Math.min(a,b),j=Math.max(a,b),key=i+':'+j;if(unique.has(key))continue;unique.add(key);const length=Math.hypot(...points[i].map((x,k)=>x-points[j][k]));if(length<=1e-10||!Number.isFinite(length))throw Error('Longueur invalide');links.push({i,j,length});}
+ return {points:points.map(p=>p.slice()),links,meta:{...meta}};
+}
+function preset(kind='chain',n=12){if(!Number.isInteger(n)||n<2||n>MAX)throw Error('Taille invalide');if(kind==='pair')return graph([[0,0,0],[1,0,0]],[[0,1]],{kind});if(kind==='cube'){const pts=Array.from({length:8},(_,i)=>[i&1?1:0,i&2?1:0,i&4?1:0]),es=[];for(let i=0;i<8;i++)for(let j=0;j<3;j++)if(!(i&(1<<j)))es.push([i,i|(1<<j)]);return graph(pts,es,{kind});}if(kind==='chain'||kind==='ring'){const pts=Array.from({length:n},(_,i)=>kind==='chain'?[i,0,0]:[Math.cos(TAU*i/n),Math.sin(TAU*i/n),0]),es=Array.from({length:n-1},(_,i)=>[i,i+1]);if(kind==='ring'&&n>2)es.push([n-1,0]);return graph(pts,es,{kind});}throw Error('Scène inconnue');}
+function fromOrigo(s,{limit=MAX,start=0}={}){const ns=s.network.nodes;if(!Number.isInteger(limit)||limit<1||limit>MAX||!Number.isInteger(start)||start<0||start>=ns.length)throw Error('Sélection ORIGO invalide');const ids=[start],index=new Map([[start,0]]);for(let i=0;i<ids.length&&ids.length<limit;i++)for(const j of ns[ids[i]].adj){if(index.has(j))continue;index.set(j,ids.length);ids.push(j);if(ids.length===limit)break;}
+ const es=[];let cut=0;for(const i of ids)for(const j of ns[i].adj){if(!index.has(j))cut++;else if(i<j)es.push([index.get(i),index.get(j)]);}return graph(ids.map(i=>ns[i].p),es,{kind:'origo',generation:s.tick,totalNodes:ns.length,selected:ids.length,cut,ids});}
+// Symmetric cyclic Jacobi: orthogonal eigenvectors; residual validated before use.
+function diagonalize(K){const n=K.length,A=K.map(r=>Float64Array.from(r)),V=Array.from({length:n},(_,i)=>Float64Array.from({length:n},(_,j)=>+(i===j))),scale=Math.max(1,...K.map(r=>sum(r.map(Math.abs)))),tol=scale*2e-14;let sweeps=0;
+ for(;sweeps<80;sweeps++){let max=0;for(let p=0;p<n;p++)for(let q=p+1;q<n;q++){const apq=A[p][q];max=Math.max(max,Math.abs(apq));if(Math.abs(apq)<=tol)continue;const theta=(A[q][q]-A[p][p])/(2*apq),t=(theta>=0?1:-1)/(Math.abs(theta)+Math.hypot(1,theta)),c=1/Math.hypot(1,t),s=t*c;const app=A[p][p],aqq=A[q][q];A[p][p]=app-t*apq;A[q][q]=aqq+t*apq;A[p][q]=A[q][p]=0;for(let k=0;k<n;k++){if(k!==p&&k!==q){const x=A[k][p],y=A[k][q];A[k][p]=A[p][k]=c*x-s*y;A[k][q]=A[q][k]=s*x+c*y;}const x=V[k][p],y=V[k][q];V[k][p]=c*x-s*y;V[k][q]=s*x+c*y;}}if(max<=tol)break;}
+ const modes=Array.from({length:n},(_,j)=>({lambda:A[j][j],u:Array.from({length:n},(_,i)=>V[i][j])})).sort((a,b)=>a.lambda-b.lambda);let residual=0,orthogonality=0;for(let i=0;i<n;i++){const m=modes[i];for(let j=0;j<n;j++){residual=Math.max(residual,Math.abs(dot(K[j],m.u)-m.lambda*m.u[j])/scale);orthogonality=Math.max(orthogonality,Math.abs(dot(m.u,modes[j].u)-(i===j?1:0)));}}if(sweeps===80||residual>1e-10||orthogonality>1e-10||modes.some(m=>m.lambda<=0))throw Error('Spectre non qualifié');return {modes,residual,orthogonality,sweeps};}
+function model(g,{base=1,contrast=0,coupling=4,frequencies=null}={}){
+ const n=g.points.length;if(![base,contrast,coupling].every(Number.isFinite)||base<=0||contrast<0||contrast>=1||coupling<0||frequencies&& (frequencies.length!==n||frequencies.some(f=>!Number.isFinite(f)||f<=0)))throw Error('Paramètres invalides');
+ const lens=Array.from({length:n},()=>[]),sorted=g.links.map(e=>e.length).sort((a,b)=>a-b),ref=sorted[Math.floor(sorted.length/2)]??1;for(const e of g.links){lens[e.i].push(e.length);lens[e.j].push(e.length);}
+ const f=frequencies?Array.from(frequencies):lens.map(a=>{const L=a.length?sum(a)/a.length:ref;return base*(1+contrast*(ref-L)/(ref+L));});const k0=f.map(x=>(TAU*x)**2),K=Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>i===j?k0[i]:0));const links=g.links.map(e=>({...e,k:coupling}));const degree=Array(n).fill(0);for(const {i,j,k} of links){K[i][i]+=k;K[j][j]+=k;K[i][j]-=k;K[j][i]-=k;degree[i]+=k;degree[j]+=k;}
+ const {modes,residual,orthogonality,sweeps}=diagonalize(K),omega=modes.map(m=>Math.sqrt(m.lambda)),freq=omega.map(x=>x/TAU),bound=[Math.min(...f),Math.sqrt(Math.max(...k0.map((k,i)=>k+2*degree[i])))/TAU];
+ function energy(q,v){const local=q.map((x,i)=>(v[i]**2+k0[i]*x*x)/2);let link=0;for(const {i,j,k} of links){const e=k*(q[i]-q[j])**2/2;link+=e;local[i]+=e/2;local[j]+=e/2;}return {local,link,total:sum(local)};}
+ function excite({kind='pulse',index=0,stock=1,velocity=null,displacement=null}={}){if(!Number.isInteger(index)||index<0||index>=n||!Number.isFinite(stock)||stock<=0)throw Error('Excitation invalide');const q=displacement?Array.from(displacement):kind==='mode'?modes[index].u.slice():Array.from({length:n},(_,i)=>+(i===index)),v=velocity?Array.from(velocity):Array(n).fill(0);if(q.length!==n||v.length!==n||![...q,...v].every(Number.isFinite))throw Error('État invalide');const initial=energy(q,v).total;if(!(initial>0))throw Error('État sans énergie');const a=Math.sqrt(stock/initial),Q=modes.map(m=>a*dot(m.u,q)),P=modes.map(m=>a*dot(m.u,v));
+ const modal=Q.map((x,j)=>(P[j]**2+omega[j]**2*x*x)/2);
+ function sample(t){if(!Number.isFinite(t))throw Error('Temps invalide');const q=Array(n).fill(0),v=q.slice();for(let j=0;j<n;j++){const w=omega[j],c=Math.cos(w*t),s=Math.sin(w*t),x=Q[j]*c+P[j]*s/w,y=-w*Q[j]*s+P[j]*c;for(let i=0;i<n;i++){q[i]+=modes[j].u[i]*x;v[i]+=modes[j].u[i]*y;}}const e=energy(q,v);return {q,v,...e,error:e.total-stock};}
+ function spectrum(i){if(!Number.isInteger(i)||i<0||i>=n)throw Error('Sonde invalide');return freq.map((f,j)=>({f,cos:modes[j].u[i]*Q[j],sin:modes[j].u[i]*P[j]/omega[j],energy:modal[j]}));}
+ // Infinite-time mean q_i², retaining interference within numerically degenerate eigenspaces.
+ function meanSquare(){const groups=[];for(let j=0;j<n;j++){const g=groups.at(-1);if(g&&Math.abs(freq[j]-freq[g[0]])<=1e-11*Math.max(1,freq[j]))g.push(j);else groups.push([j]);}return Array.from({length:n},(_,i)=>sum(groups.map(js=>{let c=0,s=0;for(const j of js){c+=modes[j].u[i]*Q[j];s+=modes[j].u[i]*P[j]/omega[j];}return (c*c+s*s)/2;})));}
+ return {sample,spectrum,meanSquare,modal,stock,Q,P};}
+ return {graph:g,f,links,K,modes,frequencies:freq,bound,residual,orthogonality,sweeps,excite};}
+const api={graph,preset,fromOrigo,model,diagonalize,MAX};if(typeof module==='object'&&module.exports)module.exports=api;else root.Resonantia=api;
+})(globalThis);
+
+</script><script>
+'use strict';
+(function(root){
+// One scalar oscillatory field, no source field. Dimensionless graph Hamiltonian.
+const R=typeof module==='object'&&module.exports?require('./resonantia.js'):root.Resonantia;
+const norm2=a=>a.reduce((s,v)=>s+v*v,0);
+function grid(side=9){if(!Number.isInteger(side)||side<3||side>41||side%2!==1)throw Error('Côté impair 3–41');const points=[],links=[],id=(x,y,z)=>x+side*(y+side*z),h=(side-1)/2;for(let z=0;z<side;z++)for(let y=0;y<side;y++)for(let x=0;x<side;x++){points.push([x-h,y-h,z-h]);const i=id(x,y,z);if(x+1<side)links.push({i,j:id(x+1,y,z)});if(y+1<side)links.push({i,j:id(x,y+1,z)});if(z+1<side)links.push({i,j:id(x,y,z+1)});}return {points,links,meta:{kind:'grid',side,center:id(h,h,h)}};}
+function model(graph,{omega=1,kappa=1,beta=0,mass=20,mobile=false}={}){
+ const n=graph.points.length;if(!n||n>68921||graph.points.some(p=>p.length!==3||!p.every(Number.isFinite))||![omega,kappa,beta,mass].every(Number.isFinite)||omega<=0||kappa<0||beta<0||mass<=0)throw Error('Paramètres invalides');
+ const x0=Float64Array.from(graph.points.flat()),edges=[],seen=new Set(),degree=new Float64Array(n),w2=omega*omega;
+ for(const e of graph.links){let i=Math.min(e.i,e.j),j=Math.max(e.i,e.j);if(!Number.isInteger(i)||!Number.isInteger(j)||i<0||j>=n||i===j||seen.has(i+':'+j))throw Error('Arête invalide');seen.add(i+':'+j);const l=Math.hypot(x0[3*j]-x0[3*i],x0[3*j+1]-x0[3*i+1],x0[3*j+2]-x0[3*i+2]);if(l<1e-6)throw Error('Longueur dégénérée');edges.push({i,j,l,k:kappa/l});degree[i]+=kappa/l;degree[j]+=kappa/l;}
+ const maxStaticDegree=degree.reduce((a,b)=>Math.max(a,b),0),band=[omega,Math.sqrt(w2+2*maxStaticDegree)];
+ function evaluate(x,q,detail=false){const fq=new Float64Array(n),fx=mobile||detail?new Float64Array(3*n):null,local=detail?new Float64Array(n):null;let V=0,link=0,maxq=0,maxDegree=0;const deg=mobile?new Float64Array(n):null;
+ for(let i=0;i<n;i++){const a=q[i],a2=a*a,v=w2*a2/2+beta*a2*a2/4;maxq=Math.max(maxq,Math.abs(a));V+=v;fq[i]=-w2*a-beta*a*a2;if(local)local[i]=v;}
+ if(!mobile&&!detail){for(const {i,j,k} of edges){const d=q[j]-q[i],v=k*d*d/2;V+=v;link+=v;fq[i]+=k*d;fq[j]-=k*d;}return {fq,fx,V,link,local,bound:Math.sqrt(w2+3*beta*maxq*maxq+2*maxStaticDegree)};}
+ for(const e of edges){const {i,j}=e,dx=x[3*j]-x[3*i],dy=x[3*j+1]-x[3*i+1],dz=x[3*j+2]-x[3*i+2],l=mobile||detail?Math.hypot(dx,dy,dz):e.l;if(l<1e-6||!Number.isFinite(l))throw Error('Arête dégénérée : arrêt sans correction artificielle');const k=mobile||detail?kappa/l:e.k,d=q[j]-q[i],v=k*d*d/2;V+=v;link+=v;fq[i]+=k*d;fq[j]-=k*d;if(local){local[i]+=v/2;local[j]+=v/2;}if(deg){deg[i]+=k;deg[j]+=k;}if(fx){const a=v/(l*l);fx[3*i]-=a*dx;fx[3*i+1]-=a*dy;fx[3*i+2]-=a*dz;fx[3*j]+=a*dx;fx[3*j+1]+=a*dy;fx[3*j+2]+=a*dz;}}
+ if(deg)for(const d of deg)maxDegree=Math.max(maxDegree,d);else maxDegree=maxStaticDegree;return {fq,fx,V,link,local,bound:Math.sqrt(w2+3*beta*maxq*maxq+2*maxDegree)};}
+ function initial({stock=10,kind='pulse',index=graph.meta?.center??0,phase=0}={}){if(!Number.isFinite(stock)||stock<=0||!Number.isInteger(index)||index<0||index>=n||!Number.isFinite(phase))throw Error('Excitation invalide');const q=new Float64Array(n),p=new Float64Array(n);q[index]=Math.cos(phase);p[index]=omega*Math.sin(phase);if(kind==='opposite'){const j=edges.find(e=>e.i===index||e.j===index);if(!j)throw Error('Pas de voisin');const k=j.i===index?j.j:j.i;q[k]=-q[index];p[k]=-p[index];}else if(kind==='uniform'){q.fill(q[index]);p.fill(p[index]);}else if(kind!=='pulse')throw Error('Excitation inconnue');const en=a=>{const qq=q.map(v=>a*v);return evaluate(x0,qq).V+a*a*norm2(p)/2;};let lo=0,hi=1;while(en(hi)<stock)hi*=2;for(let k=0;k<64;k++){const a=(lo+hi)/2;if(en(a)<stock)lo=a;else hi=a;}const a=(lo+hi)/2;return {x:x0.slice(),P:new Float64Array(3*n),q:q.map(v=>a*v),p:p.map(v=>a*v),t:0};}
+ function energy(s){const v=evaluate(s.x,s.q,true),kin=norm2(s.P)/(2*mass),field=v.V+norm2(s.p)/2;for(let i=0;i<n;i++)v.local[i]+=s.p[i]**2/2;return {total:field+kin,field,kin,link:v.link,local:v.local,virial:s.x.reduce((a,x,i)=>a+x*v.fx[i],0),force:v.fx};}
+ function step(s,dt){if(!Number.isFinite(dt)||dt<=0)throw Error('Pas invalide');const a=evaluate(s.x,s.q);if(dt*a.bound>.12)throw Error('Pas trop grand pour la courbure locale (garde-fou)');const p=s.p.map((v,i)=>v+dt*a.fq[i]/2),P=mobile?s.P.map((v,i)=>v+dt*a.fx[i]/2):s.P,q=s.q.map((v,i)=>v+dt*p[i]),x=mobile?s.x.map((v,i)=>v+dt*P[i]/mass):s.x,b=evaluate(x,q);if(dt*b.bound>.12)throw Error('Pas trop grand après dérive');return {x,P:mobile?P.map((v,i)=>v+dt*b.fx[i]/2):P,q,p:p.map((v,i)=>v+dt*b.fq[i]/2),t:s.t+dt};}
+ function spectrum(){if(n>R.MAX)throw Error('Spectre dense limité à 64 jonctions');const K=Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>i===j?w2:0));for(const {i,j,k} of edges){K[i][i]+=k;K[j][j]+=k;K[i][j]-=k;K[j][i]-=k;}const r=R.diagonalize(K);return {...r,omega:r.modes.map(m=>Math.sqrt(m.lambda))};}
+ function observe(s,index=graph.meta?.center??0){const e=energy(s),a=e.local,field=e.field;let near=0,ipr=0;for(let i=0;i<n;i++){const r=Math.hypot(s.x[3*i]-s.x[3*index],s.x[3*i+1]-s.x[3*index+1],s.x[3*i+2]-s.x[3*index+2]);if(r<=1.01)near+=a[i];ipr+=a[i]**2;}return {...e,center:a[index]/field,near:near/field,participation:field*field/ipr,probe:s.q[index]};}
+ return {graph,n,edges,omega,kappa,beta,mass,mobile,band,evaluate,initial,energy,step,spectrum,observe};
+}
+const api={grid,model,preset:R.preset};if(typeof module==='object'&&module.exports)module.exports=api;else root.Identitas=api;
+})(globalThis);
+
+</script><script>
+'use strict';
+(function(root){
+const I=typeof module==='object'&&module.exports?require('./identitas.js'):root.Identitas;
+const norm2=a=>a.reduce((s,v)=>s+v*v,0);
+function domain({side=13,radius=3,kind='octa',material=false,omega=.25,kappa=1,beta=0}={}){
+ const g=I.grid(side),h=(side-1)/2;
+ if(!Number.isInteger(radius)||radius<2||radius>=h)throw Error('Rayon entier entre 2 et demi-côté exclu');
+ const index=(x,y,z)=>{if(![x,y,z].every(v=>Number.isInteger(v)&&Math.abs(v)<=h))throw Error('Point hors grille');return x+h+side*(y+h+side*(z+h));};
+ const a=radius;
+ const positions=kind==='pair'?[[-a,0,0],[a,0,0]]:kind==='octa'?[[-a,0,0],[a,0,0],[0,-a,0],[0,a,0],[0,0,-a],[0,0,a]]:kind==='cube'?[-a,a].flatMap(x=>[-a,a].flatMap(y=>[-a,a].map(z=>[x,y,z]))):kind==='single'?[[-a,0,0]]:null;
+ if(!positions)throw Error('Configuration inconnue');
+ const markers=positions.map(p=>index(...p)),segments=[];
+ function annotate(enabled){segments.length=0;if(enabled)for(let i=0;i<markers.length;i++)for(let j=i+1;j<markers.length;j++){const d=positions[i].reduce((s,v,k)=>s+(v-positions[j][k])**2,0);if(d===(kind==='cube'?4:kind==='octa'?2:4)*a*a)segments.push([markers[i],markers[j]]);}return segments;}
+ annotate(material);
+ const model=I.model(g,{omega,kappa,beta,mobile:false});
+ const probe=index(0,0,0),incident=Array.from({length:model.n},()=>[]);
+ for(const e of model.edges){incident[e.i].push(e);incident[e.j].push(e);}
+ function initial({stock=12,phase=0,pattern='coherent'}={}){
+  if(!Number.isFinite(stock)||stock<=0||!Number.isFinite(phase)||!['coherent','alternating','phase'].includes(pattern))throw Error('Excitation invalide');
+  const s=model.initial({stock:1,index:markers[0]}),q=new Float64Array(model.n),p=new Float64Array(model.n);
+  markers.forEach((v,j)=>{const a=pattern==='alternating'?j%2*Math.PI:pattern==='phase'?j*phase:0;q[v]=Math.sin(a);p[v]=Math.cos(a);if(Math.abs(q[v])<1e-14)q[v]=0;if(Math.abs(p[v])<1e-14)p[v]=0;});
+  const en=a=>model.evaluate(s.x,q.map(v=>v*a)).V+norm2(p)*a*a/2;
+  let lo=0,hi=1;while(en(hi)<stock)hi*=2;for(let i=0;i<60;i++){let a=(lo+hi)/2;if(en(a)<stock)lo=a;else hi=a;}
+  const amp=(lo+hi)/2;return {...s,q:q.map(v=>v*amp),p:p.map(v=>v*amp)};
+ }
+ function current(s,subset){const inside=new Set(subset);for(const i of inside)if(!Number.isInteger(i)||i<0||i>=model.n)throw Error("Sonde hors grille");let inward=0;for(const i of inside)for(const e of incident[i]){const j=e.i===i?e.j:e.i;if(!inside.has(j))inward+=e.k*(s.q[j]-s.q[i])*(s.p[i]+s.p[j])/2;}return inward;}
+ function observe(s){const e=model.energy(s);let inner=0,source=0,peak=-1,peakEnergy=-1;for(let i=0;i<model.n;i++){const pos=g.points[i];if(Math.hypot(...pos)<=1.01)inner+=e.local[i];if(e.local[i]>peakEnergy){peakEnergy=e.local[i];peak=i;}}for(const i of markers)source+=e.local[i];return {total:e.total,local:e.local,center:e.local[probe],centerQ:s.q[probe],centerP:s.p[probe],inner,source,peak,peakEnergy};}
+ return {g,model,index,markers,segments,positions,probe,initial,observe,current,annotate,side,radius,kind};
+}
+// Finite stencil: q support expands by at most one graph edge per step
+// for initial q nonzero and p=0; for p-only impulse first q appears at step 1.
+function arrivals(d,{source,targets,dt=.02,steps=600,threshold=1e-3,stock=1}={}){
+ if(!Number.isInteger(source)||source<0||source>=d.model.n||!Array.isArray(targets)||targets.some(i=>!Number.isInteger(i)||i<0||i>=d.model.n)||!Number.isFinite(threshold)||threshold<=0||!Number.isInteger(steps)||steps<1)throw Error('Mesure invalide');
+ let s=d.model.initial({stock,index:source,phase:0});const out=targets.map(i=>({i,first:s.q[i]!==0?0:null,threshold:Math.abs(s.q[i])>=threshold?0:null,peak:Math.abs(s.q[i]),peakTime:0}));
+ for(let k=1;k<=steps;k++){s=d.model.step(s,dt);for(const v of out){const a=Math.abs(s.q[v.i]);if(v.first===null&&a>0)v.first=k;if(v.threshold===null&&a>=threshold)v.threshold=k*dt;if(a>v.peak){v.peak=a;v.peakTime=k*dt;}}}return out;
+}
+function reconstruct(distances){if(!Array.isArray(distances)||distances.length!==6||!distances.every(v=>Number.isFinite(v)&&v>=0))throw Error('Six distances requises');return [0,1,2].map(j=>(distances[2*j]-distances[2*j+1])/2);}
+const api={domain,arrivals,reconstruct};if(typeof module==='object'&&module.exports)module.exports=api;else root.Nexus=api;
+})(globalThis);
+
+</script><script>
+'use strict';
+(function(root){
+const N=typeof module==='object'&&module.exports?require('./nexus.js'):root.Nexus;
+// Observer only: no modifications to field equations or numerical stencil.
+function lab(options={}){
+ const d=N.domain(options), m=d.model, n=m.n, xyz=d.g.points, core=[],inside=new Set(),adj=Array.from({length:n},()=>[]);
+ for(const e of m.edges){adj[e.i].push(e.j);adj[e.j].push(e.i);}
+ for(let i=0;i<n;i++)if(Math.hypot(...xyz[i])<=1.01){core.push(i);inside.add(i);}
+ const regions=d.markers.map(i=>[i,...adj[i]].filter(j=>!inside.has(j)));
+ const used=new Set();for(const r of regions)for(const i of r){if(used.has(i))throw Error('Régions sources superposées');used.add(i);}
+ function initial({stock=12,pattern='coherent',phase=0,seed='shell'}={}){
+  if(seed==='shell')return d.initial({stock,pattern,phase});
+  if(seed==='center')return m.initial({stock,index:d.probe,phase:Math.PI/2});
+  if(seed==='uniform')return m.initial({stock,kind:'uniform',phase:Math.PI/2});
+  throw Error('Condition initiale inconnue');
+ }
+ function snapshot(s){const o=d.observe(s),e=o.local,H=o.total;let sum2=0,peak=-1,interiorPeak=-1,interiorMax=-1,meanQ=0,meanP=0,meanQ2=0;for(let i=0;i<n;i++){sum2+=e[i]**2;meanQ+=s.q[i];meanP+=s.p[i];meanQ2+=s.q[i]**2;if(peak<0||e[i]>e[peak])peak=i;if(!used.has(i)&&e[i]>interiorMax){interiorMax=e[i];interiorPeak=i;}}
+ const weights=regions.map(r=>r.reduce((a,i)=>a+e[i],0)/H),centroids=regions.map((r,j)=>{let v=[0,0,0],E=0;for(const i of r){E+=e[i];for(let a=0;a<3;a++)v[a]+=e[i]*xyz[i][a];}return E?v.map(x=>x/E):xyz[d.markers[j]].slice();});
+ const sep=centroids.length===2?Math.hypot(...centroids[0].map((x,i)=>x-centroids[1][i])):null;
+ return {t:s.t,H,center:o.center/H,inner:o.inner/H,sources:weights.reduce((a,b)=>a+b,0),weights,centroids,sep,participation:H*H/sum2,peak,peakFraction:e[peak]/H,interiorPeak,interiorFraction:interiorMax/H,centerQ:s.q[d.probe],sourceQ:s.q[d.markers[0]],globalQ:meanQ/n,globalP:meanP/n,rmsQ:Math.sqrt(meanQ2/n),current:d.current(s,core),local:e};}
+ function summarize(samples){if(!samples.length)throw Error('Fenêtre vide');const mean=k=>samples.reduce((a,s)=>a+s[k],0)/samples.length,min=k=>Math.min(...samples.map(s=>s[k])),max=k=>Math.max(...samples.map(s=>s[k]));
+ function frequency(key){const peak=Math.max(...samples.map(s=>Math.abs(s[key]))),ref=Math.max(...samples.map(s=>s.rmsQ));if(peak<=1e-10*Math.max(ref,1e-30))return null;const z=[];for(let i=1;i<samples.length;i++){const a=samples[i-1],b=samples[i];if(a[key]<0&&b[key]>=0)z.push(a.t+(b.t-a.t)*(-a[key])/(b[key]-a[key]));}return z.length>=3?2*Math.PI*(z.length-1)/(z.at(-1)-z[0]):null;}
+ const modes=new Map();for(const s of samples)modes.set(s.peak,(modes.get(s.peak)||0)+1);const dominant=[...modes].sort((a,b)=>b[1]-a[1]||a[0]-b[0])[0];
+ const c0=samples[0],c1=samples.at(-1);let net=0;for(let i=1;i<samples.length;i++)net+=(samples[i].t-samples[i-1].t)*(samples[i].current+samples[i-1].current)/2;
+ return {from:c0.t,to:c1.t,count:samples.length,center:mean('center'),inner:mean('inner'),minInner:min('inner'),maxInner:max('inner'),sources:mean('sources'),participation:mean('participation'),peak:dominant[0],peakPosition:xyz[dominant[0]],peakPersistence:dominant[1]/samples.length,omegaCenter:frequency('centerQ'),omegaSource:frequency('sourceQ'),omegaGlobal:frequency('globalQ'),maxCenterQ:Math.max(...samples.map(s=>Math.abs(s.centerQ))),meanRms:mean('rmsQ'),netCurrent:net,deltaCore:c1.H*c1.inner-c0.H*c0.inner,sepMean:c0.sep===null?null:mean('sep'),sepMin:c0.sep===null?null:min('sep'),sepMax:c0.sep===null?null:max('sep')};}
+ function sample(s){const {local,...o}=snapshot(s);return o;}
+ return {d,m,core,regions,initial,snapshot,sample,summarize};
+}
+function classify(w,{threshold=.2,dominance=.8}={}){if(!w||!Number.isFinite(w.minInner)||!Number.isFinite(w.peakPersistence)||!(threshold>0&&threshold<=1)||!(dominance>0&&dominance<=1))throw Error('Critère invalide');return w.minInner>=threshold&&w.peakPersistence>=dominance&&Math.hypot(...w.peakPosition)<=1.01;}
+const api={lab,classify};if(typeof module==='object'&&module.exports)module.exports=api;else root.Nodus=api;
+})(globalThis);
+
+</script><script>
+'use strict';
+(function(root){
+const N=typeof module==='object'&&module.exports?require('./nodus.js'):root.Nodus;
+function lab(opts={}){
+ const L=N.lab(opts), {d,m}=L, pts=d.g.points,cache=new Map();
+ function prepare({stock=48,designTime=3,designOmega=1,designDt=.02,cut=2,phaseNoise=0,seed=1,target=[0,0,0],kind='focused'}={}){
+  if(![stock,designTime,designOmega,designDt,cut,phaseNoise].every(Number.isFinite)||stock<=0||designTime<=0||designTime>10||designDt<=0||designDt>.02||designOmega<=0||!Number.isInteger(cut)||cut<2||phaseNoise<0||phaseNoise>Math.PI||!Number.isInteger(seed)||!Array.isArray(target)||target.length!==3||!['focused','outgoing','scrambled','direct'].includes(kind))throw Error('Paramètres de préparation invalides');
+  const probe=d.index(...target);if(target.some(x=>Math.abs(x)+cut+1>(d.side-1)/2))throw Error('Cible trop proche du bord');
+  if(kind==='direct')return m.initial({stock,index:probe,phase:Math.PI/2});
+  const key=JSON.stringify([target,designTime,designOmega,designDt]);let wave=cache.get(key);
+  if(!wave){const lm=N.lab({...opts,beta:0,omega:designOmega}).m;let s=lm.initial({stock:1,index:probe,phase:Math.PI/2});const steps=Math.ceil(designTime/designDt);for(let i=0;i<steps;i++)s=lm.step(s,designTime/steps);wave={q:s.q,p:s.p};if(cache.size>=4)cache.delete(cache.keys().next().value);cache.set(key,wave);}
+  const base=m.initial({stock:1,index:probe}),q=wave.q.slice(),p=wave.p.map(x=>kind==='outgoing'?x:-x);let rng=seed>>>0;function rand(){rng=(Math.imul(1664525,rng)+1013904223)>>>0;return rng/4294967296;}
+  for(let i=0;i<m.n;i++){
+   if(pts[i].reduce((a,x,j)=>a+Math.abs(x-target[j]),0)<=cut){q[i]=p[i]=0;continue;}
+   const a=(2*rand()-1)*(kind==='scrambled'?Math.PI:phaseNoise),c=Math.cos(a),s=Math.sin(a),v=q[i],w=p[i]/designOmega;q[i]=v*c-w*s;p[i]=designOmega*(v*s+w*c);
+  }
+  let lo=0,hi=1;const p2=p.reduce((a,v)=>a+v*v,0),energy=a=>m.evaluate(base.x,q.map(v=>a*v)).V+p2*a*a/2;
+  if(!(energy(1)>0))throw Error('Onde préparée vide');while(energy(hi)<stock){hi*=2;if(!Number.isFinite(hi))throw Error('Normalisation impossible');}for(let i=0;i<54;i++){const a=(lo+hi)/2;if(energy(a)<stock)lo=a;else hi=a;}const a=(lo+hi)/2;
+  return {...base,q:q.map(v=>a*v),p:p.map(v=>a*v)};
+ }
+ function observer(s0,{threshold=.2,dominance=.8,radius=1.01}={}){
+  if(!(threshold>0&&threshold<=1&&dominance>0&&dominance<=1&&Number.isFinite(radius)&&radius>0))throw Error('Critère invalide');const e0=m.energy(s0),eligible=e0.local.map((v,i)=>v<=e0.total*1e-12&&pts[i].every(x=>Math.abs(x)<(d.side-1)/2)?1:0);
+  // Exact statistics over the entire observation window for all eligible sites.
+  const stats=[],half=(d.side-1)/2,reach=Math.min(2*half,Math.ceil(radius));for(let i=0;i<m.n;i++)if(eligible[i]){const region=[],[x,y,z]=pts[i];for(let a=Math.max(-half,x-reach);a<=Math.min(half,x+reach);a++)for(let b=Math.max(-half,y-reach);b<=Math.min(half,y+reach);b++)for(let c=Math.max(-half,z-reach);c<=Math.min(half,z+reach);c++)if(Math.hypot(a-x,b-y,c-z)<=radius)region.push(d.index(a,b,c));stats.push({peak:i,region,min:Infinity,sum:0,hits:0,max:0});}
+  let count=0,last=null;
+  function observe(s){const {local,H}=L.snapshot(s);let peak=0;for(let i=1;i<m.n;i++)if(local[i]>local[peak])peak=i;count++;
+   for(const a of stats){let f=0;for(const j of a.region)f+=local[j]/H;a.sum+=f;a.min=Math.min(a.min,f);a.max=Math.max(a.max,f);if(peak===a.peak)a.hits++;}last=s.t;return {peak,position:pts[peak],fraction:local[peak]/H,eligible:!!eligible[peak],H};}
+  function result(){return {count,to:last,candidates:count?stats.filter(a=>a.hits>0).map(a=>({position:pts[a.peak],peak:a.peak,mean:a.sum/count,min:a.min,max:a.max,persistence:a.hits/count,passes:a.min>=threshold&&a.hits/count>=dominance})).sort((a,b)=>b.persistence-a.persistence||b.mean-a.mean):[]};}
+  return {observe,result,eligible};
+ }
+ return {...L,prepare,observer};
+}
+const api={lab};if(typeof module==='object'&&module.exports)module.exports=api;else root.Convergentia=api;
+})(globalThis);
+
+</script><script>
+'use strict';
+(function(root){
+const C=typeof module==='object'&&module.exports?require('./convergentia.js'):root.Convergentia;
+function lab(options={}){
+ const L=C.lab(options),{m,d}=L,points=d.g.points,adj=Array.from({length:m.n},()=>[]);
+ for(const e of m.edges){adj[e.i].push(e.j);adj[e.j].push(e.i);}
+ const region=i=>[i,...adj[i]];
+ function prepare({targets=[[0,0,0]],stock=96,...opts}={}){
+  if(!Array.isArray(targets)||targets.length<1||targets.length>4||!Number.isFinite(stock)||stock<=0)throw Error('Préparation invalide');
+  if(targets.length===1)return L.prepare({...opts,stock,target:targets[0]});
+  if(opts.kind==='direct')throw Error('Excitation directe multiple non prise en charge');
+  const ids=targets.map(p=>d.index(...p));if(new Set(ids).size!==ids.length)throw Error('Cibles dupliquées');
+  const waves=targets.map(target=>L.prepare({...opts,stock:stock/targets.length,target}));
+  const q=new Float64Array(m.n),p=new Float64Array(m.n),cut=opts.cut??2;
+  for(const s of waves)for(let i=0;i<m.n;i++){q[i]+=s.q[i];p[i]+=s.p[i];}
+  for(let i=0;i<m.n;i++)if(targets.some(t=>points[i].reduce((a,v,k)=>a+Math.abs(v-t[k]),0)<=cut))q[i]=p[i]=0;
+  const base=waves[0],p2=p.reduce((a,v)=>a+v*v,0),energy=a=>m.evaluate(base.x,q.map(v=>v*a)).V+a*a*p2/2;
+  if(!(energy(1)>0))throw Error('Préparation vide');let lo=0,hi=1;while(energy(hi)<stock){hi*=2;if(!Number.isFinite(hi))throw Error('Normalisation impossible');}for(let i=0;i<54;i++){const a=(lo+hi)/2;if(energy(a)<stock)lo=a;else hi=a;}const a=(lo+hi)/2;return {...base,q:q.map(v=>v*a),p:p.map(v=>v*a)};
+ }
+ function detector(s0,{threshold=.2,dominance=.8,minPeak=.002,maxCenters=8}={}){
+  if(![threshold,dominance,minPeak].every(v=>Number.isFinite(v)&&v>0&&v<=1)||!Number.isInteger(maxCenters)||maxCenters<1||maxCenters>64)throw Error('Critère invalide');
+  const e0=m.energy(s0),eligible=e0.local.map((v,i)=>points[i].every(x=>Math.abs(x)<(d.side-1)/2)&&region(i).every(j=>e0.local[j]<=1e-12*e0.total)?1:0),stats=Array.from(eligible,(v,i)=>v?{i,min:Infinity,sum:0,max:0,hits:0}:null).filter(Boolean);let count=0;
+  function observe(s,e=m.energy(s)){
+   if(!(e.total>0))throw Error('Énergie non positive');const a=e.local,peaks=[];
+   // Local maxima, independent of target. Tie-break only for exact equal adjacent energies.
+   for(const v of stats){const i=v.i;let f=0;for(const j of region(i))f+=a[j]/e.total;v.min=Math.min(v.min,f);v.max=Math.max(v.max,f);v.sum+=f;if(a[i]/e.total>=minPeak&&adj[i].every(j=>a[i]>a[j]||(a[i]===a[j]&&i<j)))peaks.push({i,position:points[i],fraction:f,peak:a[i]/e.total});}
+   peaks.sort((a,b)=>b.peak-a.peak||a.i-b.i);const chosen=[],used=new Set();for(const p of peaks){const r=region(p.i);if(r.some(j=>used.has(j)))continue;chosen.push(p);for(const j of r)used.add(j);if(chosen.length>=maxCenters)break;}
+   const hits=new Set(chosen.map(p=>p.i));for(const v of stats)if(hits.has(v.i))v.hits++;count++;return chosen;
+  }
+  function result(){return {count,candidates:count?stats.filter(v=>v.hits).map(v=>({i:v.i,position:points[v.i],mean:v.sum/count,min:v.min,max:v.max,persistence:v.hits/count,passes:v.min>=threshold&&v.hits/count>=dominance})).sort((a,b)=>b.persistence-a.persistence||b.mean-a.mean):[]};}
+  return {observe,result,eligible};
+ }
+ function localFlux(s,ids){return flux(m,s,ids);}
+ function reverseLocal(s,ids){const p=s.p.slice();for(const i of new Set(ids)){if(!Number.isInteger(i)||i<0||i>=m.n)throw Error('Indice invalide');p[i]=-p[i];}return {...s,p};}
+ return {...L,prepare,region,detector,flux:localFlux,reverseLocal};
+}
+function spectrum(samples,dt){if(!Array.isArray(samples)||samples.length<8||!samples.every(Number.isFinite)||!Number.isFinite(dt)||dt<=0)throw Error('Signal invalide');const n=samples.length,mean=samples.reduce((a,b)=>a+b,0)/n,x=samples.map((v,i)=>(v-mean)*(.5-.5*Math.cos(2*Math.PI*i/(n-1)))),bins=[];for(let k=1;k<=Math.floor(n/2);k++){let re=0,im=0;for(let i=0;i<n;i++){const a=2*Math.PI*k*i/n;re+=x[i]*Math.cos(a);im-=x[i]*Math.sin(a);}bins.push({omega:2*Math.PI*k/(n*dt),power:(re*re+im*im)*(2*k===n?1:2)});}const total=bins.reduce((a,b)=>a+b.power,0);return {resolution:2*Math.PI/(n*dt),bins,dominant:total?bins.reduce((a,b)=>b.power>a.power?b:a).omega:null,above:cut=>total?bins.filter(b=>b.omega>cut).reduce((a,b)=>a+b.power,0)/total:0};}
+function flux(m,s,ids){const set=new Set(ids);for(const i of set)if(!Number.isInteger(i)||i<0||i>=m.n)throw Error('Indice invalide');let incoming=0,outgoing=0;for(const e of m.edges){const a=set.has(e.i),b=set.has(e.j);if(a===b)continue;const j=e.k*(s.q[e.i]-s.q[e.j])*(s.p[e.i]+s.p[e.j])/2*(b?1:-1);if(j>=0)incoming+=j;else outgoing-=j;}return {incoming,outgoing,net:incoming-outgoing};}
+const api={lab,spectrum,flux};if(typeof module==='object'&&module.exports)module.exports=api;else root.Captura=api;
+})(globalThis);
+
+</script><script>
+'use strict';
+(function(root){
+const I=typeof module==='object'&&module.exports?require('./identitas.js'):root.Identitas,C=typeof module==='object'&&module.exports?require('./captura.js'):root.Captura;
+const sum=(a,ids)=>ids.reduce((v,i)=>v+a[i],0);
+function domain(side,params={}){const g=I.grid(side),m=I.model(g,{...params,mobile:false}),h=(side-1)/2,index=(x,y,z)=>{if(![x,y,z].every(v=>Number.isInteger(v)&&Math.abs(v)<=h))throw Error('Hors domaine');return x+h+side*(y+h+side*(z+h));};return {side,g,m,h,index,params:{omega:m.omega,kappa:m.kappa,beta:m.beta},region:(target=[0,0,0])=>g.points.flatMap((p,i)=>p.reduce((a,x,j)=>a+Math.abs(x-target[j]),0)<=1?[i]:[])};}
+function pad(d,s,side){if(side<d.side)throw Error('Réduction interdite');if(side===d.side)return {d,s,work:0};const n=domain(side,d.params),q=new Float64Array(n.m.n),p=new Float64Array(n.m.n);for(let i=0;i<d.m.n;i++){const j=n.index(...d.g.points[i]);q[j]=s.q[i];p[j]=s.p[i];}const state={x:Float64Array.from(n.g.points.flat()),P:new Float64Array(3*n.m.n),q,p,t:s.t};let work=0;for(let i=0;i<d.m.n;i++){const faces=d.g.points[i].filter(v=>Math.abs(v)===d.h).length;work+=faces*d.m.kappa*s.q[i]**2/2;}return {d:n,s:state,work};}
+function rescale(d,s,stock){if(!Number.isFinite(stock)||stock<=0)throw Error('Stock invalide');const e=a=>d.m.evaluate(s.x,s.q.map(v=>a*v)).V+s.p.reduce((v,p)=>v+p*p,0)*a*a/2;if(!(e(1)>0))throw Error('État vide');let lo=0,hi=1;while(e(hi)<stock)hi*=2;for(let i=0;i<54;i++){const a=(lo+hi)/2;if(e(a)<stock)lo=a;else hi=a;}const a=(lo+hi)/2;return {...s,q:s.q.map(v=>a*v),p:s.p.map(v=>a*v)};}
+function prepare({side=13,stock=96,beta=8,omega=1,kappa=1,designTime=4,kind='focused',targets=[[0,0,0]],delays=null}={}){const d=domain(side,{beta,omega,kappa}),L=C.lab({side,radius:2,kind:'cube',beta,omega,kappa});let s;
+ if(kind==='direct')s=d.m.initial({stock,index:d.index(...targets[0]),phase:Math.PI/2});
+ else if(delays){if(!Array.isArray(delays)||delays.length!==2||!delays.every(v=>Number.isFinite(v)&&v>0&&v<=10)||targets.length!==1)throw Error('Deux durées requises');const waves=delays.map(designTime=>L.prepare({stock:stock/2,targets,designTime}));s={...waves[0],q:waves[0].q.map((v,i)=>v+waves[1].q[i]),p:waves[0].p.map((v,i)=>v+waves[1].p[i])};}
+ else s=L.prepare({stock,targets,designTime,kind});
+ // Force the outermost layer to zero, once, BEFORE normalization; exactly embeddable initial data.
+ const q=s.q.slice(),p=s.p.slice();for(let i=0;i<q.length;i++)if(d.g.points[i].some(v=>Math.abs(v)===d.h))q[i]=p[i]=0;return {d,s:rescale(d,{...s,q,p},stock)};}
+function observe(d,s,target=[0,0,0],radius=4){const e=d.m.energy(s),region=d.region(target),core=sum(e.local,region);let shell=0,exterior=0,peak=0;for(let i=0;i<e.local.length;i++){const pos=d.g.points[i];if(pos.some(v=>Math.abs(v)>=d.h-1))shell+=e.local[i];if(pos.some(v=>Math.abs(v)>radius))exterior+=e.local[i];if(e.local[i]>e.local[peak])peak=i;}const {incoming,outgoing}=C.flux(d.m,s,region);return {t:s.t,H:e.total,core,shell,exterior,peak:d.g.points[peak],q:s.q[d.index(...target)],incoming,outgoing,local:e.local};}
+// Explicit numerical exterior reservoir, never part of the intrinsic field law.
+function absorb(d,s,dt,{width=5,strength=1}={}){if(!Number.isFinite(dt)||dt<0||!Number.isInteger(width)||width<1||width>=d.h||!Number.isFinite(strength)||strength<0)throw Error('Couche invalide');const p=s.p.slice();let exported=0;for(let i=0;i<p.length;i++){const r=Math.max(...d.g.points[i].map(Math.abs)),a=Math.max(0,(r-(d.h-width))/width);if(!a)continue;const before=p[i];p[i]*=Math.exp(-strength*a*a*dt);exported+=(before*before-p[i]*p[i])/2;}return {s:{...s,p},exported};}
+function expandIf(d,s,H0,{threshold=1e-5,maxSide=41,increment=8}={}){if(!Number.isFinite(H0)||H0<=0||!Number.isFinite(threshold)||threshold<=0||!Number.isInteger(maxSide)||maxSide<d.side||maxSide>41||maxSide%2!==1||!Number.isInteger(increment)||increment<2||increment%2!==0)throw Error('Politique extension invalide');const shell=observe(d,s).shell/H0;return shell>threshold&&d.side<maxSide?pad(d,s,Math.min(maxSide,d.side+increment)):{d,s,work:0};}
+function incident(d,s,{position=[3,0,0],amplitude=.1}={}){if(!Number.isFinite(amplitude))throw Error('Amplitude invalide');const p=s.p.slice();p[d.index(...position)]+=amplitude;return {s:{...s,p},work:(p[d.index(...position)]**2-s.p[d.index(...position)]**2)/2};}
+function recurrence(a,b){if(a.q.length!==b.q.length)throw Error('Domaines distincts');let num=0,den=0;for(let i=0;i<a.q.length;i++){num+=(a.q[i]-b.q[i])**2+(a.p[i]-b.p[i])**2;den+=a.q[i]**2+a.p[i]**2;}return den?Math.sqrt(num/den):null;}
+const api={domain,pad,prepare,observe,incident,recurrence,rescale,absorb,expandIf};if(typeof module==='object'&&module.exports)module.exports=api;else root.Apertura=api;
+})(globalThis);
+
+</script><script>
+'use strict';
+(function(root){
+const A=typeof module==='object'&&module.exports?require('./apertura.js'):root.Apertura;
+// Harmonic balance of the existing fixed-domain field, restricted to cubic symmetry.
+// This is an initializer/orbit search, not a second time integrator.
+function solveLinear(a,b){const n=b.length;for(let i=0;i<n;i++){let p=i;for(let j=i+1;j<n;j++)if(Math.abs(a[j][i])>Math.abs(a[p][i]))p=j;if(Math.abs(a[p][i])<1e-13)throw Error('Jacobienne singulière');[a[i],a[p]]=[a[p],a[i]];[b[i],b[p]]=[b[p],b[i]];for(let j=i+1;j<n;j++){const c=a[j][i]/a[i][i];if(!c)continue;for(let k=i+1;k<n;k++)a[j][k]-=c*a[i][k];b[j]-=c*b[i];a[j][i]=0;}}const x=new Float64Array(n);for(let i=n-1;i>=0;i--){let v=b[i];for(let j=i+1;j<n;j++)v-=a[i][j]*x[j];x[i]=v/a[i][i];}return x;}
+function search({side=7,omega=1,beta=8,kappa=1,frequency=6,harmonics=7,tolerance=1e-11}={}){
+ if(!Number.isInteger(side)||side<3||side>9||side%2!==1||!Number.isInteger(harmonics)||harmonics<1||harmonics>9||!Number.isFinite(beta)||beta<=0||!Number.isFinite(omega)||omega<=0||!Number.isFinite(kappa)||kappa<0||!Number.isFinite(frequency)||frequency<=Math.sqrt(omega*omega+12*kappa)||!Number.isFinite(tolerance)||tolerance<=0)throw Error('Paramètres de recherche périodique invalides');
+ const d=A.domain(side,{omega,beta,kappa}),pts=d.g.points,groups=[],map=new Map(),key=p=>p.map(Math.abs).sort((a,b)=>a-b).join(','),ids=pts.map((p,i)=>{const k=key(p);if(!map.has(k)){map.set(k,groups.length);groups.push({representative:i,neighbors:new Map(),degree:0});}return map.get(k);}),center=ids[d.index(0,0,0)],g=groups.length,L=harmonics,n=g*L,ns=4*(2*L-1)+4;
+ for(const e of d.m.edges)for(const [i,j] of [[e.i,e.j],[e.j,e.i]]){const c=groups[ids[i]];if(i!==c.representative)continue;c.degree++;c.neighbors.set(ids[j],(c.neighbors.get(ids[j])??0)+1);}
+ const basis=Array.from({length:ns},(_,j)=>Array.from({length:L},(_,h)=>Math.cos((2*h+1)*2*Math.PI*j/ns))),freq2=Array.from({length:L},(_,h)=>((2*h+1)*frequency)**2),maxabs=a=>a.reduce((m,v)=>Math.max(m,Math.abs(v)),0);
+ function residual(a,k,withJac=false){const f=new Float64Array(n),J=withJac?Array.from({length:n},()=>new Float64Array(n)):null;for(let i=0;i<g;i++){const c=groups[i],off=i*L;for(let h=0;h<L;h++){const r=off+h;f[r]=(freq2[h]-omega*omega-k*c.degree)*a[r];if(J)J[r][r]=freq2[h]-omega*omega-k*c.degree;for(const [j,w] of c.neighbors){f[r]+=k*w*a[j*L+h];if(J)J[r][j*L+h]+=k*w;}}for(const b of basis){let q=0;for(let h=0;h<L;h++)q+=a[off+h]*b[h];const v=-2*beta*q*q*q/ns,df=-6*beta*q*q/ns;for(let h=0;h<L;h++){f[off+h]+=v*b[h];if(J)for(let l=0;l<L;l++)J[off+h][off+l]+=df*b[h]*b[l];}}}return {f,J,error:maxabs(f)};}
+ let a=new Float64Array(n);a[center*L]=Math.sqrt(4*(frequency*frequency-omega*omega)/(3*beta));const stages=[];
+ for(let t=0;t<=8;t++){const k=kappa*t/8;let it=0;for(;it<25;it++){const r=residual(a,k,true);if(r.error<tolerance)break;const delta=solveLinear(r.J,r.f.map(x=>-x));let f=1,accepted=false;while(f>=1/1024){const next=a.map((v,i)=>v+f*delta[i]);if(residual(next,k).error<r.error){a=next;accepted=true;break;}f/=2;}if(!accepted)throw Error('Recherche périodique non convergée');}const err=residual(a,k).error;if(err>=tolerance)throw Error('Résidu Fourier trop élevé');stages.push({k,iterations:it,residual:err});}
+ const q=Float64Array.from(ids,i=>{let v=0;for(let h=0;h<L;h++)v+=a[i*L+h];return v;}),p=new Float64Array(q.length),s={q,p,x:Float64Array.from(pts.flat()),P:new Float64Array(3*q.length),t:0};
+ // Independent residual including omitted harmonics, evaluated through actual force API.
+ let maxDefect=0;for(let t=0;t<ns;t++){const b=basis[t],qt=Float64Array.from(ids,i=>{let v=0;for(let h=0;h<L;h++)v+=a[i*L+h]*b[h];return v;}),f=d.m.evaluate(s.x,qt).fq;for(let i=0;i<qt.length;i++){let dd=0;for(let h=0;h<L;h++)dd-=freq2[h]*a[ids[i]*L+h]*b[h];maxDefect=Math.max(maxDefect,Math.abs(dd-f[i]));}}
+ return {d,s,period:2*Math.PI/frequency,frequency,groups:g,harmonics,stages,maxDefect,coefficients:a};
+}
+const api={search};if(typeof module==='object'&&module.exports)module.exports=api;else root.Periodica=api;
+})(globalThis);
+
+</script><script>
+'use strict';(()=>{
+const $=id=>document.getElementById(id),A=Apertura,scene=$('scene');let d,s,H0,dt,mode,target,parameters,playing=false,history=[],work=0,escaped=0,incWork=0,events=[],yaw=.65,pitch=.4,zoom=1,drag=null,diag='',o;
+function play(on){playing=on;$('run').textContent=on?'Pause':'Démarrer';}
+function pct(v){return (v*100).toFixed(3)+' %';}
+function build(){play(false);try{const seed=$('seed').value,beta=+$('beta').value,stock=+$('stock').value,side=+$('side').value;mode=$('mode').value;target=seed==='dual'?[-2,0,0]:[0,0,0];dt=+$('dt').value;let a;diag='';if(seed==='periodic'){const b=Periodica.search();a={d:b.d,s:b.s};dt=b.period/512;diag=`Candidat périodique préparé : ω=${b.frequency}, défaut complet ${b.maxDefect.toExponential(3)}, Δt=${dt.toPrecision(5)}. β=8 ; énergie déterminée par la recherche (le réglage de stock est ignoré).`;}else{a=A.prepare({stock,beta,kind:seed==='direct'?'direct':'focused',targets:seed==='dual'?[[-2,0,0],[2,0,0]]:[target],delays:seed==='staggered'?[3,5]:null});if(seed==='direct'&&dt>.005)dt=.005;}
+let initialSide=mode==='adaptive'?13:side;if(mode==='sponge'&&initialSide<17)throw Error('Couche absorbante : choisir un côté ≥17');({d,s}=A.pad(a.d,a.s,initialSide));H0=d.m.energy(s).total;work=escaped=incWork=0;events=[];history=[];zoom=1;parameters={seed,mode,initialSide,dt,beta:d.m.beta,stock:H0};$('periodic').textContent=diag;$('status').textContent='État initial préparé ; aucune alimentation continue.';collect();draw();}catch(e){d=s=null;$('status').textContent=e.message;}}
+function collect(){o=A.observe(d,s,target);history.push({t:s.t,core:o.core/H0,outer:o.exterior/H0,escaped:escaped/H0});if(history.length>1001)history.shift();}
+function replace(a){if(a.d.side===d.side)return;events.push({t:s.t,type:'extension',from:d.side,to:a.d.side,work:a.work});work+=a.work;d=a.d;s=a.s;}
+function advance(){if(!s)return;try{for(let k=0;k<Math.max(1,Math.round(.2/dt));k++){s=d.m.step(s,dt);if(mode==='sponge'){const a=A.absorb(d,s,dt,{width:5,strength:1.5});s=a.s;escaped+=a.exported;}}if(mode==='adaptive'){replace(A.expandIf(d,s,H0));}collect();if(d.side===41&&o.shell/H0>1e-5&&mode==='adaptive')$('status').textContent='Budget 41³ atteint : le domaine reste fini et des réflexions sont possibles. Simulation libre poursuivie.';}catch(e){play(false);$('status').textContent=e.message;}}
+function fit(c){const w=c.clientWidth,h=c.clientHeight,r=Math.min(devicePixelRatio||1,2);if(c.width!==Math.round(w*r)||c.height!==Math.round(h*r)){c.width=Math.round(w*r);c.height=Math.round(h*r);}const ctx=c.getContext('2d');ctx.setTransform(r,0,0,r,0,0);ctx.clearRect(0,0,w,h);return{ctx,w,h};}
+function draw(){if(!s||!o)return;const vals={time:s.t.toFixed(3),size:d.side+'³ · '+d.m.n,field:o.H.toFixed(5),escaped:escaped.toFixed(5),work:work.toExponential(3),incidentWork:incWork.toExponential(3),error:Math.abs(o.H+escaped-H0-work-incWork).toExponential(3),core:pct(o.core/H0),shell:pct(o.shell/H0),outer:pct(o.exterior/H0),incoming:o.incoming.toExponential(3),outgoing:o.outgoing.toExponential(3)};for(const [k,v] of Object.entries(vals))$(k).textContent=v;
+const win=history.filter(a=>a.t>=s.t-10-1e-9);$('mean').textContent=pct(win.reduce((a,b)=>a+b.core,0)/win.length);$('minimum').textContent=pct(Math.min(...win.map(a=>a.core)));const {ctx,w,h}=fit(scene),view=$('view').value,three=view==='3d',scale=Math.min(w,h)*.43/(d.h*(three?Math.sqrt(3):1))*zoom,cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch),stride=three?Math.max(1,Math.ceil(d.side/25)):1,pts=[];const projection=([x,y,z])=>{if(!three)return {x:w/2+x*scale,y:h/2-y*scale,z:0};const u=cy*x-sy*z,v=sy*x+cy*z;return {x:w/2+u*scale,y:h/2-(cp*y-sp*v)*scale,z:sp*y+cp*v};};let qmax=1e-12;for(const a of s.q)qmax=Math.max(qmax,Math.abs(a));let emax=1e-30;for(const a of o.local)emax=Math.max(emax,a);for(let i=0;i<d.m.n;i++){const p=d.g.points[i];if(!three&&p[2]!==0)continue;if(three&&p.some(a=>a%stride!==0)&&!p.every((a,k)=>a===o.peak[k]))continue;const a=view==='phase'?Math.abs(s.q[i])/qmax:Math.sqrt(o.local[i]/emax);if(a<.003)continue;pts.push({...projection(p),a,i});}if(three)pts.sort((a,b)=>a.z-b.z);for(const p of pts){ctx.fillStyle=view==='phase'&&s.q[p.i]>=0?'#e4b058':'#68b8ed';ctx.globalAlpha=Math.min(1,.15+.85*p.a);ctx.beginPath();ctx.arc(p.x,p.y,Math.max(1,Math.min(11,scale*.4*(.25+3*p.a))),0,2*Math.PI);ctx.fill();}ctx.globalAlpha=1;if(!three){ctx.strokeStyle='#395063';ctx.strokeRect(w/2-d.h*scale,h/2-d.h*scale,2*d.h*scale,2*d.h*scale);}for(const [p,c,r] of [[target,'#dbe5ed',9],[o.peak,'#54b784',12]]){if(!three&&p[2]!==0)continue;const j=projection(p);ctx.strokeStyle=c;ctx.beginPath();ctx.arc(j.x,j.y,r,0,2*Math.PI);ctx.stroke();}
+const g=fit($('history')),start=history[0].t,end=Math.max(start+.2,history.at(-1).t);for(const v of [0,.5,1]){g.ctx.strokeStyle='#293e51';g.ctx.beginPath();g.ctx.moveTo(40,8+(1-v)*(g.h-24));g.ctx.lineTo(g.w-8,8+(1-v)*(g.h-24));g.ctx.stroke();g.ctx.fillStyle='#a8b7c8';g.ctx.font='10px system-ui';g.ctx.fillText(100*v+'%',2,12+(1-v)*(g.h-24));}for(const [k,c] of [['core','#54b784'],['outer','#68b8ed'],['escaped','#e4b058']]){g.ctx.strokeStyle=c;g.ctx.beginPath();history.forEach((v,i)=>{const x=40+(g.w-48)*(v.t-start)/(end-start),y=8+(1-v[k])*(g.h-24);i?g.ctx.lineTo(x,y):g.ctx.moveTo(x,y);});g.ctx.stroke();}}
+$('build').onclick=build;$('run').onclick=()=>play(!playing&&!!s);$('step').onclick=()=>{play(false);advance();draw();};$('view').onchange=draw;$('expand').onclick=()=>{if(!s)return;play(false);if(d.side===41){$('status').textContent='Budget atteint.';return;}replace(A.pad(d,s,Math.min(41,d.side+8)));collect();draw();};$('incident').onclick=()=>{if(!s)return;play(false);const a=A.incident(d,s,{position:[4,0,0],amplitude:.1});s=a.s;incWork+=a.work;events.push({t:s.t,type:'incident',work:a.work});collect();draw();};$('export').onclick=()=>{if(!s)return;const blob=new Blob([JSON.stringify({parameters,state:{side:d.side,q:[...s.q],p:[...s.p],t:s.t},H0,work,escaped,incWork,events,history,periodic:diag})],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='apertura.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};scene.onpointerdown=e=>{drag=[e.clientX,e.clientY];scene.setPointerCapture(e.pointerId);};scene.onpointermove=e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.009;pitch+=(e.clientY-drag[1])*.009;drag=[e.clientX,e.clientY];draw();};scene.onpointerup=scene.onpointercancel=()=>{drag=null;};scene.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.2,Math.min(8,zoom*Math.exp(-e.deltaY*.001)));draw();},{passive:false});window.addEventListener('resize',draw);build();function frame(){if(playing&&s){advance();draw();}requestAnimationFrame(frame);}requestAnimationFrame(frame);
+})();
+
+</script></body></html>
