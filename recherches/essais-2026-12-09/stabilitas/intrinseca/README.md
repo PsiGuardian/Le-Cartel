@@ -34,3 +34,7 @@ Chaque élément et sous-élément est intrinsèquement animé d'oscillations, i
 - Réutiliser les solveurs qualifiés d'APERTURA quand leurs contrats sont compatibles. Ne pas imposer une fréquence collective indépendante si elle peut être déduite des modes existants.
 
 Ce document crée une piste de recherche, pas une implémentation ou un théorème qualifié.
+
+## Branche fille — SEMEN
+
+[INTRINSECA II · SEMEN](semen/README.md) étudie la fréquence génératrice absolue ; sa branche [SPECTRUM](semen/spectrum/README.md) formalise les bandes de garde, la réception et les contre-exemples de couplage. Les tâches INT restent ouvertes et ne sont pas remplacées.

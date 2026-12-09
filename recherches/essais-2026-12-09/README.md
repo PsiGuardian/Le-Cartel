@@ -19,6 +19,9 @@ Suite du [registre précédent](../essais-2026-12-08/README.md). Les archives or
 - [APERTURA III · STABILITAS](stabilitas/README.md) — programme initial conservé.
 - [STABILITAS · INTRINSECA](stabilitas/intrinseca/README.md) — branche fille, oscillations intrinsèques et compositions imbriquées.
 
+  - [INTRINSECA II · SEMEN](stabilitas/intrinseca/semen/README.md) — hypothèse de la graine fréquentielle.
+    - [SEMEN II · SPECTRUM](stabilitas/intrinseca/semen/spectrum/README.md) — séparation, résonance et découplage ; 11 tests ciblés.
+
 Les deux pistes restent distinctes sur `main` ; les résultats négatifs et erreurs historiques sont conservés.
 
 FONTIS : le candidat à champ scalaire auxiliaire a été abandonné au profit d’IDENTITAS (champ = oscillations). Aucun résultat de ce candidat non livré n’est présenté comme qualifié.

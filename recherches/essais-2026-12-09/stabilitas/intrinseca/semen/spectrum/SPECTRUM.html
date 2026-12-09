@@ -1,0 +1,57 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SEMEN II · SPECTRUM</title><style>
+:root{color-scheme:dark;font:16px system-ui;background:#111b26;color:#e5eaf0}body{max-width:1080px;margin:auto;padding:20px}h1{font-size:clamp(23px,4vw,36px)}h2{font-size:19px;margin-top:0}p,small{color:#b6c4d2}section{border:1px solid #35475b;border-radius:12px;padding:18px;background:#192635}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}label{display:block;margin:10px 0}input{width:100%;accent-color:#69b8ec}output{color:#f0c271;font-variant-numeric:tabular-nums}canvas{width:100%;height:180px;display:block}strong{font-variant-numeric:tabular-nums}a{color:#83c7f7}</style>
+<h1>SEMEN II · SPECTRUM</h1><p>Laboratoire analytique — des bandes disjointes ne garantissent pas l'indépendance dynamique. Fréquences relatives en cycles par unité de temps ; g en unités canoniques normalisées. Les modèles ne représentent pas des univers physiques.</p>
+<main><section><h2>01 · Garde et réception</h2><label>Écart Δf : <output id="dfv"></output><input id="df" type="range" min="0" max="3" step=".01" value="1"></label><label>Largeur commune B : <output id="bwv"></output><input id="bw" type="range" min="0" max="2" step=".01" value=".6"></label><label>Durée T : <output id="tv"></output><input id="t" type="range" min=".01" max="4" step=".01" value=".5"></label><canvas id="band" aria-label="Deux bandes spectrales"></canvas><p id="receive"></p></section>
+<section><h2>02 · Transmission linéaire</h2><label>Couplage g : <output id="gv"></output><input id="g" type="range" min="0" max="3.2" step=".01" value=".5"></label><canvas id="pair" aria-label="Action transférée selon le temps"></canvas><p id="transfer"></p><small>La séparation des bandes ne fixe pas le couplage g.</small></section>
+<section><h2>03 · Mélange résonant</h2><label>Temps : <output id="rtv"></output><input id="rt" type="range" min="0" max="40" step=".1" value="20"></label><label>Couplage quartique : <output id="rgv"></output><input id="rg" type="range" min="0" max=".5" step=".01" value=".2"></label><canvas id="mix" aria-label="Actions des trois modes résonants"></canvas><p id="mixval"></p><small>2f₂=f₁+f₃, N=1, action latérale initiale 1 %, phases accordées. Trois fréquences nominales distinctes.</small></section>
+<section><h2>04 · Bande interdite intrinsèque</h2><label>Inertie alternée M : <output id="mv"></output><input id="m" type="range" min="1" max="8" step=".1" value="4"></label><canvas id="disp" aria-label="Deux branches de dispersion"></canvas><p id="gapval"></p><small>Chaîne linéaire périodique m=k=ω₀=1. La structure alternée est prescrite, la bande est déduite.</small></section></main>
+<script>'use strict';
+(function(root){
+// Two unit-inertia oscillators; dimensionless pedagogical model, not gravity.
+const tau=2*Math.PI;
+function model({f0=1,f1=2,coupling=4,displacement=[1,0],velocity=[0,0]}={}){
+ if(![f0,f1,coupling,...displacement,...velocity].every(Number.isFinite)||f0<=0||f1<=0||coupling<0||displacement.length!==2||velocity.length!==2)throw Error('Paramètres invalides');
+ const k0=(tau*f0)**2,k1=(tau*f1)**2,a=k0+coupling,b=k1+coupling;
+ const h=Math.atan2(-2*coupling,a-b)/2;
+ const modes=[[Math.cos(h),Math.sin(h)],[-Math.sin(h),Math.cos(h)]];
+ const dot=(u,v)=>u[0]*v[0]+u[1]*v[1];
+ const eigen=modes.map(u=>a*u[0]**2+b*u[1]**2-2*coupling*u[0]*u[1]);
+ const omega=eigen.map(Math.sqrt),q0=modes.map(u=>dot(u,displacement)),v0=modes.map(u=>dot(u,velocity));
+ function sample(t){if(!Number.isFinite(t))throw Error('Temps invalide');let q=[0,0],v=[0,0];for(let j=0;j<2;j++){const w=omega[j],c=Math.cos(w*t),s=Math.sin(w*t),x=q0[j]*c+v0[j]*s/w,y=-w*q0[j]*s+v0[j]*c;for(let i=0;i<2;i++){q[i]+=modes[j][i]*x;v[i]+=modes[j][i]*y;}}
+ const local=[(v[0]**2+k0*q[0]**2)/2,(v[1]**2+k1*q[1]**2)/2],link=coupling*(q[0]-q[1])**2/2;return {q,v,local,link,total:local[0]+local[1]+link};}
+ return {frequencies:omega.map(w=>w/tau).sort((a,b)=>a-b),bound:[Math.min(f0,f1),Math.sqrt(Math.max(k0,k1)+2*coupling)/tau],sample};
+}
+function windowResponse(f,T){if(!Number.isFinite(f)||!Number.isFinite(T)||f<0||T<0)throw Error('Fenêtre invalide');const z=Math.PI*f*T;return z===0?1:Math.abs(Math.sin(z)/z);}
+// Gain of a unit-mass oscillator forced by unit amplitude harmonic force.
+function gain(f,f0,gamma){if(![f,f0,gamma].every(Number.isFinite)||f<0||f0<=0||gamma<=0)throw Error('Paramètres invalides');const w=tau*f,w0=tau*f0;return 1/Math.hypot(w0*w0-w*w,2*gamma*w);}
+const api={model,windowResponse,gain};if(typeof module==='object'&&module.exports)module.exports=api;else root.Oscillatio=api;
+})(globalThis);
+
+'use strict';
+(function(root){
+// Analytic modal witnesses. Frequencies f are cycles/unit time; g is angular rate.
+// No spatial propagation, no cosmological identification.
+const Oscillatio=typeof module==='object'&&module.exports?require('./oscillatio.js'):root.Oscillatio;
+const TAU=2*Math.PI;
+function finite(...a){if(!a.every(Number.isFinite))throw Error('Paramètres non finis');}
+function nonnegative(...a){finite(...a);if(a.some(x=>x<0))throw Error('Paramètres négatifs');}
+function gap(fa,fb,ba,bb){nonnegative(fa,fb,ba,bb);return Math.abs(fb-fa)-(ba+bb)/2;}
+function receiver(df,T){finite(df,T);if(T<=0)throw Error('Durée positive requise');const amplitude=Oscillatio.windowResponse(Math.abs(df),T);return {amplitude,power:amplitude**2,bound:df===0?1:Math.min(1,1/(Math.PI*Math.abs(df)*T))};}
+// i z' = [[-delta/2,g],[g,delta/2]] z; common carrier removed.
+function pair(df,g,t){finite(df,g,t);if(t<0)throw Error('Temps négatif');const d=TAU*df,s=Math.hypot(d,2*g);if(s===0)return {a:1,b:0,max:0,period:null,action:1};const max=(2*g/s)**2,phase=s*t/2,b=max*Math.sin(phase)**2,a=Math.cos(phase)**2+(d/s)**2*Math.sin(phase)**2;return {a,b,max,period:TAU/s,action:a+b};}
+// Quartic resonant mixing: H_int=g(b² conj(a) conj(c)+conj(b)² a c).
+// Rotating frame: a=c=e^(-i*pi/4)*sqrt(S/2), b=sqrt(N-S). Seed fraction in sidebands.
+function triplet(g,t,seed=.01,N=1){nonnegative(g,t,seed,N);if(seed>1||N===0)throw Error('Action ou graine invalide');let fraction=seed;if(seed>0&&seed<1){const logit=Math.log(seed)-Math.log1p(-seed)+2*g*N*t;fraction=logit>=0?1/(1+Math.exp(-logit)):Math.exp(logit)/(1+Math.exp(logit));}const S=N*fraction,B=N*(1-fraction);return {a:S/2,b:B,c:S/2,fraction,action:S+B,difference:0};}
+// Independent phase symmetry conserves each action but cross-phase modulation remains.
+function phaseRates(wa,wb,chi,Ia,Ib){finite(wa,wb,chi);nonnegative(Ia,Ib);return [wa+chi*Ib,wb+chi*Ia];}
+// Bloch spectrum of alternating inertias with identical springs and onsite pulsation w0.
+function diatomic(theta,m,M,k=1,w0=1){finite(theta,m,M,k,w0);if(m<=0||M<=0||k<=0||w0<0)throw Error('Réseau invalide');const sum=k*(1/m+1/M),disc=Math.hypot(k*(1/m-1/M),2*k*Math.cos(theta/2)/Math.sqrt(m*M));const upper=sum+disc,lower=4*k*k*Math.sin(theta/2)**2/(m*M*upper);return [Math.sqrt(w0*w0+lower),Math.sqrt(w0*w0+upper)];}
+function bands(m,M,k=1,w0=1){const z=diatomic(0,m,M,k,w0),p=diatomic(Math.PI,m,M,k,w0);const low=[z[0],p[0]],high=[p[1],z[1]];return {low,high,gap:Math.max(0,high[0]-low[1])};}
+const api={gap,receiver,pair,triplet,phaseRates,diatomic,bands};if(typeof module==='object'&&module.exports)module.exports=api;else root.Spectrum=api;
+})(globalThis);
+</script><script>
+const $=s=>document.getElementById(s),val=s=>+$ (s).value,fmt=(x,n=4)=>x.toLocaleString('fr-FR',{maximumFractionDigits:n}),colors=['#69b8ec','#e8bb69','#7fd0ae'];
+function surface(id){const c=$(id),w=c.clientWidth,h=c.clientHeight,d=devicePixelRatio||1;c.width=w*d;c.height=h*d;const x=c.getContext('2d');x.scale(d,d);x.clearRect(0,0,w,h);x.font='12px system-ui';return {x,w,h};}
+function curves(id,fn,lo,hi,xlabel,labels){const {x,w,h}=surface(id),left=34,top=12,bottom=h-27,right=w-12,xx=t=>left+(right-left)*t,yy=v=>bottom-(bottom-top)*(v-lo)/(hi-lo);x.strokeStyle='#46586c';x.fillStyle='#b6c4d2';for(let i=0;i<5;i++){const y=yy(lo+(hi-lo)*i/4);x.beginPath();x.moveTo(left,y);x.lineTo(right,y);x.stroke();x.fillText(fmt(lo+(hi-lo)*i/4,2),1,y+4)}labels.forEach((s,j)=>{x.strokeStyle=colors[j];x.lineWidth=2;x.beginPath();for(let i=0;i<=200;i++){const t=i/200,y=yy(fn(t)[j]);if(i===0)x.moveTo(xx(t),y);else x.lineTo(xx(t),y)}x.stroke()});x.fillStyle='#b6c4d2';x.fillText(xlabel,left,bottom+19)}
+function render(){for(const id of ['df','bw','t','g','rt','rg','m'])$(id+'v').textContent=fmt(val(id),2);const df=val('df'),bw=val('bw'),T=val('t'),g=val('g'),G=Spectrum.gap(0,df,bw,bw),r=Spectrum.receiver(df,T);const {x,w,h}=surface('band'),l=18,span=w-36,max=Math.max(1,df+bw)*1.1,f=u=>w/2+u*span/max;for(const [center,c] of [[-df/2,colors[0]],[df/2,colors[1]]]){x.fillStyle=c;x.globalAlpha=.25;x.fillRect(f(center-bw/2),30,Math.max(1,bw*span/max),90);x.globalAlpha=1;x.strokeStyle=c;x.strokeRect(f(center-bw/2),30,Math.max(1,bw*span/max),90);x.beginPath();x.moveTo(f(center),20);x.lineTo(f(center),130);x.stroke()}x.fillStyle='#b6c4d2';x.fillText('G = '+fmt(G),l,h-15);$('receive').textContent=`Garde ${fmt(G)} ; puissance reçue ${fmt(100*r.power)} % (projection).`;const p=Spectrum.pair(df,g,0),dur=p.period??1;curves('pair',u=>[Spectrum.pair(df,g,u*dur*2).b],0,1,'0 → '+fmt(dur*2)+' unités de temps',['B']);$('transfer').textContent=`Transfert maximal : ${fmt(100*p.max)} % de l’action.`;const rg=val('rg'),rt=val('rt'),q=Spectrum.triplet(rg,rt);curves('mix',u=>{const z=Spectrum.triplet(rg,u*Math.max(rt,.001));return [z.a,z.b,z.c]},0,1,'0 → '+fmt(rt)+' (A et C superposés)',['A','B','C']);$('mixval').textContent=`Action latérale : ${fmt(100*q.fraction)} % ; action médiane : ${fmt(100*q.b)} %.`;const M=val('m'),b=Spectrum.bands(1,M);curves('disp',u=>Spectrum.diatomic(u*Math.PI,1,M),0,2.4,'θ : 0 → π',['−','+']);$('gapval').textContent=`Garde en pulsation : ${fmt(b.gap)} ; bandes [${fmt(b.low[0])}, ${fmt(b.low[1])}] et [${fmt(b.high[0])}, ${fmt(b.high[1])}].`}
+document.querySelectorAll('input').forEach(e=>e.addEventListener('input',render));window.addEventListener('resize',render);render();</script></html>

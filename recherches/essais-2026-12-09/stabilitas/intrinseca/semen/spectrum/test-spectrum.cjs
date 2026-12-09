@@ -1,0 +1,14 @@
+'use strict';
+const {test}=require('node:test'),assert=require('node:assert/strict'),S=require('./spectrum.js');
+const close=(a,b,tol=1e-12)=>assert.ok(Math.abs(a-b)<=tol,`${a} != ${b}`);
+test('garde et chevauchement',()=>{close(S.gap(849464884,849464885,.6,.6),.4);close(S.gap(2,3,1,1),0);close(S.gap(2,3,2,2),-1);});
+test('fenêtre: cas égal, zéro orthogonal, enveloppe',()=>{close(S.receiver(0,1).amplitude,1);close(S.receiver(1,1).amplitude,0);for(let t=.01;t<10;t+=.011)assert.ok(S.receiver(1,t).amplitude<=S.receiver(1,t).bound+1e-15);});
+test('couplage linéaire: conservation et maxima',()=>{for(const d of [0,.001,1,10])for(const g of [.01,.1,1,10]){let p=S.pair(d,g,0);close(p.b,0);close(S.pair(d,g,p.period/2).b,p.max);for(let t=0;t<20;t+=.113)close(S.pair(d,g,t).action,1);}});
+test('découplage exact et échange résonant',()=>{close(S.pair(0,0,10).b,0);close(S.pair(1,0,10).b,0);const p=S.pair(0,1,0);close(S.pair(0,1,p.period/2).b,1);});
+test('mélange résonant: action et énergie nue conservées',()=>{for(let t=0;t<20;t+=.1){const x=S.triplet(.2,t,.01);close(x.action,1);close(9*x.a+10*x.b+11*x.c,10);close(x.a,x.c);}});
+test('mélange: graine nulle, saturation et loi différentielle',()=>{close(S.triplet(1,100,0).fraction,0);close(S.triplet(1,100,1).fraction,1);let x=S.triplet(.2,5,.01).fraction,h=1e-4;close((S.triplet(.2,5+h,.01).fraction-S.triplet(.2,5-h,.01).fraction)/(2*h),.4*x*(1-x),1e-9);assert.ok(S.triplet(.2,30,.01).fraction>.999);});
+test('symétrie de phase: déphasage sans échange',()=>{assert.deepEqual(S.phaseRates(2,3,.1,4,5),[2.5,3.4]);assert.deepEqual(S.phaseRates(2,3,0,4,5),[2,3]);});
+test('dispersion: déterminant et bandes',()=>{for(const m of [1,2,4])for(const M of [1,2,4]){const B=S.bands(m,M);close(B.gap,Math.abs(Math.sqrt(1+2/m)-Math.sqrt(1+2/M)));for(let t=0;t<=Math.PI;t+=.07){const w=S.diatomic(t,m,M);for(const x of w){const l=x*x-1;close((2/m-l)*(2/M-l)-4*Math.cos(t/2)**2/(m*M),0,1e-11);}assert.ok(w[0]<=B.low[1]+1e-12&&w[1]>=B.high[0]-1e-12);}}});
+test('validation des entrées',()=>{for(const f of [()=>S.receiver(1,0),()=>S.pair(NaN,1,1),()=>S.triplet(1,1,1.1),()=>S.bands(0,1),()=>S.gap(1,2,-1,1)])assert.throws(f);});
+test('triplet: équations hamiltoniennes sur le sous-espace invariant',()=>{const g=.2,t=8,eps=1e-4;const s=x=>{const r=S.triplet(g,x);return [Math.sqrt(r.a),Math.sqrt(r.b)];};const [a,b]=s(t),[ap,bp]=s(t+eps),[am,bm]=s(t-eps);close((ap-am)/(2*eps),g*b*b*a,1e-10);close((bp-bm)/(2*eps),-2*g*b*a*a,1e-10);});
+test('seuil de fuite linéaire uniforme: 1 pour cent',()=>{const g=.5,epsilon=.01,df=Math.abs(g)/Math.PI*Math.sqrt((1-epsilon)/epsilon);close(S.pair(df,g,0).max,epsilon);assert.ok(S.pair(df*1.1,g,0).max<epsilon);});
