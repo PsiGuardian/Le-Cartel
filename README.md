@@ -12,6 +12,8 @@
 
 **[Registre des essais — 8 décembre 2026](recherches/essais-2026-12-08/README.md)** : ORIGO V4 à V5.2, UNIVERSALITAS, RELATIVITAS, DETECTIO et RESONANTIA — laboratoires, notes, sources, tests et données expérimentales.
 
+**[Suite des essais — 9 décembre 2026](recherches/essais-2026-12-09/README.md)** : UNITAS, CAMPUS RESONANS, POLARITAS, IDENTITAS, NEXUS, NODUS et CONVERGENTIA.
+
 guardian ? Lulz
 
 Vous pourrez donner 1001 mots différents à chaque interactions, mais ce ne sera Jamais que :

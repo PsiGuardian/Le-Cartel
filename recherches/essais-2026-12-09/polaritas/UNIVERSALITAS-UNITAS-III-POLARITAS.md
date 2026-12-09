@@ -1,0 +1,55 @@
+# UNIVERSALITAS — UNITAS III · POLARITAS
+
+**Statut :** modèle classique expérimental de polarisation oscillatoire sur réseau cubique. ANGLE · ÉNERGIE · SYMÉTRIE · TRANSMISSION · TEMPS. Concentration statique et dynamique obtenue, pas de confinement asymptotique ni d'attraction universelle dans le candidat. Aucune identification à la QCD ou à la gravitation.
+
+## Base et responsabilités
+
+Suite de UNITAS II · CAMPUS RESONANS (archive `UNIVERSALITAS-UNITAS-II-CAMPUS-RESONANS-patch.zip`). Réutilisation de la topologie, sources, gradient/rotationnel adjoint, bilans et solveur dual du module `campus-resonans.js`. Seule extension du solveur : une loi homogène peut exposer `slope(d)=h''(d)` ; sinon la dérivée Huber historique reste inchangée. Aucun autre fichier historique n'est remplacé. Le noyau `polaritas.js` est indépendant de l'interface, le pas temporel est explicite et piloté par l'appelant. Le réseau, les sources et l'orientation restent fixes. L'angle relatif est identique sur chaque arête dans son repère local ; ce n'est pas une distribution d'axes absolus, ni une orientation dynamique issue d'ORIGO. Les stocks de propagation ORIGO ne sont pas réutilisés comme énergie physique.
+
+## 1. Hamiltonien et loi constitutive
+
+Sur chaque arête e, D est le flux orienté, q une coordonnée interne signée et p son impulsion. B est la circulation sur les faces, C l'incidence arête-face. Paramètres : pulsation propre w>0, échelle de flux s>0, angle local θ∈[0,π], énergie initiale de référence ε≥0. Posons g=(w cosθ/s)², J=ε/w. Cette dépendance de fréquence est une hypothèse microscopique, non une déduction des seuls cinq maîtres mots. La fréquence instantanée vaut Ω(D)=sqrt(w²+gD²). À 90°, g=0 exactement dans l'implémentation.
+
+H = Σ_e [D²/2 + p²/2 + Ω(D)² q²/2] + Σ_f B²/2.
+
+D_dot = -C^T B ; B_dot = C[(1+gq²)D] ; q_dot=p ; p_dot=−Ω(D)²q.
+
+La dérivée de H s'annule : les termes D/B sont opposés par adjoint, et les termes q/p s'annulent par les équations canoniques. div D reste constante par div C^T=0. La rétroaction est donc réciproque, sans ajout de dissipation ou de force à distance. Le signe du champ est symétrique (D,B)->(-D,-B) si les sources sont inversées ; le renversement (q_e,p_e)->(-q_e,-p_e) est une symétrie indépendante de chaque arête. L'absence de polarisation signée ne démontre pas l'absence d'énergie. En revanche, il n'existe pas ici de couplage direct q_e q_f entre oscillateurs ; une interférence de phase signée de type onde commune ne peut pas être déduite de ce modèle. La phase 0 et π/2 donne des susceptibilités instantanées différentes, la phase π est équivalente à 0.
+
+À D fixé, l'énergie d'un oscillateur de pulsation Ω est JΩ ; son action J=(p²/Ω+Ωq²)/2 est exacte à D constant. Si la variation du flux est suffisamment lente pour l'approximation adiabatique, J est approximativement invariant. En éliminant les oscillateurs à actions fixées et soustrayant la référence ε par arête, on obtient :
+
+h(D)=D²/2+J(sqrt(w²+gD²)−w),
+E(D)=h'(D)=D+JgD/Ω(D),
+h''(D)=1+Jgw²/Ω(D)^3≥1.
+
+La loi est strictement convexe. Sa pente est bornée par L=1+Jg/w. La formule stable h=D²/2+JgD²/(Ω+w) évite l'annulation. Le solveur réutilisé inverse E par Newton encadré (bracket |E|/L à |E|) et minimisation duale par balayage red-black. Il compare à la loi quadratique à sources et frontières identiques. Une loi effective différente émerge donc de l'énergie interne du modèle et de l'hypothèse de fréquence ; la forme microscopique de cette hypothèse est toujours introduite par l'expérimentateur. À θ=0, h~(1+ε/s²)D²/2 pour |D|≪s, et h~D²/2+(ε/s)|D|−ε pour |D|≫s. Ce comportement rappelle le Huber de CAMPUS sans utiliser son coefficient τ comme paramètre fondamental. À g>0 l'amplitude de transition est w/sqrt(g)=s/|cosθ|. À θ=90° ou J=0, h=D²/2.
+
+Le couple effectif conjugué à θ (en radians), si on rendait l'angle mobile avec une inertie et une équation canonique, serait −∂h/∂θ=Jw² D² sinθ cosθ/(s²Ω). Ce résultat est conditionnel ; aucun degré de liberté d'angle mobile, aucune intégration de mouvement de source, aucun champ de contrainte mécanique n'est implémenté. Pour une source paramétrée continûment par X, à actions fixes et à solution exacte, l'enveloppe variationnelle donne ∂E_min/∂X=Σ_i potentiel_i ∂ρ_i/∂X. Une interpolation conservative des sources et le couplage courant/charge sont nécessaires avant d'implémenter la réaction dynamique ; le présent code ne réalise que des comparaisons d'énergie à positions fixes.
+
+## 2. Dynamique et limites numériques
+
+Pas symétrique kick–drift–kick : kick B,p à D,q fixés ; drift D,q à B,p fixés. Il est réversible sous inversion de B,p. Énergie continue conservée, erreur temporelle mesurée ; Gauss préservé à l'arrondi près. Le contrôle de pas dépend de max|D|, max|q| et des fréquences, c'est un garde-fou heuristique, non une preuve CFL pour ce système non linéaire. Les deux sous-systèmes s'échangent de l'énergie. Pour l'expérience dynamique, aucune action n'est contrainte après initialisation ; aucun solveur statique n'est utilisé pendant le pas. Les actions locales peuvent donc changer substantiellement. Le modèle dynamique ne doit pas être interprété comme une simulation du minimiseur adiabatique.
+
+## 3. Expériences reproductibles
+
+`experience-polaritas.csv`, 26 observations : 10 statiques d'orientation, 12 dipôles neutres, 4 intégrations avec raffinement de pas. Unités normalisées. Frontières fermées, réseau cubique. `energy` statique exclut la référence ε par arête ; l'énergie dynamique H inclut cette référence. `section`/`area` = (flux signé au plan)²/somme des carrés, pertinente pour la paire à flux traversant non nul. `actionError` est l'écart maximal relatif à l'action initiale (échantillonné), `energyError` l'écart relatif maximal à H initial (échantillonné). La statique est résolue à tolérance Gauss 1e-8, les solutions sont convergées.
+
+n=11, séparation 6, w=8, s=.005, ε=.0025 : sections 7.760274 (0°), 12.441875 (45°), 99.231743 (90°), 12.441875 (135°), 7.760274 (180°). Rapport 99.231743/7.760274 ≈ 12.79. La géométrie des chemins n'est pas prescrite. L'orientation locale change la loi de transmission ; elle n'émerge pas encore d'une morphogenèse autonome.
+
+n=7, séparation 4, w=8, s=.025, ε=.0125, D initial = minimiseur quadratique, B=0 ; q,p initialisés avec J=ε/w à la fréquence locale réelle Ω(D_initial), phases communes 0 ou π/2. Le stock réel de chaque oscillateur à t=0 est JΩ et non ε lorsque D≠0. D reste à sources fixes, H conservée numériquement. Sur t∈[0,2], échantillonnage .025, pas .00025 : aire initiale 39.529328, minima 3.843753 et 3.724489 ; moyennes sur t∈(1,2] : 4.847539 et 4.723509 ; valeurs finales 7.906519 et 7.413723. Erreurs relatives H max 2.24243e-5 et 1.79337e-5. Les maxima d'écart relatif des actions sont .447152 et .551819. Avec pas .0005, les moyennes sont 4.851166 et 4.726581, erreurs H environ quatre fois plus grandes. Le champ se concentre dynamiquement à partir d'une distribution diffuse, sans tube ni amortissement, mais le maintien permanent et l'adiabaticité ne sont pas démontrés. Le réservoir interne est initialisé partout, et la conservation seule ne démontre pas une auto-organisation à partir de vide sans apport initial.
+
+Dipôles : deux paires transverses (+1,-1) de longueur un, séparées axialement de 2/4/6, orientation seconde parallèle ou antiparallèle. Énergie d'interaction = E_AB−E_A−E_B avec même domaine et mêmes positions ; soustraction des auto-énergies. n=11, s=.025, ε=.0125. Pour r=2 : −.047272315 (opposés), +.016891452 (parallèles) ; r=4 : −.003090102 / +.002876614 ; r=6 : −.001174655 / +.001149851. Les différences d'énergie avec séparation suggèrent des réactions opposées pour ces configurations ; elles ne sont pas des forces intégrées. Les effets de frontière ne sont pas extrapolés. Le témoin quadratique reproduit aussi des signes opposés. La neutralité nette n'annule pas les multipôles internes ; elle ne suffit pas à produire une attraction universelle.
+
+## 4. Deux obstructions rigoureuses du candidat
+
+(1) Puisque sqrt(w²+gD²)−w ≤ gD²/(2w), h(D)≤L D²/2. Pour L fini et fixé, appliquer le théorème de flux ℓ² de CAMPUS RESONANS sur Z³ : la différence de deux flux unitaires vers l'infini donne un flux admissible entre sources dont la norme ℓ² est uniformément bornée. Donc l'énergie statique minimale est bornée indépendamment de leur séparation. Aucune tension de confinement asymptotique strictement positive n'est possible dans ce modèle homogène régulier à actions fixées. Ne pas extrapoler cette preuve à une loi singulière ou à une topologie dynamique différente.
+
+(2) D=B=0 est un sous-espace invariant de la dynamique même avec des q,p non nuls. En effet, B_dot=C[0]=0 et D_dot=0. Les oscillations peuvent conserver une énergie positive sans produire le moindre champ D/B. Le modèle transmet/modifie un champ existant, mais il ne fait pas de l'énergie oscillatoire une source universelle. Inverser les dipôles ne constitue pas un renversement de l'énergie : leur interaction peut changer de signe. La conjecture gravitationnelle exige donc un mécanisme de source énergétique indépendante de la polarité, absent ici ; l'ajouter arbitrairement ne serait pas une dérivation.
+
+## 5. Registre
+
+POL-01 : dépendance angulaire de la susceptibilité postulée, loi effective dérivée ; POL-02 : orientation relative prescrite ; POL-03 : effet de phase instantané, pas d'interférence signée inter-arêtes ; POL-04 : symétrie de renversement démontrée ; POL-05/06 : fréquence dépendant du flux et loi adiabatique déduite ; POL-07 : concentration dynamique mesurée jusqu'à t=2 ; POL-08 : identité variationnelle conditionnelle et différences d'énergie statique, sources et angles immobiles ; POL-09 : interactions dipolaires observées ; POL-10 : attraction universelle non obtenue, sous-espace de champ nul invariant ; POL-11 : coexistence des régimes à conditions différentes seulement, pas d'unification ; POL-12 : qualification numérique du candidat et deux obstructions. Les calculs ne reproduisent pas Einstein ni QCD.
+
+## 6. Reproduction
+
+`node --test tests/codex-polaritas.cjs tests/codex-campus-resonans.cjs` ; `node tests/experiment-polaritas.cjs > experience-polaritas.csv`. Campagne intégrale : extraire les sources UNIVERSALITAS de `Le-Cartel-essais-2026-12-08.zip`, appliquer UNITAS et CAMPUS RESONANS puis ce patch, fournir `ORIGO_REFERENCE` pointant sur `sources/origo-v5.2/origo-engine.js` et exécuter `node --test tests/codex-*.cjs`. Résultat : 146/146, aucun ignoré, 136 historiques + 10 nouveaux. HTML autonome avec les trois JS intégrés, ou version séparée dans recherches/. Chromium : statique, évolution, pause, projection 3D, dipôles, largeur 390px sans débordement, aucune erreur JS observée. Pas de validation sur matériel mobile réel. Aucun dépôt GitHub modifié. La prochaine étape doit rechercher une source relationnelle issue de l'énergie, et un mécanisme de concentration propre au champ ; ne pas postuler une attraction universelle ou un tube pour obtenir artificiellement le résultat.
