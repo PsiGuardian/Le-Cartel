@@ -14,5 +14,12 @@ Suite du [registre précédent](../essais-2026-12-08/README.md). Les archives or
 | CAPTURA | [HTML](captura/UNIVERSALITAS-CONVERGENTIA-II-CAPTURA.html) | [Note](captura/UNIVERSALITAS-CONVERGENTIA-II-CAPTURA.md) | [ZIP](captura/UNIVERSALITAS-CONVERGENTIA-II-CAPTURA-patch.zip) |
 | APERTURA | [HTML](apertura/UNIVERSALITAS-CAPTURA-II-APERTURA.html) | [Note](apertura/UNIVERSALITAS-CAPTURA-II-APERTURA.md) | [ZIP](apertura/UNIVERSALITAS-CAPTURA-II-APERTURA-patch.zip) |
 
+## Bifurcations scientifiques après APERTURA
+
+- [APERTURA III · STABILITAS](stabilitas/README.md) — programme initial conservé.
+- [STABILITAS · INTRINSECA](stabilitas/intrinseca/README.md) — branche fille, oscillations intrinsèques et compositions imbriquées.
+
+Les deux pistes restent distinctes sur `main` ; les résultats négatifs et erreurs historiques sont conservés.
+
 FONTIS : le candidat à champ scalaire auxiliaire a été abandonné au profit d’IDENTITAS (champ = oscillations). Aucun résultat de ce candidat non livré n’est présenté comme qualifié.
 Les archives sont les distributions historiques ; les modules exposés à côté sont des extraits de consultation, pas des versions de développement parallèles.
