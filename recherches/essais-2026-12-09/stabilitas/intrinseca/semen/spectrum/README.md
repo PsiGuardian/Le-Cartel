@@ -68,3 +68,7 @@ Références de comparaison (résultats classiques, pas de revendication de prio
 ## Suite — SPECTRUM III · SELECTIVITAS (proposition)
 
 SEL-01 règles de sélection angulaires ; SEL-02 symétries des transmissions ; SEL-03 résonances d'ordre supérieur ; SEL-04 bornes de couplage effectif ; SEL-05 déphasages croisés ; SEL-06 invariance des sous-espaces ; SEL-07 protection par organisation intrinsèque ; SEL-08 stabilité des bandes sous perturbation ; SEL-09 comparaison multiscalaire ; SEL-10 critères falsifiables et publication. L'objectif est de déduire une protection dynamique plutôt que de supprimer arbitrairement les interactions interbandes.
+
+## Branche fille publiée — SELECTIVITAS
+
+[SELECTIVITAS](selectivitas/README.md) formalise les règles de sélection angulaires, leur fermeture non linéaire et leurs limites sous perturbation. Les 10 tâches SEL ont un premier bilan qualifié (26 tests ciblés). Les hypothèses et contre-exemples de SPECTRUM restent inchangés.
